@@ -38,7 +38,8 @@ async function agdan(istek) {
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const saklanan = () => caches.open(ONBELLEK).then((c) => c.match(request));
+  // ignoreVary: betik istekleri Origin başlığı taşır, önbelleğe alınırken taşımaz.
+  const saklanan = () => caches.open(ONBELLEK).then((c) => c.match(request, { ignoreVary: true }));
   // Adı içerikle değişen dosyalar önce önbellekten, sayfalar önce ağdan gelir.
   e.respondWith(
     request.url.includes('/_astro/')
