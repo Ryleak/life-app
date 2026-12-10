@@ -11,6 +11,7 @@ import '../stil/program.css';
 import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
 import Bugun from './Bugun';
+import Diyet from './Diyet';
 import Ekle from './Ekle';
 import Mutfak from './Mutfak';
 import Ogunler from './Ogunler';
@@ -63,6 +64,7 @@ const EKRANLAR = {
 type Ekran = keyof typeof EKRANLAR;
 const ALT_EKRANLAR = {
   ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'bugun' },
+  diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler', menu: 'ogunler' },
   tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
   alisveris: {
     ad: 'Alışveriş',
@@ -75,6 +77,11 @@ const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
   ['mutfak', 'Raflar'],
   ['tarifler', 'Ne pişirsem?'],
   ['alisveris', 'Alışveriş'],
+];
+
+const OGUN_SEKMELERI: [Ekran | AltEkran, string][] = [
+  ['ogunler', 'Öğünler'],
+  ['diyet', 'Diyet'],
 ];
 
 function adresten(): Ekran | AltEkran {
@@ -179,6 +186,16 @@ export default function Uygulama() {
             ))}
           </nav>
         )}
+        {menu === 'ogunler' && (
+          <nav class="sekme" aria-label="Öğünler">
+            {OGUN_SEKMELERI.map(([k, ad]) => (
+              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
+                {ad}
+              </a>
+            ))}
+          </nav>
+        )}
+        {ekran === 'diyet' && <Diyet {...ortak} site={site} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
         {ekran === 'bugun' && <Bugun {...ortak} sec={setSecili} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} />}

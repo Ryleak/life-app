@@ -40,3 +40,7 @@
 - [x] İlk kullanım adımları ve örnek veri
 - [x] SKT tarihlerini takvime ekleme
 - [ ] LinkedIn yayını
+
+## Faz 6: Diyet (isteğe bağlı)
+- [x] Boy, kilo ve hedefe göre kalori, protein, karbonhidrat, yağ; kaynakları ekranda
+- [x] "Sadece bunları yiyeceğim": işaretlenenlerle tabak ve tarif önerisi

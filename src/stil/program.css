@@ -363,3 +363,38 @@ a.spor-ust {
   flex: none;
   text-align: right;
 }
+.hedef b {
+  font-size: 34px;
+}
+.makrolar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.makrolar > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--yuz2);
+}
+.makrolar dt {
+  font-size: 14px;
+  color: var(--soluk);
+}
+.makrolar dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+details a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
