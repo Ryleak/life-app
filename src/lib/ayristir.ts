@@ -205,6 +205,13 @@ export const ayristir = (metin: string, bugun: string): Satir[] =>
   parcala(metin).map((p) => satirOku(p, bugun));
 
 /** Belirsiz satırda seçilen ürünü ya da yazıldığı gibi yeni ürünü uygular. */
+/** Ürünün paketine göre dokunularak seçilecek miktarlar. */
+export function miktarSecenekleri({ urun, birim }: Pick<Satir, 'urun' | 'birim'>): number[] {
+  const paket = (urun ? urunler[urun]?.paket : undefined) ?? (birim === 'adet' ? 1 : 500);
+  if (paket === 1) return [1, 2, 3, 4];
+  return [...new Set([0.5, 1, 2, 3].map((k) => Math.ceil(paket * k)))];
+}
+
 export function secimUygula(satir: Satir, secim: string | null, bugun: string): Satir {
   if (secim === null)
     return { ...satir, adaylar: [], sorun: satir.sorun === BELIRSIZ ? null : satir.sorun };

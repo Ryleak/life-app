@@ -308,23 +308,25 @@ function TarifPenceresi({
           </button>
         )}
       </div>
-      <button
-        type="button"
-        class="dugme yapiskan"
-        onClick={() => {
-          if (
-            sepeteKoy(
-              [{ t, kat }],
-              yok.length > 0
-                ? `${yok.length} eksik alışveriş listesinde.`
-                : `${t.ad} pişireceklerine eklendi.`,
+      <div class="alt-cubuk">
+        <button
+          type="button"
+          class="dugme"
+          onClick={() => {
+            if (
+              sepeteKoy(
+                [{ t, kat }],
+                yok.length > 0
+                  ? `${yok.length} eksik alışveriş listesinde.`
+                  : `${t.ad} pişireceklerine eklendi.`,
+              )
             )
-          )
-            kapat();
-        }}
-      >
-        {yok.length > 0 ? `${yok.length} eksiği sepete koy` : 'Bunu pişireceğim'}
-      </button>
+              kapat();
+          }}
+        >
+          {yok.length > 0 ? `${yok.length} eksiği sepete koy` : 'Bunu pişireceğim'}
+        </button>
+      </div>
     </Pencere>
   );
 }
@@ -372,23 +374,25 @@ function TarifYaz({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void
         Yapılışı, her satıra bir adım
         <textarea rows={4} value={yapilis} onInput={(e) => setYapilis(e.currentTarget.value)} />
       </label>
-      <button
-        type="button"
-        class="dugme yapiskan"
-        disabled={!tamam}
-        onClick={() => {
-          const kayit = { id: `k-${crypto.randomUUID()}`, ad: ad.trim(), sure, malzeme, yapilis };
-          if (
-            degistir(
-              { ...durum, tarifler: [...(durum.tarifler ?? []), kayit] },
-              `${kayit.ad} kaydedildi.`,
+      <div class="alt-cubuk">
+        <button
+          type="button"
+          class="dugme"
+          disabled={!tamam}
+          onClick={() => {
+            const kayit = { id: `k-${crypto.randomUUID()}`, ad: ad.trim(), sure, malzeme, yapilis };
+            if (
+              degistir(
+                { ...durum, tarifler: [...(durum.tarifler ?? []), kayit] },
+                `${kayit.ad} kaydedildi.`,
+              )
             )
-          )
-            kapat();
-        }}
-      >
-        Kaydet
-      </button>
+              kapat();
+          }}
+        >
+          Kaydet
+        </button>
+      </div>
     </Pencere>
   );
 }

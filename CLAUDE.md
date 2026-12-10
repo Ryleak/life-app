@@ -36,6 +36,7 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 - İş mantığı `src/lib/` altında saf fonksiyon ve testli; ekranlar `src/uygulama/`; içerik `src/content/`; katalog `src/veri/`.
 - Her iç bağlantı `yol()` ile yazılır (site alt klasörde yayımlanır).
 - Renkler yalnız `src/stil/tema.css` değişkenlerinden gelir; açık ve koyu tema birlikte sınanır.
+- Hiçbir öğe başka bir öğenin ya da içeriğin üstüne binmez: yüzen düğme, yüzen bildirim ve taşan alan yasaktır. Sabit kalması gereken şey alt çubuğun (`.alt`) ya da pencerenin opak başlık ve alt çubuğunun (`.alt-cubuk`) içine, akışta yer kaplayarak konur. Her ekran 320 ve 375 px genişlikte sınanır; iPhone Safari’nin yerel form alanları dahil.
 - Dokunma alanı en az 44 px, kontrast WCAG AA. Sık yapılan iş en çok iki dokunuş.
 - Commit: `faz-N: kısa açıklama`.
 - Faz bitti: `pnpm check` yeşil, tarayıcıda iki temada gezildi, PLAN kutuları işaretli, onay alındı.

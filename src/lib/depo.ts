@@ -23,6 +23,7 @@ const durumSemasi = z.looseObject({
   takviyeStok: z.record(z.string(), z.number()).optional(),
   sepet: sepetSemasi.optional(),
   favoriler: z.array(z.string()).optional(),
+  favoriUrunler: z.array(z.string()).optional(),
   /** Kullanıcının kendi tarifleri. */
   tarifler: z.array(kendiTarifSemasi).optional(),
 });

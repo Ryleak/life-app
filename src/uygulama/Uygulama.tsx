@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { yol } from '../lib/yol';
 import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
@@ -192,25 +193,6 @@ export default function Uygulama() {
           </a>
         )}
       </main>
-      {(ekran === 'mutfak' || ekran === 'bugun' || ekran === 'alisveris') && (
-        <div class="yuzen">
-          <button type="button" class="dugme" onClick={() => setEkleAcik(true)}>
-            {ekran === 'alisveris' ? '+ Listeye ekle' : '+ Ürün ekle'}
-          </button>
-        </div>
-      )}
-      <div class="yuzen bildirim" role="status">
-        {bildirim && (
-          <p>
-            {bildirim.metin}
-            {bildirim.onceki && (
-              <button type="button" onClick={() => bildirim.onceki && degistir(bildirim.onceki)}>
-                Geri al
-              </button>
-            )}
-          </p>
-        )}
-      </div>
       {ekleAcik && (
         <Ekle {...ortak} sepete={ekran === 'alisveris'} kapat={() => setEkleAcik(false)} />
       )}
@@ -223,18 +205,49 @@ export default function Uygulama() {
           kapat={() => setSecili(null)}
         />
       )}
-      <nav class="menu" aria-label="Ana menü">
-        {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
-          <a key={k} href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
-            <span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d={EKRANLAR[k].ikon} />
-              </svg>
-            </span>
-            {EKRANLAR[k].ad}
-          </a>
-        ))}
-      </nav>
+      <div class="alt">
+        <div class="bildirim" role="status">
+          {bildirim && (
+            <p>
+              {bildirim.metin}
+              {bildirim.onceki && (
+                <button type="button" onClick={() => bildirim.onceki && degistir(bildirim.onceki)}>
+                  Geri al
+                </button>
+              )}
+            </p>
+          )}
+        </div>
+        <div id="alt-sayac" />
+        <nav class="menu" aria-label="Ana menü">
+          {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
+            <Fragment key={k}>
+              {k === 'ogunler' && (
+                <button
+                  type="button"
+                  aria-label={ekran === 'alisveris' ? 'Listeye ekle' : 'Ürün ekle'}
+                  onClick={() => setEkleAcik(true)}
+                >
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                  Ekle
+                </button>
+              )}
+              <a href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={EKRANLAR[k].ikon} />
+                  </svg>
+                </span>
+                {EKRANLAR[k].ad}
+              </a>
+            </Fragment>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }
