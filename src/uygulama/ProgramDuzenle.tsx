@@ -102,9 +102,11 @@ export default function ProgramDuzenle({
           </div>
         </div>
       )}
-      <button type="button" class="dugme yapiskan" onClick={kaydet}>
-        {gunler.length > 1 ? `${gunler.length} güne kaydet` : 'Kaydet'}
-      </button>
+      <div class="alt-cubuk">
+        <button type="button" class="dugme" onClick={kaydet}>
+          {gunler.length > 1 ? `${gunler.length} güne kaydet` : 'Kaydet'}
+        </button>
+      </div>
     </Pencere>
   );
 }
@@ -200,16 +202,18 @@ export function ProgramYapistir({ durum, degistir, kapat }: EkranOzellik & { kap
           <li key={i}>{x}</li>
         ))}
       </ul>
-      <button
-        type="button"
-        class="dugme yapiskan"
-        disabled={s.ozet.length === 0}
-        onClick={() => {
-          if (degistir({ ...durum, program: s.program }, 'Program kaydedildi.')) kapat();
-        }}
-      >
-        Kaydet
-      </button>
+      <div class="alt-cubuk">
+        <button
+          type="button"
+          class="dugme"
+          disabled={s.ozet.length === 0}
+          onClick={() => {
+            if (degistir({ ...durum, program: s.program }, 'Program kaydedildi.')) kapat();
+          }}
+        >
+          Kaydet
+        </button>
+      </div>
     </Pencere>
   );
 }

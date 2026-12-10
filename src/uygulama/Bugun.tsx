@@ -96,7 +96,7 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
         <section class="kutu">
           <h2>Üç adımda başla</h2>
           <ol class="adimlar">
-            <li>Evdekileri yaz: aşağıdaki “Ürün ekle”ye dokun.</li>
+            <li>Evdekileri yaz: alttaki “Ekle”ye dokun.</li>
             <li>Öğün ve antrenman programını ekle.</li>
             <li>Alışveriş listen ve yemek önerilerin kendiliğinden çıksın.</li>
           </ol>
@@ -140,7 +140,7 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
         ) : (
           <p class="soluk">
             {stok.length === 0
-              ? 'Mutfağın boş. "Ürün ekle"ye dokunup evdekileri yaz.'
+              ? 'Mutfağın boş. Alttaki "Ekle"ye dokunup evdekileri yaz.'
               : 'Önümüzdeki üç günde tarihi dolan ürün yok.'}
           </p>
         )}

@@ -253,39 +253,18 @@
 .duvar .urun b {
   margin-top: 8px;
 }
-.yuzen {
-  position: fixed;
-  z-index: 3;
-  inset: auto 0 calc(88px + env(safe-area-inset-bottom));
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 16px;
-  display: flex;
-  justify-content: flex-end;
-  pointer-events: none;
-}
-.yuzen > * {
-  pointer-events: auto;
-  box-shadow: 0 6px 20px #02121666;
-}
-.sayfa:has(.yuzen .dugme) {
-  padding-bottom: calc(170px + env(safe-area-inset-bottom));
-}
-.bildirim {
-  bottom: calc(148px + env(safe-area-inset-bottom));
-  justify-content: center;
-}
 .bildirim p {
   background: #06262e;
   color: #fff;
-  border-radius: 16px;
-  padding: 4px 8px 4px 18px;
+  padding: 4px 8px 4px 20px;
   min-height: 52px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 .bildirim button {
+  flex: none;
   min-height: 44px;
   padding: 0 12px;
   font-weight: 700;
@@ -315,6 +294,24 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin: -18px -20px 0;
+  padding: 18px 20px 8px;
+  background: var(--yuz);
+}
+.alt-cubuk {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  margin: 0 -20px calc(-24px - env(safe-area-inset-bottom));
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  background: var(--yuz);
+  border-top: 1px solid var(--cizgi);
+}
+.alt-cubuk .dugme {
+  width: 100%;
 }
 .kucuk-dugme {
   min-height: 44px;
@@ -343,6 +340,17 @@
   font: inherit;
   font-size: 16px;
   color: var(--yazi);
+}
+/* iPhone, yerel görünümlü tarih kutusunda verilen genişliği yok sayar. */
+.alan input[type='date'] {
+  appearance: none;
+}
+.alan input::-webkit-date-and-time-value {
+  text-align: left;
+}
+.alan input[type='date'],
+.alan select {
+  height: 50px;
 }
 .alan textarea {
   font-size: 18px;
@@ -390,11 +398,6 @@
 .satir small {
   font-size: 14px;
 }
-.yapiskan {
-  position: sticky;
-  bottom: 12px;
-  border: 0;
-}
 .dugme:disabled {
   background: var(--yuz2);
   color: var(--soluk);
@@ -441,4 +444,28 @@
 }
 .parti-alt .skt {
   margin-right: auto;
+}
+.miktar {
+  margin-top: 8px;
+}
+.miktar input {
+  width: 64px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 700;
+  appearance: textfield;
+}
+.miktar select {
+  min-height: 44px;
+  border: 0;
+  background: var(--yuz2);
+  color: inherit;
+  font: inherit;
+}
+.raf-sec {
+  display: grid;
+  gap: 10px;
 }

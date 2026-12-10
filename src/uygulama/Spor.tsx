@@ -1,3 +1,4 @@
+import { createPortal } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
 import type { Durum } from '../lib/depo';
 import { gunKaydi, gunYaz, sonKg } from '../lib/gunluk';
@@ -63,7 +64,10 @@ function Sayac({ bitis, kapat, uzat }: { bitis: number; kapat: () => void; uzat:
     return () => clearInterval(z);
     // kapat her çizimde yenilenir; sayaç yalnız bitiş değişince baştan kurulur.
   }, [bitis]);
-  return (
+  // Alt çubuğun içinde durur; içeriğin üstüne binmez.
+  const yer = document.getElementById('alt-sayac');
+  if (!yer) return null;
+  return createPortal(
     <div class="sayac" role="timer">
       <span>Dinlen</span>
       <b>
@@ -75,7 +79,8 @@ function Sayac({ bitis, kapat, uzat }: { bitis: number; kapat: () => void; uzat:
       <button type="button" onClick={kapat}>
         Geç
       </button>
-    </div>
+    </div>,
+    yer,
   );
 }
 

@@ -29,7 +29,8 @@
 }
 .gunler button[aria-pressed='true'],
 .pencere .gunler button[aria-pressed='true'],
-.icerik .cip[aria-pressed='true'] {
+.icerik .cip[aria-pressed='true'],
+.pencere .cip[aria-pressed='true'] {
   background: var(--ana);
   color: var(--ana-ust);
   font-weight: 700;
@@ -191,21 +192,13 @@ a.spor-ust {
   appearance: textfield;
 }
 .sayac {
-  position: fixed;
-  z-index: 4;
-  inset: auto 0 calc(82px + env(safe-area-inset-bottom));
-  max-width: 620px;
-  margin: 0 auto;
-  width: calc(100% - 20px);
-  border-radius: 20px;
   background: var(--hardal);
   color: #2b1d00;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 12px 6px 20px;
+  padding: 2px 8px 2px 20px;
   font-weight: 700;
-  box-shadow: 0 6px 20px #02121666;
 }
 .sayac b {
   font-size: 32px;
@@ -216,9 +209,6 @@ a.spor-ust {
   padding: 0 12px;
   font-weight: 700;
   color: inherit;
-}
-.sayfa:has(.sayac) {
-  padding-bottom: calc(170px + env(safe-area-inset-bottom));
 }
 .hapkutu {
   background: var(--sahne2);
