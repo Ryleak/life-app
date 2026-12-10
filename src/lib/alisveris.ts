@@ -4,7 +4,8 @@ import type { Durum } from './depo';
 import { gunKaydi, gununOgunleri, seciliKalemler } from './gunluk';
 import { birimSemasi, duzle, miktarYaz, urunler } from './katalog';
 import { haftaninGunu, type Kalem } from './program';
-import { stoktanDus, type Ihtiyac } from './stok';
+import { stogaEkle, stoktanDus, type Ihtiyac } from './stok';
+import { BITIYOR_GUN, kutuEkle, takviyeIhtiyaci, takviyeRafi } from './takviye';
 import { gunEkle } from './tarih';
 
 const ihtiyacSemasi = z.looseObject({
@@ -56,6 +57,7 @@ const REYONLAR = [
   'Kuruyemiş ve atıştırmalık',
   'İçecek',
   'Dondurulmuş',
+  'Takviye',
   'Temizlik',
   'Araç gereç',
   'Diğer',
@@ -63,6 +65,7 @@ const REYONLAR = [
 
 export function alisverisListesi(durum: Durum, bugun: string): SepetSatiri[] {
   const sepet = durum.sepet ?? {};
+  const raf = takviyeRafi(durum);
   const satirlar = new Map<string, SepetSatiri>();
   const ekle = (k: Ihtiyac, neden: string, elle = false) => {
     const anahtar = sepetAnahtari(k);
@@ -71,7 +74,7 @@ export function alisverisListesi(durum: Durum, bugun: string): SepetSatiri[] {
       anahtar,
       miktar: 0,
       al: 0,
-      reyon: (k.urun && urunler[k.urun]?.reyon) || 'Diğer',
+      reyon: (k.urun && urunler[k.urun]?.reyon) || (raf.has(duzle(k.ad)) ? 'Takviye' : 'Diğer'),
       neden: [],
       elle: false,
     };
@@ -95,6 +98,14 @@ export function alisverisListesi(durum: Durum, bugun: string): SepetSatiri[] {
       if (!kayit.yenen?.includes(o.ad)) dus(ihtiyacYap(seciliKalemler(o, kayit)), gun, 'Program');
   }
   for (const k of sepet.elle ?? []) ekle(k, 'Sen ekledin', true);
+  for (const t of raf.values()) {
+    const k = takviyeIhtiyaci(t);
+    if (t.gun === null || t.gun > BITIYOR_GUN) continue;
+    const neden = t.gun === 0 ? 'Bitti' : `${t.gun} günlük kaldı`;
+    const var_ = satirlar.get(sepetAnahtari(k));
+    if (var_) var_.neden.push(neden);
+    else ekle(k, neden);
+  }
 
   const sira = (r: string) => (REYONLAR.indexOf(r) + REYONLAR.length + 1) % (REYONLAR.length + 1);
   return [...satirlar.values()]
@@ -126,6 +137,49 @@ export const mutfagaHazirla = (l: SepetSatiri[], bugun: string): Satir[] =>
       sorun: null,
     };
   });
+
+/** Alınanları yerine koyar: takviye rafa, gerisi mutfağa. */
+export function alinaniYerlestir(
+  durum: Durum,
+  l: SepetSatiri[],
+  bugun: string,
+): { durum: Durum; sayilmayan: string[] } {
+  const raf = takviyeRafi(durum);
+  const takviyeMi = (s: SepetSatiri) => s.urun === null && raf.has(duzle(s.ad));
+  const anahtarlar = new Set(l.map((s) => s.anahtar));
+  const sayilmayan: string[] = [];
+  let yeni: Durum = {
+    ...durum,
+    stok: stogaEkle(
+      durum.stok ?? [],
+      mutfagaHazirla(
+        l.filter((s) => !takviyeMi(s)),
+        bugun,
+      ),
+    ),
+    sepet: {
+      ...durum.sepet,
+      alinan: [],
+      elle: (durum.sepet?.elle ?? []).filter((k) => !anahtarlar.has(sepetAnahtari(k))),
+    },
+  };
+  for (const s of l.filter(takviyeMi)) {
+    const k = duzle(s.ad);
+    if (raf.get(k)?.kutu) yeni = kutuEkle(yeni, k, s.miktar);
+    else sayilmayan.push(s.ad);
+  }
+  return { durum: yeni, sayilmayan };
+}
+
+/** Elle listede yoksa ekler, varsa çıkarır. */
+export function elleDegistir(durum: Durum, k: Ihtiyac): Durum {
+  const elle = durum.sepet?.elle ?? [];
+  const kalan = elle.filter((x) => sepetAnahtari(x) !== sepetAnahtari(k));
+  return {
+    ...durum,
+    sepet: { ...durum.sepet, elle: kalan.length < elle.length ? kalan : [...elle, k] },
+  };
+}
 
 export function elleEkle(durum: Durum, satirlar: Satir[]): Durum {
   const elle = [...(durum.sepet?.elle ?? [])];

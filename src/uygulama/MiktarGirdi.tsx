@@ -1,5 +1,4 @@
 import { useState } from 'preact/hooks';
-import type { Birim } from '../lib/katalog';
 
 /** Eksi, elle yazılan miktar, artı. Sayıya dokununca silmeden yenisi yazılır. */
 export default function MiktarGirdi({
@@ -11,7 +10,7 @@ export default function MiktarGirdi({
 }: {
   ad: string;
   miktar: number;
-  birim: Birim;
+  birim: string;
   adim: number;
   yap: (n: number) => void;
 }) {
