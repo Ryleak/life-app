@@ -1,0 +1,42 @@
+{
+  "ad": "Ballı hardallı tavuk salatası",
+  "ozet": "Öğle için.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 120
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "hardal",
+      "miktar": 15
+    },
+    {
+      "urun": "bal",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu tavada içi tamamen pişene kadar 12 dakika pişir, dilimle.",
+    "Hardal, bal, yağ ve limonu çırp.",
+    "Yeşillik ve domatesle karıştır."
+  ]
+}

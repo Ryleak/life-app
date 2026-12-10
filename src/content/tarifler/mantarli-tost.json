@@ -1,0 +1,29 @@
+{
+  "ad": "Mantarlı kaşarlı tost",
+  "ozet": "Kahvaltıya da akşama da.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "ekmek",
+      "miktar": 80
+    },
+    {
+      "urun": "mantar",
+      "miktar": 80
+    },
+    {
+      "urun": "kasar",
+      "miktar": 40
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Mantarı tereyağında suyunu çekene kadar kavur.",
+    "Kaşarla ekmeğin arasına koy, iki yüzünü de kızart."
+  ]
+}

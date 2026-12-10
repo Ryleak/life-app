@@ -1,0 +1,26 @@
+{
+  "ad": "Şehriyeli pilav",
+  "ozet": "Her yemeğin yanına.",
+  "sure": 25,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "pirinc",
+      "miktar": 200
+    },
+    {
+      "urun": "sehriye",
+      "miktar": 30
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Şehriyeyi tereyağında koyulaşana kadar kavur.",
+    "Yıkanmış pirinci 2 dakika çevir, 320 ml sıcak su ekle.",
+    "Kısık ateşte 12 dakika pişir, 8 dakika demlendir."
+  ]
+}

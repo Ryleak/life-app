@@ -1,0 +1,38 @@
+{
+  "ad": "Tek tencerede kremalı makarna",
+  "ozet": "Süzmek yok.",
+  "sure": 18,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "krema",
+      "miktar": 80
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "parmesan",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Sarımsağı yağda çevir, rendelenmiş domatesi ekle.",
+    "Makarnayı ve 450 ml sıcak suyu koy, ara ara karıştırarak 11 dakika pişir.",
+    "Kremayı kat, bir dakika sonra kapat, peyniri serp."
+  ]
+}

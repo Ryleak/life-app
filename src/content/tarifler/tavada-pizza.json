@@ -1,0 +1,34 @@
+{
+  "ad": "Tavada pizza",
+  "ozet": "Hamursuz, fırınsız.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "domates-sosu",
+      "miktar": 60
+    },
+    {
+      "urun": "mozzarella",
+      "miktar": 80
+    },
+    {
+      "urun": "mantar",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Mantarı ince dilimle, tavada 3 dakika çevirip al.",
+    "Lavaşı tavaya koy, sosu ve bütün malzemeyi yay.",
+    "Kapağı kapalı, kısık ateşte peynir eriyene kadar 6 dakika pişir."
+  ]
+}

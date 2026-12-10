@@ -1,0 +1,34 @@
+{
+  "ad": "Nohutlu bulgur pilavı",
+  "ozet": "Yanına yoğurt yeter.",
+  "sure": 25,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "bulgur",
+      "miktar": 200
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğanı ve salçayı yağda çevir.",
+    "Bulguru, nohudu ve 400 ml sıcak suyu ekle.",
+    "Suyunu çekene kadar kısık ateşte 12 dakika pişir, 5 dakika dinlendir."
+  ]
+}

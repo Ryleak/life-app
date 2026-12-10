@@ -1,0 +1,29 @@
+{
+  "ad": "Peynirli çıtır lavaş",
+  "ozet": "Tavada, yağsız.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 40
+    },
+    {
+      "urun": "kasar",
+      "miktar": 20
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Peynirleri ve maydanozu lavaşın yarısına yay, katla.",
+    "Kısık ateşte iki yüzünü de çıtırlat."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ad": "Mozzarellalı domates",
+  "ozet": "Üç malzeme.",
+  "sure": 5,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "mozzarella",
+      "miktar": 125
+    },
+    {
+      "urun": "roka",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Domatesi ve peyniri dilimle, sırayla diz.", "Rokayı ve yağı ekle."]
+}

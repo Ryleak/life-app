@@ -1,0 +1,38 @@
+{
+  "ad": "Mantarlı nohutlu ıspanak",
+  "ozet": "Etsiz ama doyurur.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 240
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 250
+    },
+    {
+      "urun": "mantar",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğanı ve mantarı yağda 5 dakika kavur.",
+    "Salçayı ve nohudu ekle, 3 dakika çevir.",
+    "Ispanağı at, sönünce 4 dakika daha pişir."
+  ]
+}

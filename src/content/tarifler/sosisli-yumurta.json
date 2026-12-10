@@ -1,0 +1,25 @@
+{
+  "ad": "Sosisli yumurta",
+  "ozet": "Pazar kahvaltısı.",
+  "sure": 10,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "sosis",
+      "miktar": 120
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 4
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Sosisi dilimle, tereyağında 4 dakika kızart.",
+    "Yumurtaları kır, kapağı kapalı pişir."
+  ]
+}

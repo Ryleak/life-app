@@ -1,0 +1,34 @@
+{
+  "ad": "Acuka",
+  "ozet": "Ekmeğe sürmelik.",
+  "sure": 8,
+  "porsiyon": 4,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "ceviz",
+      "miktar": 80
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 60
+    },
+    {
+      "urun": "ekmek",
+      "miktar": 30
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 30
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": ["Cevizi ve ekmeği robotta çek.", "Kalanlarla ezme kıvamına gelene kadar karıştır."]
+}

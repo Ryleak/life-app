@@ -17,9 +17,9 @@ import Pencere from './Pencere';
 import Tabak from './Tabak';
 
 const SUZGECLER = {
+  hizli: '20 dakikada',
   evde: 'Evdekilerle',
   az: '1-2 eksikle',
-  hizli: '20 dakikada',
   favori: 'Favoriler',
   hepsi: 'Hepsi',
 };
@@ -30,7 +30,7 @@ export default function Tarifler(
   p: EkranOzellik & { site: UygulamaTarifi[] | null; acik: string | null },
 ) {
   const { durum, bugun, degistir, site, acik } = p;
-  const [suzgec, setSuzgec] = useState<Suzgec>('az');
+  const [suzgec, setSuzgec] = useState<Suzgec>('hizli');
   const [ogun, setOgun] = useState<OgunTuru | null>(null);
   const [arama, setArama] = useState('');
   const [kac, setKac] = useState(SAYFA);

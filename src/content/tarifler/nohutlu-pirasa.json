@@ -1,0 +1,38 @@
+{
+  "ad": "Nohutlu pırasa",
+  "ozet": "Limonla güzel olur.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "pirasa",
+      "miktar": 400
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 200
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Pırasayı ve havucu halka doğra, yağda 5 dakika çevir.",
+    "Salçayı, nohudu ve bir bardak sıcak suyu ekle.",
+    "Kapağı kapalı 15 dakika pişir, limonu sık."
+  ]
+}

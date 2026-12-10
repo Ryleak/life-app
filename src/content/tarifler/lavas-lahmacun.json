@@ -1,0 +1,42 @@
+{
+  "ad": "Lavaş lahmacun",
+  "ozet": "Evdeki lavaşla.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 150
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "biber",
+      "miktar": 40
+    },
+    {
+      "urun": "sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Sebzeleri çok ince kıy, suyunu süz, kıyma ve salçayla yoğur.",
+    "Lavaşlara incecik sür.",
+    "Önceden ısıtılmış 220 derece fırında kıyma tamamen pişene kadar 10 dakika tut."
+  ]
+}

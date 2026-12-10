@@ -1,0 +1,33 @@
+{
+  "ad": "Kupada elma tatlısı",
+  "ozet": "Mikrodalgada.",
+  "sure": 6,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "elma",
+      "miktar": 180
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 20
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 10
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 1
+    },
+    {
+      "urun": "bal",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Elmayı küçük doğra, tarçınla kupada 2 dakika ısıt.",
+    "Yulaf, ceviz ve balı ekle, bir dakika daha tut."
+  ]
+}

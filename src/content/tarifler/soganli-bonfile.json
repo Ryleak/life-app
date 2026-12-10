@@ -1,0 +1,34 @@
+{
+  "ad": "Soğanlı bonfile sote",
+  "ozet": "Özel gün, az iş.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "bonfile",
+      "miktar": 350
+    },
+    {
+      "urun": "sogan",
+      "miktar": 150
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Soğanı tereyağında 6 dakika yumuşat, al.",
+    "Eti şerit doğra, çok kızgın tavada 5 dakika mühürle.",
+    "Soğanla karıştır, karabiberi çek, yeşillikle ver."
+  ]
+}

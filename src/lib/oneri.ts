@@ -69,6 +69,9 @@ export interface Oneri {
   acil: string[];
 }
 
+/** Yarım saati aşan tarif, iki malzemesi eksikmiş gibi geriye düşer. */
+const yuk = (o: Oneri): number => o.eksik.length + (o.tarif.sure > 30 ? 2 : 0);
+
 export function oneriler(
   tarifler: UygulamaTarifi[],
   stok: Parti[],
@@ -87,10 +90,7 @@ export function oneriler(
       acil: tarif.malzemeler.flatMap((m) => (m.urun && acilUrun.get(m.urun)) || []),
     }))
     .sort(
-      (a, b) =>
-        a.eksik.length - b.eksik.length ||
-        b.acil.length - a.acil.length ||
-        a.tarif.sure - b.tarif.sure,
+      (a, b) => yuk(a) - yuk(b) || b.acil.length - a.acil.length || a.tarif.sure - b.tarif.sure,
     );
 }
 

@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu nohut tavası",
+  "ozet": "Yüksek proteinli tek tava.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 160
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 80
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kuşbaşı tavuğu yağda kimyonla içi pişene kadar 9 dakika kızart.",
+    "Domatesi ve nohudu ekle, 6 dakika pişir.",
+    "Ispanağı at, sönünce kapat."
+  ]
+}

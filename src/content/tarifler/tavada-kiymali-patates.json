@@ -1,0 +1,34 @@
+{
+  "ad": "Tavada kıymalı patates",
+  "ozet": "Fırın istemez.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 400
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Patatesi küçük küp doğra, yağda kapağı kapalı 12 dakika pişir.",
+    "Kenara çek, boşalan yerde kıymayı ve soğanı pembeliği kalmayana kadar kavur.",
+    "Salçayla karıştır, yarım çay bardağı suyla 4 dakika daha tut."
+  ]
+}

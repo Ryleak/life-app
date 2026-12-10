@@ -1,0 +1,39 @@
+{
+  "ad": "Ballı soyalı tavuk",
+  "ozet": "Parlak soslu, susamlı.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 400
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 30
+    },
+    {
+      "urun": "bal",
+      "miktar": 20
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "susam",
+      "miktar": 5
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 120
+    }
+  ],
+  "adimlar": [
+    "Pirinci haşlamaya koy.",
+    "Doğranmış tavuğu tavada iki yüzünü de kızart, içi tamamen pişsin.",
+    "Soya, bal ve ezilmiş sarımsağı dök, sos koyulaşana kadar 3 dakika çevir.",
+    "Pilavın üstüne al, susamla bitir."
+  ]
+}
