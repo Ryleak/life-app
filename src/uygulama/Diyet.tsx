@@ -15,7 +15,7 @@ import {
   type Hedef,
   type Profil,
 } from '../lib/diyet';
-import { miktarYaz, urunler } from '../lib/katalog';
+import { duzle, miktarYaz, urunler } from '../lib/katalog';
 import { kendiTarifi, type UygulamaTarifi } from '../lib/oneri';
 import type { Makro } from '../lib/program';
 import Cizim from './Cizim';
@@ -376,6 +376,11 @@ function ProfilPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: () 
 function YiyecekPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void }) {
   const [secili, setSecili] = useState<readonly string[]>(durum.diyet?.yalniz ?? []);
   const [reyon, setReyon] = useState(REYONLAR[0]);
+  const [metin, setMetin] = useState('');
+  const aranan = duzle(metin);
+  const gorunen = YIYECEK.filter(([, u]) =>
+    aranan ? duzle([u.ad, ...u.esAd].join(' ')).includes(aranan) : u.reyon === reyon,
+  );
   const evdeki = [
     ...new Set((durum.stok ?? []).flatMap((s) => (s.urun && yenir(s.urun) ? [s.urun] : []))),
   ];
@@ -385,22 +390,46 @@ function YiyecekPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: ()
       kapat={kapat}
       tam
       ust={
-        <div class="serit" role="group" aria-label="Reyon">
-          {REYONLAR.map((x) => (
-            <button
-              key={x}
-              type="button"
-              aria-pressed={x === reyon}
-              onClick={(e) => {
-                setReyon(x);
-                e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' });
+        <>
+          <form
+            class="alan ara"
+            onSubmit={(e) => {
+              e.preventDefault();
+              (document.activeElement as HTMLElement | null)?.blur();
+            }}
+          >
+            <input
+              type="search"
+              aria-label="Yiyecek ara"
+              placeholder="Yiyecek ara"
+              autocomplete="off"
+              enterkeyhint="search"
+              value={metin}
+              onInput={(e) => {
+                setMetin(e.currentTarget.value);
                 e.currentTarget.closest('dialog')?.scrollTo(0, 0);
               }}
-            >
-              {x}
-            </button>
-          ))}
-        </div>
+            />
+          </form>
+          {!aranan && (
+            <div class="serit" role="group" aria-label="Reyon">
+              {REYONLAR.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  aria-pressed={x === reyon}
+                  onClick={(e) => {
+                    setReyon(x);
+                    e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' });
+                    e.currentTarget.closest('dialog')?.scrollTo(0, 0);
+                  }}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+          )}
+        </>
       }
       alt={
         <>
@@ -425,8 +454,9 @@ function YiyecekPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: ()
         </>
       }
     >
+      {gorunen.length === 0 && <p class="soluk">Böyle bir yiyecek bulunamadı.</p>}
       <div class="karolar">
-        {YIYECEK.filter(([, u]) => u.reyon === reyon).map(([id, u]) => (
+        {gorunen.map(([id, u]) => (
           <button
             key={id}
             type="button"
