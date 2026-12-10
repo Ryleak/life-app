@@ -1,6 +1,6 @@
 import { urunler } from './katalog';
 import { describe, expect, it } from 'vitest';
-import { ayristir, secimUygula, type Satir, miktarSecenekleri } from './ayristir';
+import { ayristir, secimUygula, type Satir, miktarAdimi } from './ayristir';
 
 const BUGUN = '2026-12-10';
 const oku = (m: string) => ayristir(m, BUGUN);
@@ -84,10 +84,11 @@ describe('ayristir', () => {
   });
 });
 
-describe('miktar seçenekleri', () => {
-  it('pakete göre önerir', () => {
-    expect(miktarSecenekleri({ urun: 'kiyma', birim: 'g' })).toEqual([250, 500, 1000, 1500]);
-    expect(miktarSecenekleri({ urun: null, birim: 'adet' })).toEqual([1, 2, 3, 4]);
+describe('miktar adımı', () => {
+  it('pakete göre değişir', () => {
+    expect(miktarAdimi({ urun: 'kiyma', birim: 'g' })).toBe(100);
+    expect(miktarAdimi({ urun: 'pirinc', birim: 'g' })).toBe(250);
+    expect(miktarAdimi({ urun: 'yumurta', birim: 'adet' })).toBe(1);
   });
 });
 
