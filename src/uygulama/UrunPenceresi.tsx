@@ -1,7 +1,9 @@
 import { useEffect } from 'preact/hooks';
-import { miktarYaz, YERLER, yerSemasi } from '../lib/katalog';
-import { partiDegistir, type Parti } from '../lib/stok';
+import { YERLER, yerSemasi } from '../lib/katalog';
+import { miktarAdimi } from '../lib/ayristir';
+import { partiDegistir, yerDegistir, type Parti } from '../lib/stok';
 import Cizim from './Cizim';
+import MiktarGirdi from './MiktarGirdi';
 import Pencere from './Pencere';
 import SktEtiket from './SktEtiket';
 
@@ -35,26 +37,15 @@ export default function UrunPenceresi({
         <Cizim urun={ilk.urun} oran={ilk.miktar / ilk.ilk} />
       </div>
       {partiler.map((p) => {
-        const adim = p.birim === 'adet' ? 1 : p.miktar > 1000 ? 250 : 100;
         return (
           <section key={p.id} class="parti">
-            <div class="adim">
-              <button
-                type="button"
-                aria-label="Azalt"
-                onClick={() => degis(p, { miktar: Math.max(0, p.miktar - adim) })}
-              >
-                −
-              </button>
-              <b>{miktarYaz(p.miktar, p.birim)}</b>
-              <button
-                type="button"
-                aria-label="Artır"
-                onClick={() => degis(p, { miktar: p.miktar + adim })}
-              >
-                +
-              </button>
-            </div>
+            <MiktarGirdi
+              ad={p.ad}
+              miktar={p.miktar}
+              birim={p.birim}
+              adim={miktarAdimi(p)}
+              yap={(miktar) => degis(p, { miktar })}
+            />
             <div class="ikili">
               <label class="alan">
                 Son kullanma
@@ -70,7 +61,9 @@ export default function UrunPenceresi({
                 Yeri
                 <select
                   value={p.yer}
-                  onChange={(e) => degis(p, { yer: yerSemasi.parse(e.currentTarget.value) })}
+                  onChange={(e) =>
+                    degis(p, yerDegistir(p, yerSemasi.parse(e.currentTarget.value), bugun))
+                  }
                 >
                   {Object.entries(YERLER).map(([k, ad]) => (
                     <option key={k} value={k}>

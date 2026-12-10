@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Satir } from './ayristir';
 import { birimSemasi, duzle, urunler, yerSemasi, type Yer } from './katalog';
-import { gunFarki } from './tarih';
+import { gunEkle, gunFarki } from './tarih';
 
 /** Bir parti: aynı ürünün farklı tarihli alımları ayrı durur. */
 export const partiSemasi = z.looseObject({
@@ -66,6 +66,20 @@ export const partiDegistir = (stok: Parti[], id: string, yeni: Partial<Parti>): 
       return { ...s, ilk: Math.max(s.ilk, s.miktar) };
     })
     .filter((p) => p.miktar > 0);
+
+const DONUK_GUN = 90;
+
+/**
+ * Tahmini tarih, ürün dondurucuya girince uzar, çıkınca açılmamış ürün ömrüne iner.
+ * Elle girilen ya da geçmiş tarihe dokunulmaz.
+ */
+export function yerDegistir(p: Parti, yer: Yer, bugun: string): Partial<Parti> {
+  const omur = p.urun ? urunler[p.urun]?.rafOmru : null;
+  const gecti = p.skt !== null && p.skt < bugun;
+  if (!p.sktTahmini || !omur || gecti || (p.yer === 'dondurucu') === (yer === 'dondurucu'))
+    return { yer };
+  return { yer, skt: gunEkle(bugun, yer === 'dondurucu' ? Math.max(DONUK_GUN, omur) : omur) };
+}
 
 export const kalanGun = (p: Parti, bugun: string): number | null =>
   p.skt === null ? null : gunFarki(bugun, p.skt);
