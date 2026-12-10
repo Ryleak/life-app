@@ -7,14 +7,14 @@
 - [x] Telefona kurulum ve internetsiz açılış
 - [x] Tarif sayfaları altyapısı (9 tarif)
 - [x] Otomatik yayın tanımı
-- [ ] İlk yayın (ana dala birleştirme)
+- [x] İlk yayın (ana dala birleştirme)
 
 ## Faz 1: Mutfak ve hızlı ekleme
-- [ ] Buzdolabı, sebzelik, dondurucu, kiler, araç gereç, temizlik ekranı ve çizimler
-- [ ] Yazarak ekleme: "2 kg tavuk, 10 yumurta, süt 3 gün" tek satırda hepsini ekler
-- [ ] En az 200 ürünlük katalog: ad, birim, yer, reyon ve tahmini raf ömrü kendiliğinden gelir
-- [ ] Sık alınanlar tek dokunuşla; geri al düğmesi
-- [ ] SKT takibi ve tarihi yaklaşanlar
+- [x] Buzdolabı, sebzelik, dondurucu, kiler, araç gereç, temizlik ekranı ve çizimler
+- [x] Yazarak ekleme: "2 kg tavuk, 10 yumurta, süt 3 gün" tek satırda hepsini ekler
+- [x] En az 200 ürünlük katalog: ad, birim, yer, reyon ve tahmini raf ömrü kendiliğinden gelir
+- [x] Sık alınanlar tek dokunuşla; geri al düğmesi
+- [x] SKT takibi ve tarihi yaklaşanlar
 
 ## Faz 2: Programlar
 - [ ] Öğün planı ekleme, değiştirme, günü kopyalama; alternatif yemekler

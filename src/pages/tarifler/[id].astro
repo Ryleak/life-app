@@ -1,7 +1,8 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Taban from '../../layouts/Taban.astro';
-import { miktarYaz, urunler } from '../../lib/tarif';
+import { urunler } from '../../lib/katalog';
+import { miktarYaz } from '../../lib/tarif';
 import { yol } from '../../lib/yol';
 
 export async function getStaticPaths() {

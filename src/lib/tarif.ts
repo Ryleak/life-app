@@ -1,12 +1,5 @@
 import { z } from 'zod';
-import katalog from '../veri/katalog.json';
-
-const urunSemasi = z.object({
-  ad: z.string().min(1),
-  birim: z.enum(['g', 'ml', 'adet']),
-  reyon: z.string().min(1),
-});
-export const urunler = z.record(z.string(), urunSemasi).parse(katalog);
+import { miktarYaz as yaz, urunler } from './katalog';
 
 export const tarifSemasi = z.strictObject({
   ad: z.string().min(1),
@@ -25,11 +18,5 @@ export const tarifSemasi = z.strictObject({
   adimlar: z.array(z.string().min(1)).min(1),
 });
 
-export function miktarYaz(urun: string, miktar: number): string {
-  const birim = urunler[urun]?.birim ?? 'g';
-  if (birim !== 'adet' && miktar >= 1000) {
-    const buyuk = (miktar / 1000).toLocaleString('tr', { maximumFractionDigits: 2 });
-    return `${buyuk} ${birim === 'g' ? 'kg' : 'l'}`;
-  }
-  return `${miktar.toLocaleString('tr')} ${birim}`;
-}
+export const miktarYaz = (urun: string, miktar: number): string =>
+  yaz(miktar, urunler[urun]?.birim ?? 'g');
