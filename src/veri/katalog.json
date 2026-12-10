@@ -1,0 +1,102 @@
+{
+  "yumurta": {
+    "ad": "Yumurta",
+    "birim": "adet",
+    "reyon": "Süt ve yumurta"
+  },
+  "yumurta-beyazi": {
+    "ad": "Yumurta beyazı",
+    "birim": "g",
+    "reyon": "Süt ve yumurta"
+  },
+  "lor": {
+    "ad": "Lor peyniri",
+    "birim": "g",
+    "reyon": "Süt ve yumurta"
+  },
+  "yogurt": {
+    "ad": "Yoğurt",
+    "birim": "g",
+    "reyon": "Süt ve yumurta"
+  },
+  "tavuk-gogsu": {
+    "ad": "Tavuk göğsü",
+    "birim": "g",
+    "reyon": "Et ve balık"
+  },
+  "hindi-gogsu": {
+    "ad": "Hindi göğsü",
+    "birim": "g",
+    "reyon": "Et ve balık"
+  },
+  "yagsiz-kiyma": {
+    "ad": "Yağsız kıyma",
+    "birim": "g",
+    "reyon": "Et ve balık"
+  },
+  "mezgit": {
+    "ad": "Mezgit",
+    "birim": "g",
+    "reyon": "Et ve balık"
+  },
+  "yesillik": {
+    "ad": "Yeşillik",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "salatalik": {
+    "ad": "Salatalık",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "domates": {
+    "ad": "Domates",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "sogan": {
+    "ad": "Soğan",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "tatli-patates": {
+    "ad": "Tatlı patates",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "karisik-sebze": {
+    "ad": "Karışık sebze",
+    "birim": "g",
+    "reyon": "Manav"
+  },
+  "tam-bugday-ekmegi": {
+    "ad": "Tam buğday ekmeği",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  },
+  "siyah-pirinc": {
+    "ad": "Siyah pirinç",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  },
+  "karabugday": {
+    "ad": "Karabuğday",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  },
+  "kirmizi-mercimek": {
+    "ad": "Kırmızı mercimek",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  },
+  "makarna": {
+    "ad": "Makarna",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  },
+  "zeytinyagi": {
+    "ad": "Zeytinyağı",
+    "birim": "g",
+    "reyon": "Kuru gıda"
+  }
+}

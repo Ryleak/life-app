@@ -1,0 +1,37 @@
+{
+  "ad": "Lorlu omlet tabağı",
+  "ozet": "Protein ağırlıklı, hızlı kahvaltı.",
+  "sure": 12,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yumurta-beyazi",
+      "miktar": 60
+    },
+    {
+      "urun": "lor",
+      "miktar": 50
+    },
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 50
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 100
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    }
+  ],
+  "adimlar": [
+    "Yumurta, yumurta beyazı ve loru çırp.",
+    "Tavada kısık ateşte, kapağı kapalı pişir.",
+    "Ekmek, domates ve salatalıkla ye."
+  ]
+}

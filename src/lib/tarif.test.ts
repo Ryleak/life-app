@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+import { miktarYaz, tarifSemasi } from './tarif';
+
+const tarif = (urun: string) => ({
+  ad: 'Deneme',
+  ozet: 'Deneme tarifi',
+  sure: 10,
+  porsiyon: 1,
+  malzemeler: [{ urun, miktar: 100 }],
+  adimlar: ['Pişir.'],
+});
+
+describe('tarif', () => {
+  it('katalogdaki ürünü kabul eder', () => {
+    expect(tarifSemasi.safeParse(tarif('domates')).success).toBe(true);
+  });
+
+  it.each(['olmayan-urun', 'toString'])('katalogda olmayan ürünü reddeder: %s', (urun) => {
+    expect(tarifSemasi.safeParse(tarif(urun)).success).toBe(false);
+  });
+
+  it('miktarı okunur yazar', () => {
+    expect(miktarYaz('yumurta', 10)).toBe('10 adet');
+    expect(miktarYaz('domates', 700)).toBe('700 g');
+    expect(miktarYaz('tavuk-gogsu', 1500)).toBe('1,5 kg');
+  });
+});

@@ -1,0 +1,29 @@
+{
+  "ad": "Hindi sote, karabuğday",
+  "ozet": "Yeşillikli, hafif akşam yemeği.",
+  "sure": 25,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "karabugday",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 100
+    }
+  ],
+  "adimlar": [
+    "Karabuğdayı 15 dakika haşla.",
+    "Çözülmüş hindiyi yağda içi tamamen pişene kadar sotele.",
+    "Yeşillikle birlikte ye."
+  ]
+}

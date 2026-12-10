@@ -1,0 +1,25 @@
+{
+  "ad": "Mercimek çorbası",
+  "ozet": "Az malzemeyle sıcak çorba.",
+  "sure": 30,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "kirmizi-mercimek",
+      "miktar": 60
+    },
+    {
+      "urun": "sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğanı yağda kavur.",
+    "Mercimek ve 3 su bardağı suyu ekle, 20 dakika pişir.",
+    "Çırp, tuzla."
+  ]
+}

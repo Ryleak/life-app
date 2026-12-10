@@ -1,0 +1,44 @@
+import { z } from 'zod';
+
+// ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
+export const ANAHTAR = 'life-app:durum';
+export const BOZUK_ANAHTAR = 'life-app:bozuk';
+export const SURUM = 1;
+
+// looseObject: eski sürüm, tanımadığı alanı silmez.
+const durumSemasi = z.looseObject({ surum: z.literal(SURUM) });
+export type Durum = z.infer<typeof durumSemasi>;
+type Depolama = Pick<Storage, 'getItem' | 'setItem'>;
+
+export const bosDurum = (): Durum => ({ surum: SURUM });
+
+function coz(metin: string): Durum | null {
+  try {
+    const sonuc = durumSemasi.safeParse(JSON.parse(metin));
+    return sonuc.success ? sonuc.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Okunamayan kayıt silinmez; kurtarılabilsin diye ayrı anahtara alınır. */
+export function yukle(depolama: Depolama): Durum {
+  const ham = depolama.getItem(ANAHTAR);
+  if (ham === null) return bosDurum();
+  const durum = coz(ham);
+  if (durum) return durum;
+  depolama.setItem(BOZUK_ANAHTAR, ham);
+  return bosDurum();
+}
+
+export function kaydet(durum: Durum, depolama: Depolama): void {
+  depolama.setItem(ANAHTAR, JSON.stringify(durum));
+}
+
+export const disaAktar = (durum: Durum): string => JSON.stringify(durum, null, 2);
+
+export function iceAktar(metin: string): Durum {
+  const durum = coz(metin);
+  if (!durum) throw new Error('Bu dosya bir life-app yedeği değil. Verine dokunulmadı.');
+  return durum;
+}
