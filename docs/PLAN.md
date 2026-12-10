@@ -36,7 +36,7 @@
 - [x] Haftalık menü önerisi ve tek dokunuşla sepete aktarma
 
 ## Faz 5: Yedek ve herkese açma
-- [ ] Şifreli gizli Gist eşitlemesi
-- [ ] İlk kullanım adımları ve örnek veri
-- [ ] SKT tarihlerini takvime ekleme
+- [x] Şifreli gizli Gist eşitlemesi
+- [x] İlk kullanım adımları ve örnek veri
+- [x] SKT tarihlerini takvime ekleme
 - [ ] LinkedIn yayını

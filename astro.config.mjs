@@ -14,7 +14,7 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        "connect-src 'self'",
+        "connect-src 'self' https://api.github.com",
         "font-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",

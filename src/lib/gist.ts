@@ -1,0 +1,123 @@
+import { z } from 'zod';
+
+const ADRES = 'https://api.github.com/gists';
+const DOSYA = 'life-app.sifreli.json';
+
+/** Yalnız bu cihazda durur; yedeğe ve dışa aktarıma girmez. */
+export const GIST_ANAHTARI = 'life-app:gist';
+const ayarSemasi = z.object({
+  anahtar: z.string().min(1),
+  id: z.string().optional(),
+  /** Bu cihazın bildiği son bulut sürümü. */
+  surum: z.string().optional(),
+});
+export type GistAyari = z.infer<typeof ayarSemasi>;
+
+export function gistAyariOku(depolama: Pick<Storage, 'getItem'>): GistAyari | null {
+  try {
+    return ayarSemasi.parse(JSON.parse(depolama.getItem(GIST_ANAHTARI) ?? ''));
+  } catch {
+    return null;
+  }
+}
+
+const gistSemasi = z.object({
+  id: z.string(),
+  updated_at: z.string(),
+  files: z.record(
+    z.string(),
+    z.object({ content: z.string().optional(), truncated: z.boolean().optional() }),
+  ),
+});
+type Gist = z.infer<typeof gistSemasi>;
+
+/** Buluttaki yedek bu cihazın bilmediği bir sürüm; üzerine yazmadan sorulur. */
+export class BulutYeniHatasi extends Error {
+  constructor() {
+    super('Bulutta bu cihazın görmediği bir yedek var.');
+  }
+}
+
+type Getir = typeof fetch;
+
+async function iste(anahtar: string, yol: string, secenek: RequestInit, getir: Getir) {
+  let y: Response;
+  try {
+    y = await getir(`${ADRES}${yol}`, {
+      ...secenek,
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${anahtar}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+    });
+  } catch {
+    throw new Error('GitHub’a ulaşılamadı. İnternetini denetle.');
+  }
+  if (y.status === 404) return null;
+  if (y.status === 401 || y.status === 403)
+    throw new Error('GitHub anahtarı geçersiz ya da Gist yetkisi yok.');
+  if (!y.ok) throw new Error(`GitHub isteği kabul etmedi (${y.status}).`);
+  return (await y.json()) as unknown;
+}
+
+async function bul(ayar: GistAyari, getir: Getir): Promise<Gist | null> {
+  if (ayar.id) {
+    const g = await iste(ayar.anahtar, `/${encodeURIComponent(ayar.id)}`, {}, getir);
+    if (g) return gistSemasi.parse(g);
+  }
+  // Yeni cihaz: yedek, dosya adından bulunur.
+  for (let sayfa = 1; sayfa <= 10; sayfa++) {
+    const l = z
+      .array(gistSemasi)
+      .parse((await iste(ayar.anahtar, `?per_page=100&page=${sayfa}`, {}, getir)) ?? []);
+    const g = l.find((x) => Object.hasOwn(x.files, DOSYA));
+    if (g)
+      return gistSemasi.parse(await iste(ayar.anahtar, `/${encodeURIComponent(g.id)}`, {}, getir));
+    if (l.length < 100) break;
+  }
+  return null;
+}
+
+const sonAyar = (ayar: GistAyari, g: Gist): GistAyari => ({
+  ...ayar,
+  id: g.id,
+  surum: g.updated_at,
+});
+
+export async function bulutaYaz(
+  ayar: GistAyari,
+  sifreli: string,
+  zorla = false,
+  getir: Getir = fetch,
+): Promise<GistAyari> {
+  const var_ = await bul(ayar, getir);
+  if (var_ && var_.updated_at !== ayar.surum && !zorla) throw new BulutYeniHatasi();
+  const g = await iste(
+    ayar.anahtar,
+    var_ ? `/${encodeURIComponent(var_.id)}` : '',
+    {
+      method: var_ ? 'PATCH' : 'POST',
+      body: JSON.stringify({
+        description: 'life-app yedeği (şifreli)',
+        files: { [DOSYA]: { content: sifreli } },
+        ...(var_ ? {} : { public: false }),
+      }),
+    },
+    getir,
+  );
+  return sonAyar(ayar, gistSemasi.parse(g));
+}
+
+export async function buluttanOku(
+  ayar: GistAyari,
+  getir: Getir = fetch,
+): Promise<{ ayar: GistAyari; sifreli: string }> {
+  const g = await bul(ayar, getir);
+  const dosya = g?.files[DOSYA];
+  if (!g || !dosya) throw new Error('Bulutta yedek bulunamadı.');
+  if (dosya.truncated || dosya.content === undefined)
+    throw new Error('Buluttaki yedek çok büyük, okunamadı.');
+  return { ayar: sonAyar(ayar, g), sifreli: dosya.content };
+}

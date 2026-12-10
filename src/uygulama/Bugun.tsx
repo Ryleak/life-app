@@ -1,6 +1,7 @@
 import { alisverisListesi } from '../lib/alisveris';
 import { eksikler, gunKaydi, seciliKalemler, siradakiOgun } from '../lib/gunluk';
 import { miktarYaz } from '../lib/katalog';
+import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/stok';
 import Cizim from './Cizim';
@@ -90,6 +91,23 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
             <small class="soluk">{alinacak} ürün eksik</small>
           </span>
         </a>
+      )}
+      {bosMu(durum) && (
+        <section class="kutu">
+          <h2>Üç adımda başla</h2>
+          <ol class="adimlar">
+            <li>Evdekileri yaz: aşağıdaki “Ürün ekle”ye dokun.</li>
+            <li>Öğün ve antrenman programını ekle.</li>
+            <li>Alışveriş listen ve yemek önerilerin kendiliğinden çıksın.</li>
+          </ol>
+          <button
+            type="button"
+            class="dugme ikincil"
+            onClick={() => p.degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
+          >
+            Önce örnekle dene
+          </button>
+        </section>
       )}
       {!programVar && (
         <section class="kutu">
