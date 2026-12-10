@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { partiSemasi } from './stok';
 
 // ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
 export const ANAHTAR = 'life-app:durum';
@@ -6,7 +7,12 @@ export const BOZUK_ANAHTAR = 'life-app:bozuk';
 export const SURUM = 1;
 
 // looseObject: eski sürüm, tanımadığı alanı silmez.
-const durumSemasi = z.looseObject({ surum: z.literal(SURUM) });
+const durumSemasi = z.looseObject({
+  surum: z.literal(SURUM),
+  stok: z.array(partiSemasi).optional(),
+  /** Ürün kaç kez eklendi; sık alınanları sıralar. */
+  sayac: z.record(z.string(), z.number()).optional(),
+});
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;
 

@@ -1,16 +1,38 @@
 import { useEffect, useState } from 'preact/hooks';
 import { yol } from '../lib/yol';
+import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
+import type { Parti } from '../lib/stok';
+import { bugunIso } from '../lib/tarih';
+import '../stil/mutfak.css';
 import Ayarlar from './Ayarlar';
+import Bugun from './Bugun';
+import Ekle from './Ekle';
+import Mutfak from './Mutfak';
+import UrunPenceresi from './UrunPenceresi';
+
+interface Bildirim {
+  metin: string;
+  /** Geri al bu duruma döner. */
+  onceki?: Durum;
+}
+
+function ilkDurum(): Durum {
+  try {
+    return yukle(localStorage);
+  } catch {
+    return bosDurum();
+  }
+}
 
 const EKRANLAR = {
   bugun: {
     ad: 'Bugün',
-    ozet: 'Sıradaki öğün, tarihi yaklaşanlar ve antrenmanın burada toplanacak.',
+    ozet: 'Mutfağında bugün bakman gerekenler',
     ikon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   },
   mutfak: {
     ad: 'Mutfak',
-    ozet: 'Buzdolabı, dondurucu, kiler ve araç gerecin burada duracak.',
+    ozet: 'Ürüne dokun: miktarını ve tarihini değiştir',
     ikon: 'M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.5v-15A2.5 2.5 0 0 1 8.5 2zM6 9.5h12M9 5.5V7M9 13v3',
   },
   ogunler: {
@@ -39,6 +61,44 @@ function adresten(): Ekran | 'ayarlar' {
 
 export default function Uygulama() {
   const [ekran, setEkran] = useState(adresten);
+  const [durum, setDurum] = useState(ilkDurum);
+  const [bildirim, setBildirim] = useState<Bildirim | null>(null);
+  const [ekleAcik, setEkleAcik] = useState(false);
+  const [secili, setSecili] = useState<string[] | null>(null);
+  const [bugun, setBugun] = useState(() => bugunIso());
+
+  useEffect(() => {
+    // Başka sekmede yapılan değişiklik ezilmesin.
+    const tazele = () => setDurum(ilkDurum());
+    const gunTazele = () => setBugun(bugunIso());
+    window.addEventListener('storage', tazele);
+    document.addEventListener('visibilitychange', gunTazele);
+    return () => {
+      window.removeEventListener('storage', tazele);
+      document.removeEventListener('visibilitychange', gunTazele);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!bildirim) return;
+    const z = setTimeout(() => setBildirim(null), 7000);
+    return () => clearTimeout(z);
+  }, [bildirim]);
+
+  function degistir(yeni: Durum, metin?: string): boolean {
+    try {
+      kaydet(yeni, localStorage);
+    } catch {
+      setBildirim({ metin: 'Kaydedilemedi. Cihazında yer kalmamış olabilir.' });
+      return false;
+    }
+    setBildirim(metin ? { metin, onceki: durum } : null);
+    setDurum(yeni);
+    return true;
+  }
+
+  const stok = durum.stok ?? [];
+  const stokYaz = (yeni: Parti[], metin?: string) => degistir({ ...durum, stok: yeni }, metin);
 
   useEffect(() => {
     const degisti = () => {
@@ -61,7 +121,9 @@ export default function Uygulama() {
         <p class="soluk">{ekran === 'ayarlar' ? 'Tema ve yedek' : EKRANLAR[ekran].ozet}</p>
       </header>
       <main class="icerik">
-        {ekran === 'ayarlar' && <Ayarlar />}
+        {ekran === 'ayarlar' && <Ayarlar durum={durum} degistir={degistir} />}
+        {ekran === 'bugun' && <Bugun stok={stok} bugun={bugun} sec={setSecili} />}
+        {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}
         {ekran === 'mutfak' && (
           <a class="dugme" href={yol('tarifler/')}>
             Tariflere bak
@@ -73,6 +135,37 @@ export default function Uygulama() {
           </a>
         )}
       </main>
+      {(ekran === 'mutfak' || ekran === 'bugun') && (
+        <div class="yuzen">
+          <button type="button" class="dugme" onClick={() => setEkleAcik(true)}>
+            + Ürün ekle
+          </button>
+        </div>
+      )}
+      <div class="yuzen bildirim" role="status">
+        {bildirim && (
+          <p>
+            {bildirim.metin}
+            {bildirim.onceki && (
+              <button type="button" onClick={() => bildirim.onceki && degistir(bildirim.onceki)}>
+                Geri al
+              </button>
+            )}
+          </p>
+        )}
+      </div>
+      {ekleAcik && (
+        <Ekle durum={durum} bugun={bugun} degistir={degistir} kapat={() => setEkleAcik(false)} />
+      )}
+      {secili && (
+        <UrunPenceresi
+          partiler={stok.filter((p) => secili.includes(p.id))}
+          stok={stok}
+          bugun={bugun}
+          yaz={stokYaz}
+          kapat={() => setSecili(null)}
+        />
+      )}
       <nav class="menu" aria-label="Ana menü">
         {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
           <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>

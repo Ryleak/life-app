@@ -1,12 +1,10 @@
 import { useState } from 'preact/hooks';
-import { disaAktar, iceAktar, kaydet, yukle } from '../lib/depo';
+import { disaAktar, iceAktar, type Durum } from '../lib/depo';
 
 type Tema = 'acik' | 'koyu';
 
-function indir() {
-  const adres = URL.createObjectURL(
-    new Blob([disaAktar(yukle(localStorage))], { type: 'application/json' }),
-  );
+function indir(durum: Durum) {
+  const adres = URL.createObjectURL(new Blob([disaAktar(durum)], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = adres;
   a.download = `life-app-yedek-${new Date().toLocaleDateString('sv')}.json`;
@@ -14,7 +12,13 @@ function indir() {
   setTimeout(() => URL.revokeObjectURL(adres), 1000);
 }
 
-export default function Ayarlar() {
+export default function Ayarlar({
+  durum,
+  degistir,
+}: {
+  durum: Durum;
+  degistir: (yeni: Durum) => boolean;
+}) {
   const [tema, setTema] = useState(document.documentElement.dataset['tema'] as Tema);
   const [mesaj, setMesaj] = useState<{ metin: string; hata: boolean } | null>(null);
 
@@ -28,10 +32,9 @@ export default function Ayarlar() {
     const dosya = girdi.files?.[0];
     if (!dosya) return;
     try {
-      const durum = iceAktar(await dosya.text());
+      const yeni = iceAktar(await dosya.text());
       if (confirm('Bu cihazdaki veriler yedektekiyle değiştirilecek. Devam edilsin mi?')) {
-        kaydet(durum, localStorage);
-        setMesaj({ metin: 'Yedek geri yüklendi.', hata: false });
+        if (degistir(yeni)) setMesaj({ metin: 'Yedek geri yüklendi.', hata: false });
       }
     } catch (e) {
       setMesaj({ metin: e instanceof Error ? e.message : 'Dosya okunamadı.', hata: true });
@@ -61,7 +64,7 @@ export default function Ayarlar() {
         <h2>Yedek</h2>
         <p class="soluk">Verilerin yalnız bu cihazda durur. Yedeği dosya olarak sakla.</p>
         <div class="ikili">
-          <button type="button" class="dugme" onClick={indir}>
+          <button type="button" class="dugme" onClick={() => indir(durum)}>
             Yedek indir
           </button>
           <label class="dugme ikincil">
