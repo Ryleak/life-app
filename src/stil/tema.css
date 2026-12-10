@@ -1,0 +1,218 @@
+:root {
+  --bg: #dfebef;
+  --yuz: #fff;
+  --yuz2: #e6f0f3;
+  --cizgi: #c8dce2;
+  --yazi: #0e2a31;
+  --soluk: #456069;
+  --ana: #0b6673;
+  --ana-ust: #fff;
+  --sahne: #0b6673;
+  --sahne-yazi: #fff;
+  --sahne-soluk: #e3f2f4;
+  --kotu: #b42a1c;
+  --hardal: #f2b632;
+  color-scheme: light;
+}
+[data-tema='koyu'] {
+  --bg: #0a1e24;
+  --yuz: #12303a;
+  --yuz2: #1a3e49;
+  --cizgi: #28515d;
+  --yazi: #e9f5f7;
+  --soluk: #a3c1c9;
+  --ana: #62ccd6;
+  --ana-ust: #04242a;
+  --sahne: #0d4450;
+  --kotu: #ff9c8a;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--yazi);
+  font:
+    16px/1.45 'Bricolage Grotesque Variable',
+    system-ui,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--hardal);
+  outline-offset: 2px;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.soluk {
+  color: var(--soluk);
+}
+.kotu {
+  color: var(--kotu);
+}
+.sayfa {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.ust {
+  background-color: var(--sahne);
+  background-image:
+    linear-gradient(90deg, #ffffff12 50%, transparent 50%),
+    linear-gradient(#ffffff12 50%, transparent 50%);
+  background-size: 44px 44px;
+  color: var(--sahne-yazi);
+  padding: calc(30px + env(safe-area-inset-top)) 20px 28px;
+  border-radius: 0 0 36px 36px;
+}
+.ust a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.ust .soluk {
+  color: var(--sahne-soluk);
+  margin-top: 6px;
+}
+.icerik {
+  padding: 22px 20px;
+  display: grid;
+  gap: 14px;
+}
+.kutu {
+  background: var(--yuz);
+  border-radius: 26px;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+.dugme {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 16px;
+  background: var(--ana);
+  color: var(--ana-ust);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.dugme.ikincil {
+  background: var(--yuz2);
+  color: var(--yazi);
+}
+.icerik > .dugme.ikincil {
+  background: var(--yuz);
+}
+.dugme:has(input:focus-visible) {
+  outline: 3px solid var(--hardal);
+  outline-offset: 2px;
+}
+.ikili {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.menu {
+  position: fixed;
+  inset: auto 0 0;
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--yuz);
+  border-top: 1px solid var(--cizgi);
+  padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+}
+.menu a {
+  min-height: 56px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--soluk);
+  text-decoration: none;
+}
+.menu span {
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+}
+.menu svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu [aria-current] {
+  color: var(--yazi);
+  font-weight: 700;
+}
+.menu [aria-current] span {
+  background: var(--ana);
+  color: var(--ana-ust);
+}
+.tarifler {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.tarifler a {
+  text-decoration: none;
+}
+.malzeme {
+  list-style: none;
+  padding: 0;
+}
+.malzeme li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed var(--cizgi);
+}
+.adimlar {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}

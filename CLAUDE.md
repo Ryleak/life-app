@@ -1,0 +1,50 @@
+# life-app çalışma kuralları
+
+Bu dosya bağlayıcıdır. Değişmezler (§3) yalnız ADR ile değişir.
+Yol haritası: [docs/PLAN.md](docs/PLAN.md) · Kararlar: [docs/adr/](docs/adr/README.md) · Tehdit modeli: [docs/tehdit-modeli.md](docs/tehdit-modeli.md)
+
+## 1. Amaç
+
+Mutfak, öğün, alışveriş, spor ve takviye takibi. Önce sahibi kullanır, sonra herkese açılır.
+
+Akış: öğün planı → haftalık ihtiyaç → eksi mutfaktaki stok → alışveriş listesi → alınan mutfağa girer → yenen stoktan düşer.
+
+## 2. Yığın (sürüm değişikliği = ADR)
+
+Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: GitHub Actions ile GitHub Pages. → ADR-0001
+
+## 3. Değişmezler
+
+**Veri (ADR-0002)**
+1. Kullanıcının verisi kendi cihazında durur. Repoya kişisel program, ölçü, takviye ya da stok girmez; yalnız genel katalog ve tarifler girer.
+2. Cihazdan dışarı çıkan her yedek ya dosya olarak indirilir ya da şifrelenmiş olur.
+3. Okunamayan kayıt silinmez; kurtarma anahtarına taşınır.
+4. Bütün depolama ve önbellek adları `life-app` önekini taşır; alan adı diğer projelerle ortaktır.
+
+**Hesap (ADR-0003)**
+5. Alışveriş listesi saklanmaz; plandan ve stoktan her seferinde hesaplanır. Saklanan yalnız elle eklenenlerdir.
+6. Son kullanma tarihi geçmiş ürün stok sayılmaz ve yemek önerisine girmez.
+7. Tarif malzemesi katalogdaki bir üründür; değilse derleme durur.
+
+**İçerik ve güvenlik**
+8. Tarifler özgün yazılır; başka siteden metin ya da görsel kopyalanmaz. → ADR-0003
+9. Ham HTML basılmaz, dış betik yüklenmez; içerik güvenlik politikası her sayfada vardır. → ADR-0001
+
+## 4. Kod kuralları
+
+- Kod adları ve yorumlar Türkçe (ASCII); arayüz metni sade Türkçe.
+- İş mantığı `src/lib/` altında saf fonksiyon ve testli; ekranlar `src/uygulama/`; içerik `src/content/`; katalog `src/veri/`.
+- Her iç bağlantı `yol()` ile yazılır (site alt klasörde yayımlanır).
+- Renkler yalnız `src/stil/tema.css` değişkenlerinden gelir; açık ve koyu tema birlikte sınanır.
+- Dokunma alanı en az 44 px, kontrast WCAG AA. Sık yapılan iş en çok iki dokunuş.
+- Commit: `faz-N: kısa açıklama`.
+- Faz bitti: `pnpm check` yeşil, tarayıcıda iki temada gezildi, PLAN kutuları işaretli, onay alındı.
+
+## 5. Komutlar
+
+`pnpm dev` · `pnpm check` (hepsi) · `pnpm test` · `pnpm lint` · `pnpm typecheck` · `pnpm build` · `pnpm preview`
+
+## 6. Çalışma kuralları
+
+- İş bir dalda yapılır; ana dala birleştirme canlıya yayın demektir ve onay ister.
+- `onizleme/` ve `kisisel/` yereldir, repoya girmez.

@@ -1,0 +1,12 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Uygulama from '../uygulama/Uygulama';
+---
+
+<Taban baslik="life-app">
+  <Uygulama client:only="preact">
+    <p slot="fallback" class="icerik">
+      Açılıyor…
+    </p>
+  </Uygulama>
+</Taban>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Taban from '../../layouts/Taban.astro';
+import { yol } from '../../lib/yol';
+
+const tarifler = (await getCollection('tarifler')).sort((a, b) =>
+  a.data.ad.localeCompare(b.data.ad, 'tr'),
+);
+---
+
+<Taban baslik="Tarifler | life-app" aciklama="Evdeki malzemeyle yapılan tarifler.">
+  <div class="sayfa">
+    <header class="ust">
+      <a href={yol('#mutfak')}>Mutfağa dön</a>
+      <h1>Tarifler</h1>
+      <p class="soluk">{tarifler.length} tarif</p>
+    </header>
+    <main class="icerik">
+      <ul class="tarifler">
+        {tarifler.map((t) => (
+          <li>
+            <a class="kutu" href={yol(`tarifler/${t.id}/`)}>
+              <h2>{t.data.ad}</h2>
+              <p class="soluk">
+                {t.data.sure} dk. {t.data.ozet}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </div>
+</Taban>

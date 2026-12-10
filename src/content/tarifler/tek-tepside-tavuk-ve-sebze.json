@@ -1,0 +1,29 @@
+{
+  "ad": "Tek tepside tavuk ve sebze",
+  "ozet": "Fırına ver, işine bak.",
+  "sure": 40,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "tatli-patates",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 100
+    }
+  ],
+  "adimlar": [
+    "Patates ve tavuğu doğra, yağla karıştır.",
+    "200 derecede 20 dakika pişir.",
+    "Sebzeyi ekle, tavuğun içi tamamen pişene kadar 15 dakika daha tut."
+  ]
+}

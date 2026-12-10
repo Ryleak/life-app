@@ -1,0 +1,29 @@
+{
+  "ad": "Tavuklu siyah pirinç kâsesi",
+  "ozet": "Sote tavuk ve yeşillikle doyurucu bir kâse.",
+  "sure": 45,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "siyah-pirinc",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 100
+    }
+  ],
+  "adimlar": [
+    "Pirinci kısık ateşte 35-40 dakika haşla.",
+    "Tavuğu kuşbaşı doğra, yağda içi tamamen pişene kadar sotele.",
+    "Pirinci kâseye al, tavuğu ve yeşilliği üstüne koy."
+  ]
+}

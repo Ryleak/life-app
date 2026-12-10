@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '../stil/tema.css';
+import { yol } from '../lib/yol';
+
+interface Props {
+  baslik: string;
+  aciklama?: string;
+}
+const { baslik, aciklama = 'Mutfağını, öğünlerini, alışverişini ve sporunu tek yerden takip et.' } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta name="theme-color" content="#0b6673" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href={yol('manifest.webmanifest')} />
+    <link rel="icon" href={yol('ikon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={yol('ikon-192.png')} />
+    <script is:inline src={yol('tema.js')}></script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { yol } from '../lib/yol';
+
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            await navigator.serviceWorker.register(yol('sw.js'), { scope: yol() });
+            const kayit = await navigator.serviceWorker.ready;
+            const dosyalar = performance.getEntriesByType('resource').map((k) => k.name);
+            kayit.active?.postMessage([location.href.split('#')[0], ...dosyalar]);
+          } catch {
+            // Çevrimdışı destek kurulamazsa site çevrimiçi çalışmaya devam eder.
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

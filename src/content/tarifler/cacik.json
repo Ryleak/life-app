@@ -1,0 +1,17 @@
+{
+  "ad": "Cacık",
+  "ozet": "Beş dakikada serin bir eşlikçi.",
+  "sure": 5,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 150
+    }
+  ],
+  "adimlar": ["Salatalığı rendele.", "Yoğurt ve biraz suyla karıştır, tuzla."]
+}

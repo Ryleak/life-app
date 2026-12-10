@@ -1,0 +1,24 @@
+{
+  "ad": "Menemen",
+  "ozet": "Domatesli klasik kahvaltı.",
+  "sure": 15,
+  "porsiyon": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Domatesi yağda suyunu çekene kadar pişir.",
+    "Yumurtaları kır, tamamen pişene kadar karıştır."
+  ]
+}
