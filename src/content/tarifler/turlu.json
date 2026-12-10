@@ -1,0 +1,42 @@
+{
+  "ad": "Türlü",
+  "ozet": "Ne sebze varsa.",
+  "sure": 50,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patlican",
+      "miktar": 250
+    },
+    {
+      "urun": "kabak",
+      "miktar": 250
+    },
+    {
+      "urun": "patates",
+      "miktar": 250
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Soğanı çevir, sert sebzeleri ekle.",
+    "Diğerlerini ve domatesi koy.",
+    "Kapağı kapalı 30 dakika pişir."
+  ]
+}

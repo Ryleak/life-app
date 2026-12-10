@@ -1,0 +1,42 @@
+{
+  "ad": "Nohutlu şakşuka",
+  "ozet": "Tek tavada.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 100
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Biber ve sarımsağı yağda çevir.",
+    "Domates, nohut ve kimyonu ekle, 10 dakika pişir.",
+    "Çukur aç, yumurtaları kır, tamamen pişir."
+  ]
+}

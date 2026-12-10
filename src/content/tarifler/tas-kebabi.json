@@ -1,0 +1,38 @@
+{
+  "ad": "Tas kebabı",
+  "ozet": "Patatesli et.",
+  "sure": 70,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kusbasi",
+      "miktar": 500
+    },
+    {
+      "urun": "patates",
+      "miktar": 400
+    },
+    {
+      "urun": "havuc",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Eti soğanla kavur.",
+    "Salça ve suyla 40 dakika pişir.",
+    "Patates ve havucu ekle, 20 dakika daha tut."
+  ]
+}

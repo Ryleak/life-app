@@ -1,0 +1,34 @@
+{
+  "ad": "Yoğurtlu makarna",
+  "ozet": "Sarımsaklı yoğurtlu.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 180
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 250
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Yoğurdu sarımsakla çırp.",
+    "Makarnaya dök, pul biberli yağ gezdir."
+  ]
+}

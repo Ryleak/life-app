@@ -1,0 +1,34 @@
+{
+  "ad": "Ton balıklı salata",
+  "ozet": "Öğün olur.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 160
+    },
+    {
+      "urun": "marul",
+      "miktar": 120
+    },
+    {
+      "urun": "misir-konserve",
+      "miktar": 60
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "limon",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Sebzeleri doğra.", "Tonu süz, ekle.", "Limon ve yağla karıştır."]
+}

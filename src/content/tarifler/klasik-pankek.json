@@ -1,0 +1,34 @@
+{
+  "ad": "Klasik pankek",
+  "ozet": "Hafta sonu için.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "un",
+      "miktar": 130
+    },
+    {
+      "urun": "sut",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 5
+    },
+    {
+      "urun": "seker",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Kuru malzemeyi karıştır, süt ve yumurtayı ekle.",
+    "On dakika dinlendir.",
+    "Yağsız tavada iki yüzünü pişir."
+  ]
+}

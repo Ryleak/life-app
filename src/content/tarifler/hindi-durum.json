@@ -1,0 +1,30 @@
+{
+  "ad": "Hindi dürüm",
+  "ozet": "Pişirmeden öğle.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hindi-fume",
+      "miktar": 80
+    },
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "marul",
+      "miktar": 40
+    },
+    {
+      "urun": "labne",
+      "miktar": 30
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    }
+  ],
+  "adimlar": ["Lavaşa labne sür.", "Hindi ve sebzeleri diz.", "Sıkıca sar, ortadan kes."]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Kabak sandal",
+  "ozet": "Kaşarlı fırın.",
+  "sure": 45,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kabak",
+      "miktar": 700
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "kasar",
+      "miktar": 60
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Kabakları ikiye böl, içini oy.",
+    "Kıymayı sebzelerle tamamen kavur, doldur.",
+    "Kaşarı serp, 200 derecede 25 dakika pişir."
+  ]
+}

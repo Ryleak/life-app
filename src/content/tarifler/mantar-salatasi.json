@@ -1,0 +1,30 @@
+{
+  "ad": "Mantar salatası",
+  "ozet": "Ilık.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "mantar",
+      "miktar": 300
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 4
+    },
+    {
+      "urun": "limon",
+      "miktar": 25
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Mantarı suyunu çekene kadar kavur.", "Sarımsak, limon ve maydanozla karıştır."]
+}

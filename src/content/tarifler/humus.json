@@ -1,0 +1,34 @@
+{
+  "ad": "Humus",
+  "ozet": "Blenderda.",
+  "sure": 10,
+  "porsiyon": 4,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 400
+    },
+    {
+      "urun": "tahin",
+      "miktar": 50
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": ["Nohudu yıka.", "Hepsini az suyla pürüzsüz olana kadar çek.", "Yağ gezdir."]
+}

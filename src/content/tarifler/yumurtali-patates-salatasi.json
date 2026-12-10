@@ -1,0 +1,34 @@
+{
+  "ad": "Yumurtalı patates salatası",
+  "ozet": "Mayonezsiz.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 500
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 100
+    },
+    {
+      "urun": "hardal",
+      "miktar": 10
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Patates ve yumurtayı haşla, yumurtalar katı olsun.",
+    "Doğra.",
+    "Yoğurt, hardal ve dereotuyla karıştır."
+  ]
+}

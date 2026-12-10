@@ -1,0 +1,30 @@
+{
+  "ad": "Tavuklu mantar sote",
+  "ozet": "Suyunu çeken lezzet.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "mantar",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu yağda tamamen pişir, kenara al.",
+    "Mantar ve soğanı kavur.",
+    "Birleştir, iki dakika çevir."
+  ]
+}

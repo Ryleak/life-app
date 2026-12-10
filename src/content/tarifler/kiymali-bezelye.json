@@ -1,0 +1,38 @@
+{
+  "ad": "Kıymalı bezelye",
+  "ozet": "Donuk bezelyeyle.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "bezelye",
+      "miktar": 450
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 200
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kıyma ve soğanı tamamen kavur.",
+    "Salça, bezelye ve patatesi ekle.",
+    "Bir bardak suyla 20 dakika pişir."
+  ]
+}

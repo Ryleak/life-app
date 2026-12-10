@@ -1,0 +1,42 @@
+{
+  "ad": "Sebzeli noodle usulü makarna",
+  "ozet": "Wok tadında.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 160
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "kirmizi-lahana",
+      "miktar": 100
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 80
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 25
+    },
+    {
+      "urun": "susam",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Sebzeleri yüksek ateşte çevir.",
+    "Soya ve makarnayı ekle, susam serp."
+  ]
+}

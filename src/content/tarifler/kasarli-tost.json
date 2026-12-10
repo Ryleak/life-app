@@ -1,0 +1,22 @@
+{
+  "ad": "Kaşarlı tost",
+  "ozet": "Çıtır ve sade.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 80
+    },
+    {
+      "urun": "kasar",
+      "miktar": 50
+    },
+    {
+      "urun": "domates",
+      "miktar": 50
+    }
+  ],
+  "adimlar": ["Ekmeğe kaşar ve domates diz.", "Kapat, tost makinesinde kızart."]
+}

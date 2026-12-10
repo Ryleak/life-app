@@ -1,0 +1,30 @@
+{
+  "ad": "Fırında somon",
+  "ozet": "Limonlu dereotlu.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 350
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Somonu yağ ve limonla ov.",
+    "200 derecede 12-15 dakika pişir.",
+    "Çatalla ayrılınca dereotuyla sun."
+  ]
+}

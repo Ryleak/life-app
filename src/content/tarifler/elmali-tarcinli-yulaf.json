@@ -1,0 +1,34 @@
+{
+  "ad": "Elmalı tarçınlı yulaf",
+  "ozet": "Sıcak elma kokulu.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 50
+    },
+    {
+      "urun": "sut",
+      "miktar": 250
+    },
+    {
+      "urun": "elma",
+      "miktar": 120
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 2
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Elmayı rendele, tarçınla tencerede çevir.",
+    "Yulaf ve sütü ekle, koyulaşana kadar pişir.",
+    "Ceviz serp."
+  ]
+}

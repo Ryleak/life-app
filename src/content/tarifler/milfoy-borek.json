@@ -1,0 +1,30 @@
+{
+  "ad": "Milföy börek",
+  "ozet": "Hazır hamurla.",
+  "sure": 30,
+  "porsiyon": 6,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "milfoy",
+      "miktar": 400
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Hamuru çözdür, peynirli içle doldur.",
+    "Yumurta sür.",
+    "200 derecede kızarana kadar 18-20 dakika pişir."
+  ]
+}

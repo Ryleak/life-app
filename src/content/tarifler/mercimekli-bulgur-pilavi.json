@@ -1,0 +1,30 @@
+{
+  "ad": "Mercimekli bulgur pilavı",
+  "ozet": "Mücedderenin yakını.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "yesil-mercimek",
+      "miktar": 120
+    },
+    {
+      "urun": "bulgur",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Mercimeği haşla.",
+    "Soğanı kahverengileşene kadar kavur.",
+    "Bulgur, mercimek ve 400 ml suyla demle."
+  ]
+}

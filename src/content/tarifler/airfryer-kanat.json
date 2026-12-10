@@ -1,0 +1,30 @@
+{
+  "ad": "Airfryer kanat",
+  "ozet": "Az yağlı kanat.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-kanat",
+      "miktar": 700
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 5
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Kanatları kurula, baharatla ov.",
+    "190 derecede 12 dakika pişir.",
+    "Çevir, içi pişene kadar 10-12 dakika daha tut."
+  ]
+}

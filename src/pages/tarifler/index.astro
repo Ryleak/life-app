@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import Taban from '../../layouts/Taban.astro';
+import { OGUN_TURLERI } from '../../lib/tarif';
 import { yol } from '../../lib/yol';
 
 const tarifler = (await getCollection('tarifler')).sort((a, b) =>
   a.data.ad.localeCompare(b.data.ad, 'tr'),
 );
+const bolumler = Object.entries(OGUN_TURLERI)
+  .map(([k, ad]) => ({ k, ad, l: tarifler.filter((t) => t.data.ogun === k) }))
+  .filter((b) => b.l.length > 0);
 ---
 
 <Taban baslik="Tarifler | life-app" aciklama="Evdeki malzemeyle yapılan tarifler.">
@@ -16,18 +20,33 @@ const tarifler = (await getCollection('tarifler')).sort((a, b) =>
       <p class="soluk">{tarifler.length} tarif</p>
     </header>
     <main class="icerik">
-      <ul class="tarifler">
-        {tarifler.map((t) => (
-          <li>
-            <a class="kutu" href={yol(`tarifler/${t.id}/`)}>
-              <h2>{t.data.ad}</h2>
-              <p class="soluk">
-                {t.data.sure} dk. {t.data.ozet}
-              </p>
-            </a>
-          </li>
+      <a class="dugme" href={yol('#tarifler')}>
+        Evdekilere göre öner
+      </a>
+      <nav class="cipler" aria-label="Öğünler">
+        {bolumler.map((b) => (
+          <a class="cip" href={`#${b.k}`}>
+            {b.ad} ({b.l.length})
+          </a>
         ))}
-      </ul>
+      </nav>
+      {bolumler.map((b) => (
+        <>
+          <h2 id={b.k}>{b.ad}</h2>
+          <ul class="tarifler">
+            {b.l.map((t) => (
+              <li>
+                <a class="kutu" href={yol(`tarifler/${t.id}/`)}>
+                  <h2>{t.data.ad}</h2>
+                  <p class="soluk">
+                    {t.data.sure} dk. {t.data.ozet}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
     </main>
   </div>
 </Taban>

@@ -1,0 +1,38 @@
+{
+  "ad": "Çoban salata",
+  "ozet": "Her yemeğin yanına.",
+  "sure": 10,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 200
+    },
+    {
+      "urun": "biber",
+      "miktar": 50
+    },
+    {
+      "urun": "sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Hepsini küçük doğra.", "Yağ, limon ve tuzla karıştır."]
+}

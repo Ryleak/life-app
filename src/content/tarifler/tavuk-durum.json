@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuk dürüm",
+  "ozet": "Evde dürüm.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "marul",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu şerit kes, baharatla tamamen pişir.",
+    "Lavaşa yoğurt sür, sebzeleri diz.",
+    "Tavuğu koy, sar."
+  ]
+}

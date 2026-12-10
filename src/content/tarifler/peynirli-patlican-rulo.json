@@ -1,0 +1,34 @@
+{
+  "ad": "Peynirli patlıcan rulo",
+  "ozet": "Fırında.",
+  "sure": 40,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patlican",
+      "miktar": 600
+    },
+    {
+      "urun": "lor",
+      "miktar": 150
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "kasar",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Patlıcanı ince dilimle, yağla fırınla.",
+    "Lor koyup sar.",
+    "Domates sosu ve kaşarla 15 dakika daha pişir."
+  ]
+}

@@ -1,22 +1,25 @@
 import { useState } from 'preact/hooks';
-import { disaAktar, iceAktar, type Durum } from '../lib/depo';
+import { disaAktar, iceAktar } from '../lib/depo';
 
+import { sktTakvimi } from '../lib/takvim';
+import Bulut from './Bulut';
 import type { EkranOzellik } from './ortak';
 import { ProgramYapistir } from './ProgramDuzenle';
 
 type Tema = 'acik' | 'koyu';
 
-function indir(durum: Durum) {
-  const adres = URL.createObjectURL(new Blob([disaAktar(durum)], { type: 'application/json' }));
+function indir(icerik: string, ad: string, type: string) {
+  const adres = URL.createObjectURL(new Blob([icerik], { type }));
   const a = document.createElement('a');
   a.href = adres;
-  a.download = `life-app-yedek-${new Date().toLocaleDateString('sv')}.json`;
+  a.download = ad;
   a.click();
   setTimeout(() => URL.revokeObjectURL(adres), 1000);
 }
 
 export default function Ayarlar(p: EkranOzellik) {
-  const { durum, degistir } = p;
+  const { durum, bugun, degistir } = p;
+  const takvim = sktTakvimi(durum.stok ?? [], bugun);
   const [yapistir, setYapistir] = useState(false);
   const [tema, setTema] = useState(document.documentElement.dataset['tema'] as Tema);
   const [mesaj, setMesaj] = useState<{ metin: string; hata: boolean } | null>(null);
@@ -71,7 +74,13 @@ export default function Ayarlar(p: EkranOzellik) {
         <h2>Yedek</h2>
         <p class="soluk">Verilerin yalnız bu cihazda durur. Yedeği dosya olarak sakla.</p>
         <div class="ikili">
-          <button type="button" class="dugme" onClick={() => indir(durum)}>
+          <button
+            type="button"
+            class="dugme"
+            onClick={() =>
+              indir(disaAktar(durum), `life-app-yedek-${bugun}.json`, 'application/json')
+            }
+          >
             Yedek indir
           </button>
           <label class="dugme ikincil">
@@ -89,6 +98,23 @@ export default function Ayarlar(p: EkranOzellik) {
             {mesaj.metin}
           </p>
         )}
+      </section>
+      <Bulut {...p} />
+      <section class="kutu">
+        <h2>Takvim</h2>
+        <p class="soluk">
+          {takvim
+            ? 'Son kullanma tarihlerini telefonunun takvimine ekle; bir gün önce hatırlatır.'
+            : 'Mutfağında tarihi olan ürün yok.'}
+        </p>
+        <button
+          type="button"
+          class="dugme ikincil"
+          disabled={!takvim}
+          onClick={() => takvim && indir(takvim, 'life-app-skt.ics', 'text/calendar')}
+        >
+          Takvime ekle
+        </button>
       </section>
     </>
   );

@@ -29,7 +29,7 @@
 }
 .gunler button[aria-pressed='true'],
 .pencere .gunler button[aria-pressed='true'],
-.cip[aria-pressed='true'] {
+.icerik .cip[aria-pressed='true'] {
   background: var(--ana);
   color: var(--ana-ust);
   font-weight: 700;
@@ -282,4 +282,95 @@ a.spor-ust {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.uyari {
+  color: var(--uyari);
+}
+.iyi {
+  color: var(--iyi);
+}
+.sekme {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--yuz);
+  border-radius: 18px;
+  padding: 4px;
+}
+.sekme a {
+  min-height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--soluk);
+}
+.sekme [aria-current] {
+  background: var(--ana);
+  color: var(--ana-ust);
+}
+.kutu.tarif {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+.kutu.tarif .tabak {
+  width: 76px;
+  height: 76px;
+}
+.kutu.tarif b,
+.kutu.tarif small {
+  display: block;
+}
+.kutu.tarif small {
+  font-size: 14px;
+}
+.pisir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pisir b {
+  flex: 1;
+}
+.fis {
+  background: var(--yuz);
+  padding: 22px 18px 34px;
+  border-radius: 20px 20px 0 0;
+  display: grid;
+  gap: 18px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.fis ul {
+  list-style: none;
+  padding: 0;
+}
+.fis-satir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px dashed var(--cizgi);
+  padding: 6px 0;
+}
+.fis-satir label {
+  cursor: pointer;
+}
+.fis-satir input {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  accent-color: var(--ana);
+}
+.fis-satir:has(:checked) label {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.satir > span.al {
+  flex: none;
+  text-align: right;
 }

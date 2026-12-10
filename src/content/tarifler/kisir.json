@@ -1,0 +1,46 @@
+{
+  "ad": "Kısır",
+  "ozet": "Nar ekşili.",
+  "sure": 30,
+  "porsiyon": 4,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "ince-bulgur",
+      "miktar": 200
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 25
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "taze-sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 30
+    },
+    {
+      "urun": "nar-eksisi",
+      "miktar": 15
+    },
+    {
+      "urun": "limon",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Bulguru sıcak suyla şişir.",
+    "Salçayı yağda çevirip kat.",
+    "Sebze ve ekşilerle yoğur."
+  ]
+}

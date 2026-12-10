@@ -1,0 +1,38 @@
+{
+  "ad": "Kıymalı makarna",
+  "ozet": "Bolonez usulü.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "makarna",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Kıymayı soğanla tamamen pişene kadar kavur.",
+    "Domates ve salçayla 12 dakika pişir.",
+    "Haşlanmış makarnayla karıştır."
+  ]
+}

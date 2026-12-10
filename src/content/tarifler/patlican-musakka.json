@@ -1,0 +1,38 @@
+{
+  "ad": "Patlıcan musakka",
+  "ozet": "Kat kat tencere.",
+  "sure": 55,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patlican",
+      "miktar": 700
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 300
+    },
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Patlıcanı dilimle, yağla fırınla.",
+    "Kıymayı soğan ve domatesle tamamen kavur.",
+    "Tencereye kat kat diz, 20 dakika pişir."
+  ]
+}

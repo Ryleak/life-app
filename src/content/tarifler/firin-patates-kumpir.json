@@ -1,0 +1,34 @@
+{
+  "ad": "Fırın patates kumpir",
+  "ozet": "Evde kumpir.",
+  "sure": 60,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 500
+    },
+    {
+      "urun": "kasar",
+      "miktar": 60
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    },
+    {
+      "urun": "misir-konserve",
+      "miktar": 60
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Patatesleri 200 derecede yumuşayana kadar 50 dakika pişir.",
+    "İçini tereyağı ve kaşarla ez.",
+    "Mısır ve yoğurtla sun."
+  ]
+}

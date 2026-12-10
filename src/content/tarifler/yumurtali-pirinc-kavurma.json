@@ -1,0 +1,34 @@
+{
+  "ad": "Yumurtalı pirinç kavurma",
+  "ozet": "Dolaptaki pilavla.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "pirinc",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 150
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Pirinci haşla, hemen soğut.",
+    "Yumurtayı tamamen pişir, sebzeyi ekle.",
+    "Pirinç ve soyayla yüksek ateşte çevir."
+  ]
+}

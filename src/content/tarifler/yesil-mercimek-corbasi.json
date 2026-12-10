@@ -1,0 +1,38 @@
+{
+  "ad": "Yeşil mercimek çorbası",
+  "ozet": "Erişteli.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "yesil-mercimek",
+      "miktar": 150
+    },
+    {
+      "urun": "eriste",
+      "miktar": 50
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Mercimeği yarı haşla, suyunu süz.",
+    "Soğan ve salçayı kavur, mercimek ve 1,2 litre suyu ekle.",
+    "Yumuşayınca erişteyi koy, naneyle bitir."
+  ]
+}

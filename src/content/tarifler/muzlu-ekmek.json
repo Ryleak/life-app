@@ -1,0 +1,38 @@
+{
+  "ad": "Muzlu ekmek",
+  "ozet": "Kararmış muz için.",
+  "sure": 55,
+  "porsiyon": 8,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 360
+    },
+    {
+      "urun": "un",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 80
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 50
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Muzları ez, yumurta ve yoğurtla çırp.",
+    "Un ve cevizi ekle.",
+    "175 derecede kürdan temiz çıkana kadar 45 dakika pişir."
+  ]
+}

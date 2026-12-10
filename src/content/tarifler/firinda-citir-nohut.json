@@ -1,0 +1,26 @@
+{
+  "ad": "Fırında çıtır nohut",
+  "ozet": "Cips yerine.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 400
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 4
+    }
+  ],
+  "adimlar": [
+    "Nohudu iyice kurula.",
+    "Yağ ve baharatla karıştır.",
+    "200 derecede 30 dakika, arada sallayarak pişir."
+  ]
+}

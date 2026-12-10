@@ -1,0 +1,34 @@
+{
+  "ad": "Fırında hindi sebze",
+  "ozet": "Tek tepside.",
+  "sure": 45,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 500
+    },
+    {
+      "urun": "kabak",
+      "miktar": 300
+    },
+    {
+      "urun": "havuc",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Hepsini doğra, yağ ve baharatla karıştır.",
+    "Tepsiye yay.",
+    "200 derecede hindi tamamen pişene kadar 35 dakika tut."
+  ]
+}

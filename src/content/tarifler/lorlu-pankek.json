@@ -1,0 +1,26 @@
+{
+  "ad": "Lorlu pankek",
+  "ozet": "Proteinli sabah.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "lor",
+      "miktar": 100
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Lor, yumurta ve yulafı blenderdan geçir.",
+    "Tavaya kaşıkla dök.",
+    "Kısık ateşte iki yüzünü tamamen pişir."
+  ]
+}

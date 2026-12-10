@@ -1,0 +1,38 @@
+{
+  "ad": "İzmir köfte",
+  "ozet": "Salçalı fırın.",
+  "sure": 50,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 400
+    },
+    {
+      "urun": "patates",
+      "miktar": 400
+    },
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 20
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Köfteleri yoğur, patatesle tepsiye diz.",
+    "Salçalı domates sosunu dök.",
+    "200 derecede köfteler tamamen pişene kadar 40 dakika tut."
+  ]
+}

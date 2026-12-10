@@ -1,0 +1,34 @@
+{
+  "ad": "Barbunya pilaki",
+  "ozet": "Soğuk da yenir.",
+  "sure": 60,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "barbunya",
+      "miktar": 300
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Barbunyayı geceden ıslat, bol suda yumuşayana kadar en az 30 dakika kaynat, süz.",
+    "Soğan ve havucu yağda çevir, domatesi ekle.",
+    "Barbunyayla 20 dakika pişir."
+  ]
+}

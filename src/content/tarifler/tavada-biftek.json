@@ -1,0 +1,30 @@
+{
+  "ad": "Tavada biftek",
+  "ozet": "Basit ve hızlı.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 400
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "kekik",
+      "miktar": 2
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Eti oda sıcaklığına getir, kurula.",
+    "Kızgın tavada iki yüzünü mühürle.",
+    "Tereyağı ve kekikle içi pişene kadar çevir, beş dakika dinlendir."
+  ]
+}

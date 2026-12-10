@@ -1,0 +1,26 @@
+{
+  "ad": "Yulaflı muzlu kurabiye",
+  "ozet": "Üç dakikada karışır.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 240
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 150
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 40
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 2
+    }
+  ],
+  "adimlar": ["Muzu ez, hepsini karıştır.", "Kaşıkla tepsiye dök.", "180 derecede 15 dakika pişir."]
+}

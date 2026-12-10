@@ -1,0 +1,26 @@
+{
+  "ad": "Pastırmalı yumurta",
+  "ozet": "Kısa sürede sıcak.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "pastirma",
+      "miktar": 30
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Tereyağında pastırmayı yarım dakika çevir.",
+    "Yumurtaları kır.",
+    "Kapağı kapalı, tamamen pişir."
+  ]
+}

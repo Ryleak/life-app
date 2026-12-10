@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu fajita",
+  "ozet": "Baharatlı şeritler.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 150
+    },
+    {
+      "urun": "kirmizi-sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 3
+    },
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu kimyonla tamamen pişir.",
+    "Biber ve soğanı diri kalacak kadar çevir.",
+    "Lavaşla sun."
+  ]
+}

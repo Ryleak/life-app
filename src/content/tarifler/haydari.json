@@ -1,0 +1,30 @@
+{
+  "ad": "Haydari",
+  "ozet": "Koyu meze.",
+  "sure": 10,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "suzme-yogurt",
+      "miktar": 250
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 10
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Yoğurdu sarımsakla çırp.", "Dereotu ve naneyi ekle.", "Yağ gezdir."]
+}

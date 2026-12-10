@@ -1,0 +1,34 @@
+{
+  "ad": "İrmik helvası",
+  "ozet": "Kavrulmuş koku.",
+  "sure": 30,
+  "porsiyon": 5,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "irmik",
+      "miktar": 200
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 60
+    },
+    {
+      "urun": "sut",
+      "miktar": 350
+    },
+    {
+      "urun": "seker",
+      "miktar": 120
+    },
+    {
+      "urun": "badem",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "İrmik ve bademi yağda rengi dönene kadar kavur.",
+    "Sıcak şekerli sütü dikkatle ekle.",
+    "Suyunu çekince demle."
+  ]
+}

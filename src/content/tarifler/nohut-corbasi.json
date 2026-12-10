@@ -1,0 +1,38 @@
+{
+  "ad": "Nohut çorbası",
+  "ozet": "Konserveyle hızlı.",
+  "sure": 20,
+  "porsiyon": 3,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 400
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "limon",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğan ve sarımsağı kavur.",
+    "Nohut, kimyon ve 700 ml suyu ekle, 10 dakika pişir.",
+    "Yarısını ez, limonla sun."
+  ]
+}

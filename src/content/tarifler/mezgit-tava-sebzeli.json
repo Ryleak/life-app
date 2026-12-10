@@ -1,0 +1,34 @@
+{
+  "ad": "Mezgit tava sebzeli",
+  "ozet": "Çözdürülmüş balıkla.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 350
+    },
+    {
+      "urun": "kabak",
+      "miktar": 200
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "limon",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Mezgiti dolapta çözdür, kurula.",
+    "Sebzeleri yağda diri kalacak kadar çevir.",
+    "Balığı ekle, çatalla ayrılana kadar pişir."
+  ]
+}

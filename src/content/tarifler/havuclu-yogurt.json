@@ -1,0 +1,26 @@
+{
+  "ad": "Havuçlu yoğurt",
+  "ozet": "Meze.",
+  "sure": 15,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "havuc",
+      "miktar": 300
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 250
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Havucu rendele, yağda yumuşat.", "Soğut.", "Sarımsaklı yoğurtla karıştır."]
+}

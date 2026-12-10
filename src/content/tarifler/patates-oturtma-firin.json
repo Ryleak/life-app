@@ -1,0 +1,34 @@
+{
+  "ad": "Patates oturtma fırın",
+  "ozet": "Etsiz tepsi.",
+  "sure": 45,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 600
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Patatesi dilimle, tepsiye diz.",
+    "Sebzeli domates sosunu dök.",
+    "200 derecede yumuşayana kadar 35 dakika pişir."
+  ]
+}

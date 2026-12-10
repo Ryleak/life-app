@@ -1,0 +1,34 @@
+{
+  "ad": "Zeytinyağlı pırasa",
+  "ozet": "Limonlu kış yemeği.",
+  "sure": 40,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "pirasa",
+      "miktar": 600
+    },
+    {
+      "urun": "havuc",
+      "miktar": 120
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 40
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Havucu ve pırasayı yağda çevir.",
+    "Pirinç ve bir bardak suyu ekle.",
+    "25 dakika pişir, limonla sun."
+  ]
+}

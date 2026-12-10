@@ -1,0 +1,34 @@
+{
+  "ad": "Bezelye çorbası",
+  "ozet": "Naneli yeşil.",
+  "sure": 20,
+  "porsiyon": 3,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "bezelye",
+      "miktar": 400
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "nane",
+      "miktar": 5
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğanı kavur.",
+    "Bezelyeyi ve 700 ml suyu ekle, 10 dakika pişir.",
+    "Naneyle blenderdan geçir, yoğurtla sun."
+  ]
+}

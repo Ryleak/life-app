@@ -1,0 +1,34 @@
+{
+  "ad": "Etli kuru fasulye",
+  "ozet": "Geceden ıslatılan.",
+  "sure": 90,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kuru-fasulye",
+      "miktar": 300
+    },
+    {
+      "urun": "kusbasi",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 25
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Fasulyeyi 12 saat ıslat, suyunu dök.",
+    "Et ve soğanı kavur, salçayı ekle.",
+    "Fasulye ve suyla yumuşayana kadar en az bir saat kaynat."
+  ]
+}

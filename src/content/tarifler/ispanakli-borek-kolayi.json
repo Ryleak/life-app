@@ -1,0 +1,34 @@
+{
+  "ad": "Ispanaklı börek kolayı",
+  "ozet": "Lavaştan.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 4
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 300
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 120
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "sut",
+      "miktar": 150
+    }
+  ],
+  "adimlar": [
+    "Ispanağı söndür, peynirle karıştır.",
+    "Lavaşları yumurtalı sütle ıslatarak kat kat diz.",
+    "190 derecede 25 dakika pişir."
+  ]
+}

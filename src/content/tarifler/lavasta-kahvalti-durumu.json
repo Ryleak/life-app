@@ -1,0 +1,34 @@
+{
+  "ad": "Lavaşta kahvaltı dürümü",
+  "ozet": "Yolda yenir.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 40
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    },
+    {
+      "urun": "biber",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Yumurtayı doğranmış biberle tamamen pişir.",
+    "Lavaşa peynir ve domatesle koy.",
+    "Sar, tavada iki dakika kızart."
+  ]
+}

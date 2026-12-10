@@ -1,0 +1,30 @@
+{
+  "ad": "Hamsi tava",
+  "ozet": "Mısır unlu.",
+  "sure": 25,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hamsi",
+      "miktar": 600
+    },
+    {
+      "urun": "misir-unu",
+      "miktar": 80
+    },
+    {
+      "urun": "aycicek-yagi",
+      "miktar": 40
+    },
+    {
+      "urun": "limon",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Hamsileri temizle, mısır ununa bula.",
+    "Tavaya daire diz.",
+    "İki yüzünü çıtır olana ve içi pişene kadar kızart."
+  ]
+}

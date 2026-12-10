@@ -1,0 +1,34 @@
+{
+  "ad": "Fırında hamsi",
+  "ozet": "Kızartmasız.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hamsi",
+      "miktar": 600
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    }
+  ],
+  "adimlar": [
+    "Tepsiye soğan ve domates diz.",
+    "Hamsileri üstüne koy, yağla.",
+    "200 derecede balık tamamen pişene kadar 20 dakika tut."
+  ]
+}

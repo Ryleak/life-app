@@ -1,0 +1,34 @@
+{
+  "ad": "Terbiyeli tavuk çorbası",
+  "ozet": "Ekşili ve kıvamlı.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "un",
+      "miktar": 25
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 100
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "limon",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Tavuğu haşla, didikle.",
+    "Yoğurt, un, yumurta ve limonu çırp, sıcak suyla ılıştır.",
+    "Çorbaya yavaşça kat, karıştırarak kaynat."
+  ]
+}

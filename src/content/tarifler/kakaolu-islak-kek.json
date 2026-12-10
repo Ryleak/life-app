@@ -1,0 +1,42 @@
+{
+  "ad": "Kakaolu ıslak kek",
+  "ozet": "Ocak sütlü.",
+  "sure": 45,
+  "porsiyon": 8,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "un",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "sut",
+      "miktar": 250
+    },
+    {
+      "urun": "kakao",
+      "miktar": 30
+    },
+    {
+      "urun": "seker",
+      "miktar": 150
+    },
+    {
+      "urun": "aycicek-yagi",
+      "miktar": 80
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurta ve şekeri çırp, sıvıları ekle.",
+    "Kuru malzemeyi kat.",
+    "175 derecede kürdan temiz çıkana kadar 35 dakika pişir."
+  ]
+}

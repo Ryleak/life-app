@@ -25,18 +25,18 @@
 - [x] Programı metinden yapıştırarak ekleme
 
 ## Faz 3: Alışveriş
-- [ ] Eksikleri plandan ve seçilen tariflerden çıkarma
-- [ ] Reyona göre sepet, markette işaretleme, alınanları tek dokunuşla mutfağa koyma
-- [ ] Elle ekleme ve listeyi paylaşma
+- [x] Eksikleri plandan ve seçilen tariflerden çıkarma
+- [x] Reyona göre sepet, markette işaretleme, alınanları tek dokunuşla mutfağa koyma
+- [x] Elle ekleme ve listeyi paylaşma
 
 ## Faz 4: Tarifler ve öneri
-- [ ] 100 tarif, ardından partiler halinde 300 tarif
-- [ ] "Evdekilerle ne yaparım", "bir iki eksikle ne yaparım", tarihi yaklaşanı değerlendir
-- [ ] Süre, öğün ve malzemeye göre süzme; favoriler; kendi tarifini ekleme
-- [ ] Haftalık menü önerisi ve tek dokunuşla sepete aktarma
+- [x] En az 200 tarif (216)
+- [x] "Evdekilerle ne yaparım", "bir iki eksikle ne yaparım", tarihi yaklaşanı değerlendir
+- [x] Süre, öğün ve malzemeye göre süzme; favoriler; kendi tarifini ekleme
+- [x] Haftalık menü önerisi ve tek dokunuşla sepete aktarma
 
 ## Faz 5: Yedek ve herkese açma
-- [ ] Şifreli gizli Gist eşitlemesi
-- [ ] İlk kullanım adımları ve örnek veri
-- [ ] SKT tarihlerini takvime ekleme
+- [x] Şifreli gizli Gist eşitlemesi
+- [x] İlk kullanım adımları ve örnek veri
+- [x] SKT tarihlerini takvime ekleme
 - [ ] LinkedIn yayını

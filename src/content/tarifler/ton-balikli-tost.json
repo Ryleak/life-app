@@ -1,0 +1,30 @@
+{
+  "ad": "Ton balıklı tost",
+  "ozet": "Dolapta bir şey yokken.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 80
+    },
+    {
+      "urun": "ton-baligi",
+      "miktar": 80
+    },
+    {
+      "urun": "kasar",
+      "miktar": 30
+    },
+    {
+      "urun": "misir-konserve",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Tonun suyunu süz, mısırla karıştır.",
+    "Kaşarla birlikte ekmeğe koy.",
+    "Peynir eriyene kadar kızart."
+  ]
+}

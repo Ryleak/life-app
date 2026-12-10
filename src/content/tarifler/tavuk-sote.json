@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuk sote",
+  "ozet": "Biberli klasik.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 120
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Kuşbaşı tavuğu yağda suyunu çekip pişene kadar çevir.",
+    "Soğan ve biberleri ekle.",
+    "Domatesi koy, 8 dakika pişir."
+  ]
+}

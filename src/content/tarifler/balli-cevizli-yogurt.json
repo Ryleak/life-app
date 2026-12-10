@@ -1,0 +1,22 @@
+{
+  "ad": "Ballı cevizli yoğurt",
+  "ozet": "Üç dakikalık tatlı.",
+  "sure": 3,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 20
+    },
+    {
+      "urun": "bal",
+      "miktar": 15
+    }
+  ],
+  "adimlar": ["Yoğurdu kâseye al.", "Ceviz ve balı ekle."]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Gavurdağı salatası",
+  "ozet": "Cevizli.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "kirmizi-sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 40
+    },
+    {
+      "urun": "nar-eksisi",
+      "miktar": 15
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Hepsini ince kıy.", "Ceviz ve nar ekşisiyle karıştır.", "On dakika beklet."]
+}

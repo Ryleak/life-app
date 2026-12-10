@@ -1,0 +1,30 @@
+{
+  "ad": "Peynirli gözleme",
+  "ozet": "Hazır lavaşla.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "lor",
+      "miktar": 150
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Loru maydanozla karıştır.",
+    "Lavaşın yarısına yay, katla.",
+    "Yağlanmış tavada iki yüzünü kızart."
+  ]
+}

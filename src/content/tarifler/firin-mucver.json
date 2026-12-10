@@ -1,0 +1,42 @@
+{
+  "ad": "Fırın mücver",
+  "ozet": "Tek kalıpta.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kabak",
+      "miktar": 600
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "un",
+      "miktar": 80
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 80
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Sebzeleri rendele, suyunu sık.",
+    "Hepsini karıştır, yağlı kaba dök.",
+    "190 derecede ortası pişene kadar 30 dakika tut."
+  ]
+}

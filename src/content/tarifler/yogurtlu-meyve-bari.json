@@ -1,0 +1,30 @@
+{
+  "ad": "Yoğurtlu meyve barı",
+  "ozet": "Dondurulmuş.",
+  "sure": 15,
+  "porsiyon": 4,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "yogurt",
+      "miktar": 400
+    },
+    {
+      "urun": "cilek",
+      "miktar": 120
+    },
+    {
+      "urun": "bal",
+      "miktar": 20
+    },
+    {
+      "urun": "granola",
+      "miktar": 40
+    }
+  ],
+  "adimlar": [
+    "Yoğurdu balla karıştır, tepsiye yay.",
+    "Meyve ve granola serp.",
+    "Üç saat dondur, kır."
+  ]
+}

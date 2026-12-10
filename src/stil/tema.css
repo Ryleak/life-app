@@ -216,3 +216,23 @@ h2 {
   display: grid;
   gap: 8px;
 }
+.cipler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cip {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--yuz2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+a.cip {
+  text-decoration: none;
+}
+.icerik > .cipler .cip {
+  background: var(--yuz);
+}

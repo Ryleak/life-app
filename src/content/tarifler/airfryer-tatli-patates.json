@@ -1,0 +1,22 @@
+{
+  "ad": "Airfryer tatlı patates",
+  "ozet": "Baharatlı çubuk.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "tatli-patates",
+      "miktar": 400
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 2
+    }
+  ],
+  "adimlar": ["Çubuk doğra, yağ ve baharatla karıştır.", "190 derecede 15 dakika pişir."]
+}

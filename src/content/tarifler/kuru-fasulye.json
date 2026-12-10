@@ -1,0 +1,34 @@
+{
+  "ad": "Kuru fasulye",
+  "ozet": "Etsiz.",
+  "sure": 75,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kuru-fasulye",
+      "miktar": 350
+    },
+    {
+      "urun": "sogan",
+      "miktar": 120
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 25
+    },
+    {
+      "urun": "biber",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Fasulyeyi 12 saat ıslat, suyunu dök.",
+    "Soğan ve salçayı kavur.",
+    "Fasulyeyi yeni suyla yumuşayana kadar en az bir saat kaynat."
+  ]
+}

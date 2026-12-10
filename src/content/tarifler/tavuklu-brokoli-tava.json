@@ -1,0 +1,34 @@
+{
+  "ad": "Tavuklu brokoli tava",
+  "ozet": "Yüksek proteinli.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 300
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 20
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu yağda tamamen pişir.",
+    "Brokoliyi iki kaşık suyla ekle, kapağı kapat.",
+    "Dört dakika sonra soya ve sarımsağı kat."
+  ]
+}

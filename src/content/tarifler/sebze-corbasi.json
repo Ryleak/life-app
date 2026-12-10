@@ -1,0 +1,34 @@
+{
+  "ad": "Sebze çorbası",
+  "ozet": "Donuk sebzeyle.",
+  "sure": 30,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "karisik-sebze",
+      "miktar": 400
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "sehriye",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Salçayı yağda çevir.",
+    "Sebze, patates ve 1,2 litre suyu ekle.",
+    "15 dakika sonra şehriyeyi koy, pişir."
+  ]
+}

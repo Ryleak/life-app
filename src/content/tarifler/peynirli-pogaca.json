@@ -1,0 +1,38 @@
+{
+  "ad": "Peynirli poğaça",
+  "ozet": "Mayasız.",
+  "sure": 40,
+  "porsiyon": 8,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "un",
+      "miktar": 350
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "aycicek-yagi",
+      "miktar": 80
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 150
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Un, yoğurt, yağ ve kabartma tozunu yoğur.",
+    "Peynirle doldur, kapat.",
+    "Yumurta sür, 180 derecede 25 dakika pişir."
+  ]
+}

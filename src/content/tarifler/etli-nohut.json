@@ -1,0 +1,34 @@
+{
+  "ad": "Etli nohut",
+  "ozet": "Pilavın yanına.",
+  "sure": 80,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "nohut",
+      "miktar": 300
+    },
+    {
+      "urun": "kusbasi",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 25
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Nohudu 12 saat ıslat.",
+    "Et ve soğanı kavur.",
+    "Salça, nohut ve suyla yumuşayana kadar pişir."
+  ]
+}

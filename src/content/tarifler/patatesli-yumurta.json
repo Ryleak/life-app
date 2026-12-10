@@ -1,0 +1,30 @@
+{
+  "ad": "Patatesli yumurta",
+  "ozet": "Doyuran tava.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 300
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Küp patatesi yağda yumuşayana kadar çevir.",
+    "Soğanı ekle, kavur.",
+    "Yumurtaları kır, tamamen pişir."
+  ]
+}

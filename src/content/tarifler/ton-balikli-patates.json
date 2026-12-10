@@ -1,0 +1,30 @@
+{
+  "ad": "Ton balıklı patates",
+  "ozet": "Haşlanmış patatesle.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 400
+    },
+    {
+      "urun": "ton-baligi",
+      "miktar": 160
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 80
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 10
+    },
+    {
+      "urun": "limon",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Patatesi haşla, ez.", "Ton, yoğurt ve dereotuyla karıştır.", "Limonla sun."]
+}

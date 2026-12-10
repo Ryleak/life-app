@@ -1,0 +1,18 @@
+{
+  "ad": "Çikolatalı çilek",
+  "ozet": "İki malzeme.",
+  "sure": 20,
+  "porsiyon": 3,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "cilek",
+      "miktar": 300
+    },
+    {
+      "urun": "bitter-cikolata",
+      "miktar": 80
+    }
+  ],
+  "adimlar": ["Çikolatayı sıcak su üstünde erit.", "Kurulanmış çilekleri batır.", "Dolapta dondur."]
+}

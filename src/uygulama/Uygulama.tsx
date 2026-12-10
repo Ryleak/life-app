@@ -2,9 +2,12 @@ import { useEffect, useState } from 'preact/hooks';
 import { yol } from '../lib/yol';
 import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
+import { siteTarifi, type UygulamaTarifi } from '../lib/oneri';
+import type { Tarif } from '../lib/tarif';
 import { bugunIso } from '../lib/tarih';
 import '../stil/mutfak.css';
 import '../stil/program.css';
+import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
 import Bugun from './Bugun';
 import Ekle from './Ekle';
@@ -12,6 +15,7 @@ import Mutfak from './Mutfak';
 import Ogunler from './Ogunler';
 import Spor from './Spor';
 import Takviye from './Takviye';
+import Tarifler from './Tarifler';
 import UrunPenceresi from './UrunPenceresi';
 
 interface Bildirim {
@@ -56,15 +60,35 @@ const EKRANLAR = {
   },
 } as const;
 type Ekran = keyof typeof EKRANLAR;
+const ALT_EKRANLAR = {
+  ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'bugun' },
+  tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
+  alisveris: {
+    ad: 'Alışveriş',
+    ozet: 'Programından ve tariflerden çıkan eksikler',
+    menu: 'mutfak',
+  },
+} as const;
+type AltEkran = keyof typeof ALT_EKRANLAR;
+const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
+  ['mutfak', 'Raflar'],
+  ['tarifler', 'Ne pişirsem?'],
+  ['alisveris', 'Alışveriş'],
+];
 
-function adresten(): Ekran | 'ayarlar' {
+function adresten(): Ekran | AltEkran {
   const ad = location.hash.slice(1);
-  if (ad === 'ayarlar') return ad;
+  if (ad.startsWith('tarif-')) return 'tarifler';
+  if (Object.hasOwn(ALT_EKRANLAR, ad)) return ad as AltEkran;
   return Object.hasOwn(EKRANLAR, ad) ? (ad as Ekran) : 'bugun';
 }
+const acikTarif = () =>
+  location.hash.startsWith('#tarif-') ? location.hash.slice('#tarif-'.length) : null;
 
 export default function Uygulama() {
   const [ekran, setEkran] = useState(adresten);
+  const [tarif, setTarif] = useState(acikTarif);
+  const [site, setSite] = useState<UygulamaTarifi[] | null>(null);
   const [durum, setDurum] = useState(ilkDurum);
   const [bildirim, setBildirim] = useState<Bildirim | null>(null);
   const [ekleAcik, setEkleAcik] = useState(false);
@@ -107,14 +131,33 @@ export default function Uygulama() {
 
   useEffect(() => {
     const degisti = () => {
-      setEkran(adresten());
-      window.scrollTo(0, 0);
+      const yeni = adresten();
+      setTarif(acikTarif());
+      // Tarif penceresi açılıp kapanınca liste yerinde kalsın.
+      setEkran((eski) => {
+        if (eski !== yeni) window.scrollTo(0, 0);
+        return yeni;
+      });
     };
     window.addEventListener('hashchange', degisti);
     return () => window.removeEventListener('hashchange', degisti);
   }, []);
 
-  const baslik = ekran === 'ayarlar' ? 'Ayarlar' : EKRANLAR[ekran].ad;
+  useEffect(() => {
+    const yukleTarif = async () => {
+      try {
+        const l = (await (await fetch(yol('tarifler.json'))).json()) as (Tarif & { id: string })[];
+        setSite(l.map((t) => siteTarifi(t.id, t)));
+      } catch {
+        setSite([]);
+      }
+    };
+    void yukleTarif();
+  }, []);
+
+  const bilgi: { ad: string; ozet: string; menu?: Ekran } = { ...EKRANLAR, ...ALT_EKRANLAR }[ekran];
+  const menu = bilgi.menu ?? ekran;
+  const baslik = bilgi.ad;
   useEffect(() => {
     document.title = `${baslik} | life-app`;
   }, [baslik]);
@@ -123,30 +166,36 @@ export default function Uygulama() {
     <div class="sayfa">
       <header class="ust">
         <h1>{baslik}</h1>
-        <p class="soluk">{ekran === 'ayarlar' ? 'Tema ve yedek' : EKRANLAR[ekran].ozet}</p>
+        <p class="soluk">{bilgi.ozet}</p>
       </header>
       <main class="icerik">
+        {menu === 'mutfak' && (
+          <nav class="sekme" aria-label="Mutfak">
+            {MUTFAK_SEKMELERI.map(([k, ad]) => (
+              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
+                {ad}
+              </a>
+            ))}
+          </nav>
+        )}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
         {ekran === 'bugun' && <Bugun {...ortak} sec={setSecili} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}
-        {ekran === 'mutfak' && (
-          <a class="dugme" href={yol('tarifler/')}>
-            Tariflere bak
-          </a>
-        )}
+        {ekran === 'tarifler' && <Tarifler {...ortak} site={site} acik={tarif} />}
+        {ekran === 'alisveris' && <Alisveris {...ortak} />}
         {ekran === 'bugun' && (
           <a class="dugme ikincil" href="#ayarlar">
             Ayarlar ve yedek
           </a>
         )}
       </main>
-      {(ekran === 'mutfak' || ekran === 'bugun') && (
+      {(ekran === 'mutfak' || ekran === 'bugun' || ekran === 'alisveris') && (
         <div class="yuzen">
           <button type="button" class="dugme" onClick={() => setEkleAcik(true)}>
-            + Ürün ekle
+            {ekran === 'alisveris' ? '+ Listeye ekle' : '+ Ürün ekle'}
           </button>
         </div>
       )}
@@ -163,7 +212,7 @@ export default function Uygulama() {
         )}
       </div>
       {ekleAcik && (
-        <Ekle durum={durum} bugun={bugun} degistir={degistir} kapat={() => setEkleAcik(false)} />
+        <Ekle {...ortak} sepete={ekran === 'alisveris'} kapat={() => setEkleAcik(false)} />
       )}
       {secili && (
         <UrunPenceresi
@@ -176,7 +225,7 @@ export default function Uygulama() {
       )}
       <nav class="menu" aria-label="Ana menü">
         {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
-          <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
+          <a key={k} href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
             <span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d={EKRANLAR[k].ikon} />

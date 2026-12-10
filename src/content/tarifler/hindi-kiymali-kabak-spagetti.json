@@ -1,0 +1,34 @@
+{
+  "ad": "Hindi kıymalı kabak spagetti",
+  "ozet": "Makarnasız.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "kabak",
+      "miktar": 500
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Hindiyi rondodan geçir, tamamen kavur.",
+    "Domates ve sarımsağı ekle, 10 dakika pişir.",
+    "Şerit kabağı iki dakika çevir, sosla sun."
+  ]
+}

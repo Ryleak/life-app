@@ -1,0 +1,22 @@
+{
+  "ad": "Haşlanmış edamame",
+  "ozet": "Tuzlu ve hafif.",
+  "sure": 8,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "edamame",
+      "miktar": 250
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 10
+    },
+    {
+      "urun": "susam",
+      "miktar": 3
+    }
+  ],
+  "adimlar": ["Edamameyi beş dakika haşla.", "Soya ve susamla karıştır."]
+}

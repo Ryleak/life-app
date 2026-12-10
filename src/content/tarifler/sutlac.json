@@ -1,0 +1,34 @@
+{
+  "ad": "Sütlaç",
+  "ozet": "Ocakta.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "sut",
+      "miktar": 1000
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 80
+    },
+    {
+      "urun": "seker",
+      "miktar": 90
+    },
+    {
+      "urun": "nisasta",
+      "miktar": 20
+    },
+    {
+      "urun": "vanilya",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Pirinci az suda haşla.",
+    "Süt ve şekeri ekle, 15 dakika pişir.",
+    "Nişastayı suyla açıp kat, koyulaştır."
+  ]
+}

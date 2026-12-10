@@ -1,0 +1,38 @@
+{
+  "ad": "Nohutlu salata",
+  "ozet": "Pişirmeden doyuran.",
+  "sure": 12,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 300
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 150
+    },
+    {
+      "urun": "kirmizi-sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon",
+      "miktar": 25
+    }
+  ],
+  "adimlar": ["Nohudu yıka, süz.", "Sebzeleri doğra.", "Hepsini karıştır."]
+}

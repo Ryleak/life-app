@@ -1,0 +1,30 @@
+{
+  "ad": "Yulaf lapası",
+  "ozet": "Muzla tatlanan.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 50
+    },
+    {
+      "urun": "sut",
+      "miktar": 250
+    },
+    {
+      "urun": "muz",
+      "miktar": 100
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Yulafı sütle kısık ateşte karıştırarak pişir.",
+    "Koyulaşınca kâseye al.",
+    "Muzu dilimle, tarçın serp."
+  ]
+}

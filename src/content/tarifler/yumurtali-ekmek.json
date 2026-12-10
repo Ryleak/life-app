@@ -1,0 +1,30 @@
+{
+  "ad": "Yumurtalı ekmek",
+  "ozet": "Bayat ekmek için.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "ekmek",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "sut",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurta ve sütü çırp.",
+    "Ekmekleri iki yüzünü batır.",
+    "Yağlı tavada yumurta tamamen pişene kadar kızart."
+  ]
+}

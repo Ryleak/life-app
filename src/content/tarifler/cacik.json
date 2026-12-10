@@ -13,5 +13,6 @@
       "miktar": 150
     }
   ],
-  "adimlar": ["Salatalığı rendele.", "Yoğurt ve biraz suyla karıştır, tuzla."]
+  "adimlar": ["Salatalığı rendele.", "Yoğurt ve biraz suyla karıştır, tuzla."],
+  "ogun": "salata"
 }

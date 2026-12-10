@@ -1,0 +1,42 @@
+{
+  "ad": "Fasulye piyazı",
+  "ozet": "Haşlanmış fasulyeyle.",
+  "sure": 65,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "kuru-fasulye",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "sirke",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Geceden ıslatılmış fasulyeyi yeni suda yumuşayana kadar en az 45 dakika kaynat, süz, soğut.",
+    "Yumurtaları katı haşla.",
+    "Sebze, sirke ve yağla karıştır."
+  ]
+}

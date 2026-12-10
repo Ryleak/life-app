@@ -1,0 +1,38 @@
+{
+  "ad": "Karidesli makarna",
+  "ozet": "Sarımsaklı.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 250
+    },
+    {
+      "urun": "makarna",
+      "miktar": 160
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 8
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Çözülmüş karidesi sarımsakla pembeleşip tamamen pişene kadar çevir.",
+    "Makarna ve maydanozla karıştır."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu bulgur pilavı",
+  "ozet": "Tek tencere.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "bulgur",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Tavuğu yağda pişir, soğan ve salçayı ekle.",
+    "Domates, bulgur ve 450 ml suyu koy.",
+    "Suyunu çekene kadar pişir, dinlendir."
+  ]
+}

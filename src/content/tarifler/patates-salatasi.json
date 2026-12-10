@@ -1,0 +1,38 @@
+{
+  "ad": "Patates salatası",
+  "ozet": "Limonlu.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 600
+    },
+    {
+      "urun": "taze-sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "limon",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Patatesi haşla, küp doğra.",
+    "Ilıkken yağ ve limonla karıştır.",
+    "Yeşillikleri ekle."
+  ]
+}

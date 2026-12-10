@@ -1,0 +1,30 @@
+{
+  "ad": "Avokadolu yumurtalı ekmek",
+  "ozet": "Ezilmiş avokadoyla.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 60
+    },
+    {
+      "urun": "avokado",
+      "miktar": 100
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "limon",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurtayı 10 dakika haşla.",
+    "Avokadoyu limon ve tuzla ez, kızarmış ekmeğe sür.",
+    "Yumurtayı dilimle, üstüne diz."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Tavuklu makarna",
+  "ozet": "Kremalı mantarlı.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "makarna",
+      "miktar": 160
+    },
+    {
+      "urun": "krema",
+      "miktar": 80
+    },
+    {
+      "urun": "mantar",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Tavuğu tamamen pişir, mantarı ekle.",
+    "Krema ve makarnayla birleştir."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ad": "Muzlu yulaf pankeki",
+  "ozet": "Unsuz ve şekersiz.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 120
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 50
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Hepsini blenderdan geçir.",
+    "Yapışmaz tavaya küçük yuvarlaklar dök.",
+    "İki yüzünü içi pişene kadar kızart."
+  ]
+}
