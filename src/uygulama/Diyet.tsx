@@ -10,6 +10,7 @@ import {
   ogunBasina,
   tabaklar,
   tarifMakro,
+  urunBesini,
   yenir,
   type Hareket,
   type Hedef,
@@ -36,17 +37,19 @@ const REYONLAR = [...new Set(YIYECEK.map(([, u]) => u.reyon))];
 export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
   const { durum, degistir, site } = p;
   const [pencere, setPencere] = useState<'profil' | 'yiyecek' | null>(null);
+  const [besin, setBesin] = useState<string | null>(null);
   const diyet = durum.diyet ?? {};
   const { profil } = diyet;
   const yalniz = diyet.yalniz ?? [];
+  const ozel = durum.besin ?? {};
   const hedef = profil ? gunlukHedef(profil) : null;
   const ogun = profil && hedef?.makro ? ogunBasina(hedef.makro, profil.ogun) : null;
 
-  const oneri = tabaklar(yalniz, ogun ?? GENEL_OGUN);
+  const oneri = tabaklar(yalniz, ogun ?? GENEL_OGUN, 3, ozel);
   const tarifler = [...(durum.tarifler ?? []).map(kendiTarifi), ...(site ?? [])]
     .map((t) => ({ t, yok: listeDisi(t, yalniz) }))
     .filter(({ yok }) => yok.length <= 1)
-    .map((x) => ({ ...x, uygun: ogun !== null && hedefeUygun(x.t, ogun) }))
+    .map((x) => ({ ...x, uygun: ogun !== null && hedefeUygun(x.t, ogun, ozel) }))
     .sort(
       (a, b) =>
         a.yok.length - b.yok.length || Number(b.uygun) - Number(a.uygun) || a.t.sure - b.t.sure,
@@ -219,7 +222,7 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
                   <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
                   <span>
                     <b>{t.ad}</b>
-                    <MakroSatiri makro={tarifMakro(t)} />
+                    <MakroSatiri makro={tarifMakro(t, ozel)} />
                     {yok.length > 0 ? (
                       <small class="uyari">Listende yok: {yok.map((m) => m.ad).join(', ')}</small>
                     ) : (
@@ -232,6 +235,45 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           </ul>
           <p class="soluk">Baharat, limon, soğan, sarımsak ve zeytinyağı serbest sayılır.</p>
         </>
+      )}
+      {yalniz.length > 0 && (
+        <section class="kutu">
+          <details>
+            <summary>Besin değerleri</summary>
+            <p class="soluk">
+              Markaya göre değişir. Paketteki değer farklıysa dokunup yaz; hesaplar ona göre çıkar.
+            </p>
+            <ul class="liste">
+              {yalniz.map((id) => {
+                const u = urunler[id];
+                const b = urunBesini(id, ozel);
+                return (
+                  u && (
+                    <li key={id}>
+                      <button type="button" class="satir" onClick={() => setBesin(id)}>
+                        <Cizim urun={id} />
+                        <span>
+                          <b>{u.ad}</b>
+                          <small>
+                            {b.protein} g protein, {b.karb} g karb, {b.yag} g yağ
+                          </small>
+                        </span>
+                        {(b.yaklasik || b.yazildi) && (
+                          <small class={b.yazildi ? 'iyi' : 'uyari'}>
+                            {b.yazildi ? 'Paketten' : 'Yaklaşık'}
+                          </small>
+                        )}
+                      </button>
+                    </li>
+                  )
+                );
+              })}
+            </ul>
+          </details>
+        </section>
+      )}
+      {besin !== null && (
+        <BesinPenceresi {...p} key={besin} id={besin} kapat={() => setBesin(null)} />
       )}
       {pencere === 'profil' && <ProfilPenceresi {...p} kapat={() => setPencere(null)} />}
       {pencere === 'yiyecek' && <YiyecekPenceresi {...p} kapat={() => setPencere(null)} />}
@@ -471,6 +513,74 @@ function YiyecekPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: ()
           </button>
         ))}
       </div>
+    </Pencere>
+  );
+}
+
+const BESIN_ALANLARI = ['Protein (g)', 'Karbonhidrat (g)', 'Yağ (g)'];
+
+function BesinPenceresi({
+  durum,
+  degistir,
+  id,
+  kapat,
+}: EkranOzellik & { id: string; kapat: () => void }) {
+  const ozel = durum.besin ?? {};
+  const b = urunBesini(id, ozel);
+  const [yazi, setYazi] = useState([b.protein, b.karb, b.yag].map(String));
+  const u = urunler[id];
+  const adet = u?.birim === 'adet';
+  const [p = NaN, k = NaN, y = NaN] = yazi.map((x) => (x.trim() ? sayi(x) : NaN));
+  const tamam = [p, k, y].every((n) => n >= 0) && (adet || p + k + y <= 100);
+  return (
+    <Pencere
+      baslik={u?.ad ?? id}
+      kapat={kapat}
+      alt={
+        <button
+          type="button"
+          class="dugme"
+          disabled={!tamam}
+          onClick={() => {
+            if (degistir({ ...durum, besin: { ...ozel, [id]: [p, k, y] } })) kapat();
+          }}
+        >
+          Kaydet
+        </button>
+      }
+    >
+      <p class="soluk">
+        Pakette yazan {adet ? 'bir tanesinin' : `100 ${u?.birim ?? 'g'}`} değerleri.
+      </p>
+      {BESIN_ALANLARI.map((ad, i) => (
+        <label key={ad} class="alan">
+          {ad}
+          <input
+            type="text"
+            inputMode="decimal"
+            autocomplete="off"
+            value={yazi[i]}
+            onFocus={(e) => e.currentTarget.select()}
+            onInput={(e) => {
+              const v = e.currentTarget.value;
+              setYazi((l) => l.map((x, j) => (j === i ? v : x)));
+            }}
+          />
+        </label>
+      ))}
+      {!tamam && <p class="kotu">Üçüne de sayı yaz; toplamları 100’ü geçemez.</p>}
+      {b.yazildi && (
+        <button
+          type="button"
+          class="dugme ikincil"
+          onClick={() => {
+            const kalan = Object.fromEntries(Object.entries(ozel).filter(([x]) => x !== id));
+            if (degistir({ ...durum, besin: kalan })) kapat();
+          }}
+        >
+          Tablodaki değere dön
+        </button>
+      )}
     </Pencere>
   );
 }

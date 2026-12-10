@@ -7,6 +7,7 @@ import {
   ogunBasina,
   tabaklar,
   tabakOner,
+  urunBesini,
   yenir,
   type Profil,
 } from './diyet';
@@ -67,9 +68,36 @@ describe('besin değerleri', () => {
     expect(eksik).toEqual([]);
   });
 
+  it('lif ayrı tutulur, 100 gram 100 gramı aşmaz', () => {
+    // 100 g kırmızı mercimek: 23,6 p, 51,5 k, 1,9 y, 10,7 lif
+    expect(makroHesapla([{ urun: 'kirmizi-mercimek', miktar: 100 }])).toEqual({
+      kcal: 339,
+      protein: 24,
+      karb: 52,
+      yag: 2,
+    });
+    for (const [id, u] of Object.entries(urunler)) {
+      const { protein, karb, yag } = urunBesini(id);
+      expect(Math.min(protein, karb, yag), id).toBeGreaterThanOrEqual(0);
+      if (u.birim !== 'adet') expect(protein + karb + yag, id).toBeLessThanOrEqual(101);
+    }
+  });
+
+  it('paketten yazılan değer tablonun yerine geçer', () => {
+    const ozel: Record<string, [number, number, number]> = { lor: [15, 11, 4] };
+    expect(makroHesapla([{ urun: 'lor', miktar: 200 }], ozel)).toEqual({
+      kcal: 280,
+      protein: 30,
+      karb: 22,
+      yag: 8,
+    });
+    expect(urunBesini('lor').yaklasik).toBe(true);
+    expect(urunBesini('lor', ozel).yaklasik).toBe(false);
+  });
+
   it('gramı ve taneyi ayırır', () => {
-    expect(makroHesapla([{ urun: 'tavuk-gogsu', miktar: 200 }]).protein).toBe(46);
-    expect(makroHesapla([{ urun: 'yumurta', miktar: 2 }]).protein).toBe(13);
+    expect(makroHesapla([{ urun: 'tavuk-gogsu', miktar: 200 }]).protein).toBe(45);
+    expect(makroHesapla([{ urun: 'yumurta', miktar: 2 }]).protein).toBe(12);
     expect(makroHesapla([{ urun: null, miktar: 2 }]).kcal).toBe(0);
   });
 });
