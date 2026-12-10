@@ -120,3 +120,35 @@ export function sikAlinanlar(sayac: Record<string, number>, kac = 10): string[] 
     .map(([id]) => id);
   return [...new Set([...sirali, ...TEMEL])].slice(0, kac);
 }
+
+export type Ihtiyac = Pick<Parti, 'urun' | 'ad' | 'birim' | 'miktar'>;
+
+/** Tarihi geçmemiş partiler, tarihi en yakın olan önce. */
+const kullanilabilir = (stok: Parti[], k: Pick<Parti, 'urun' | 'ad' | 'birim'>, bugun: string) =>
+  stok
+    .filter((p) => kimlik(p) === kimlik(k) && (p.skt === null || gunFarki(bugun, p.skt) >= 0))
+    .sort(sira);
+
+export const yeterMi = (stok: Parti[], k: Ihtiyac, bugun: string): boolean =>
+  kullanilabilir(stok, k, bugun).reduce((t, p) => t + p.miktar, 0) >= k.miktar;
+
+/** Yeneni tarihi yakın olandan başlayarak düşer; yetmeyenlerin adını döndürür. */
+export function stoktanDus(
+  stok: Parti[],
+  yenen: Ihtiyac[],
+  bugun: string,
+): { stok: Parti[]; eksik: string[] } {
+  let yeni = stok;
+  const eksik: string[] = [];
+  for (const k of yenen) {
+    let kalan = k.miktar;
+    for (const p of kullanilabilir(yeni, k, bugun)) {
+      if (kalan <= 0) break;
+      const al = Math.min(kalan, p.miktar);
+      yeni = partiDegistir(yeni, p.id, { miktar: p.miktar - al });
+      kalan -= al;
+    }
+    if (kalan > 0) eksik.push(k.ad);
+  }
+  return { stok: yeni, eksik };
+}

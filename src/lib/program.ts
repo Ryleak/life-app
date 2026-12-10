@@ -1,0 +1,368 @@
+import { z } from 'zod';
+import { satirOku } from './ayristir';
+import { duzle, type Birim } from './katalog';
+
+// Program, kullanıcının yazdığı metin olarak saklanır; ekranlar her seferinde metinden okur (ADR-0004).
+export const programSemasi = z.looseObject({
+  /** Haftanın günü (0 pazar) → o günün metni. */
+  ogun: z.record(z.string(), z.string()).optional(),
+  spor: z.record(z.string(), z.string()).optional(),
+  takviye: z.string().optional(),
+});
+export type Program = z.infer<typeof programSemasi>;
+
+export const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+export const GUN_KISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+/** Ekranda hafta pazartesi başlar. */
+export const HAFTA = [1, 2, 3, 4, 5, 6, 0];
+export const haftaninGunu = (tarih: string): number => new Date(`${tarih}T00:00:00Z`).getUTCDay();
+
+export interface Kalem {
+  ham: string;
+  urun: string | null;
+  ad: string;
+  birim: Birim;
+  /** Yazılmamışsa null; stoktan düşülmez. */
+  miktar: number | null;
+  adaylar: string[];
+}
+export interface Makro {
+  kcal: number;
+  protein: number;
+  karb: number;
+  yag: number;
+}
+export interface Ogun {
+  ad: string;
+  makro: Makro | null;
+  /** Her satır bir ya da daha çok seçenektir: "tavuk / hindi". */
+  satirlar: Kalem[][];
+}
+
+const kucuk = (s: string) => s.toLocaleLowerCase('tr');
+const satirlaraBol = (metin: string) =>
+  metin
+    .split('\n')
+    .map((s) => s.replace(/^[\s\-•*]+/, '').trim())
+    .filter(Boolean);
+
+// Mutfak ölçülerinin yaklaşık gramı.
+const OLCU: Record<string, number> = {
+  'yemek kaşığı': 10,
+  'tatlı kaşığı': 5,
+  'çay kaşığı': 2,
+  'su bardağı': 200,
+  dilim: 30,
+  avuç: 30,
+};
+const OLCU_DESENI = new RegExp(
+  `(\\d+(?:[.,]\\d+)?|yarım|bir)\\s*(${Object.keys(OLCU).join('|')})(?=\\s|$)`,
+  'giu',
+);
+
+function kalemOku(ham: string): Kalem {
+  const temiz = ham
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(OLCU_DESENI, (_, n: string, o: string) => {
+      const sayi =
+        kucuk(n) === 'yarım' ? 0.5 : kucuk(n) === 'bir' ? 1 : Number(n.replace(',', '.'));
+      return `${sayi * (OLCU[kucuk(o)] ?? 1)} g`;
+    })
+    .trim();
+  const s = satirOku(temiz, '2000-01-01');
+  return {
+    ham,
+    urun: s.urun,
+    ad: s.ad || ham,
+    birim: s.birim,
+    miktar: s.miktarVar && s.miktar > 0 ? s.miktar : null,
+    adaylar: s.adaylar,
+  };
+}
+
+const MIKTAR = /^\s*\d+(?:[.,]\d+)?\s*(?:kg|gr?|gram|ml|lt?|adet|tane)?\s+/iu;
+function secenekler(parca: string): Kalem[] {
+  const l = parca
+    .split(/\s*\/\s*|\s+(?:veya|ya da)\s+/iu)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // "150 g tavuk / hindi": miktar ikinciye de geçer.
+  const miktar = MIKTAR.exec(l[0] ?? '')?.[0] ?? '';
+  return l.map((s) => kalemOku(/\d/.test(s) ? s : miktar + s));
+}
+
+function makroOku(yazi: string): Makro | null {
+  const bul = (d: string) => {
+    const m = new RegExp(`(\\d+)\\s*(?:g\\s*)?(?:${d})(?![\\p{L}])`, 'iu').exec(yazi);
+    return m ? Number(m[1]) : 0;
+  };
+  const makro = {
+    kcal: bul('kcal|kalori'),
+    protein: bul('protein|p'),
+    karb: bul('karbonhidrat|karb|k'),
+    yag: bul('yağ|y'),
+  };
+  return Object.values(makro).some((n) => n > 0) ? makro : null;
+}
+
+interface Bolum {
+  ad: string;
+  not: string;
+  satirlar: string[];
+}
+const BASLIK = /^([^:()]{2,60}?)\s*(?:\(([^)]*)\))?\s*:\s*(.*)$/u;
+const OGUN_ADI =
+  /^((?:ara öğün|öğün|kahvaltı|öğle|akşam|gece|atıştırmalık)(?: (?:yemeği|\d+))?)\s*(?:\(([^)]*)\))?$/iu;
+
+/** "Ad: içerik" satırı yeni bölüm açar; sonraki satırlar ona eklenir. */
+function bolumler(metin: string, ilkAd: string, ekBaslik?: RegExp): Bolum[] {
+  const l: Bolum[] = [];
+  for (const satir of satirlaraBol(metin)) {
+    const b = BASLIK.exec(satir);
+    const e = b ? null : ekBaslik?.exec(satir);
+    if (b || e) {
+      const ad = (b ?? e)?.[1] ?? '';
+      const not = (b ?? e)?.[2] ?? '';
+      const ayni = l.filter((x) => x.ad === ad || x.ad.startsWith(`${ad} `)).length;
+      const adVar = l.some((x) => x.ad === ad);
+      l.push({ ad: adVar ? `${ad} ${ayni + 1}` : ad, not, satirlar: b?.[3] ? [b[3]] : [] });
+      continue;
+    }
+    if (l.length === 0) l.push({ ad: ilkAd, not: '', satirlar: [] });
+    l.at(-1)?.satirlar.push(satir);
+  }
+  return l;
+}
+
+const virgul = (s: string) =>
+  s
+    .split(/,(?!\d)|(?<!\d),|;/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+export const ogunOku = (metin: string): Ogun[] =>
+  bolumler(metin, 'Öğün 1', OGUN_ADI).map((b) => ({
+    ad: b.ad,
+    makro: makroOku(b.not),
+    satirlar: b.satirlar.flatMap(virgul).map(secenekler),
+  }));
+
+export interface TakviyeZamani {
+  ad: string;
+  icerik: string[];
+}
+export const takviyeOku = (metin: string): TakviyeZamani[] =>
+  bolumler(metin, 'Her gün').map((b) => ({ ad: b.ad, icerik: b.satirlar.flatMap(virgul) }));
+
+/** "Kolajen 5 g" → "Kolajen": stok adı miktarsız tutulur. */
+export const takviyeAdi = (yazi: string): string =>
+  yazi
+    .replace(
+      /\d+(?:[.,]\d+)?\s*(?:mcg|mg|gr?|iu|ml|servis|ölçek|kapsül|tablet|damla|adet|tane)(?![\p{L}])/giu,
+      '',
+    )
+    .replace(/\s+/g, ' ')
+    .trim() || yazi;
+
+export interface Hareket {
+  anahtar: string;
+  /** Birden çoksa süpersettir. */
+  adlar: { ad: string; hedef: string }[];
+  set: number;
+  dinlenme: number;
+  kg: number | null;
+}
+export interface Antrenman {
+  ad: string;
+  hareketler: Hareket[];
+}
+
+const SURE = '(?:saniye|sn|dakika|dk)';
+const saniye = (n: string, birim: string) => Number(n) * (/^d/i.test(birim) ? 60 : 1);
+
+function hareketParca(yazi: string) {
+  let kalan = yazi;
+  const al = (d: string): RegExpExecArray | null => {
+    const m = new RegExp(d, 'iu').exec(kalan);
+    if (m) kalan = `${kalan.slice(0, m.index)} ${kalan.slice(m.index + m[0].length)}`;
+    return m;
+  };
+  const S = '(?![\\p{L}\\d])';
+  const ara =
+    al(`(?:dinlenme|ara)\\s*:?\\s*(\\d+)\\s*(${SURE})${S}`) ??
+    al(`(\\d+)\\s*(${SURE})\\s*(?:dinlenme|ara)${S}`);
+  let dinlenme = ara ? saniye(ara[1] ?? '0', ara[2] ?? '') : null;
+  const kg = al(`(\\d+(?:[.,]\\d+)?)\\s*kg${S}`);
+  const carpi = al(`(\\d+)\\s*[x×*]\\s*(\\d+(?:\\s*-\\s*\\d+)?|max)\\s*(${SURE}|tekrar)?${S}`);
+  const set = carpi ?? al(`(\\d+)\\s*(?:set|tur)${S}`);
+  let hedef = carpi ? `${carpi[2] ?? ''} ${carpi[3] ?? 'tekrar'}` : null;
+  if (hedef === 'max tekrar') hedef = 'yapabildiğin kadar';
+  if (hedef === null) {
+    const tekrar = al(`(\\d+(?:\\s*-\\s*\\d+)?)\\s*tekrar${S}`);
+    if (tekrar) hedef = `${tekrar[1] ?? ''} tekrar`;
+    else if (al(`yapabildiğin kadar`)) hedef = 'yapabildiğin kadar';
+  }
+  const sure = al(`(\\d+)\\s*(${SURE})${S}`);
+  if (sure && hedef === null) hedef = `${sure[1] ?? ''} ${/^d/i.test(sure[2] ?? '') ? 'dk' : 'sn'}`;
+  else if (sure) dinlenme ??= saniye(sure[1] ?? '0', sure[2] ?? '');
+  return {
+    ad: kalan
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s,.;:()\-–]+|[\s,.;:()\-–]+$/gu, '')
+      .replace(/(?:\s*,)+/g, ','),
+    hedef,
+    set: set ? Number(set[1]) : null,
+    dinlenme,
+    kg: kg ? Number((kg[1] ?? '').replace(',', '.')) : null,
+  };
+}
+
+export function sporOku(metin: string): Antrenman {
+  let ad = '';
+  const l: ReturnType<typeof hareketParca>[][] = [];
+  for (const ham of satirlaraBol(metin)) {
+    const satir = ham.replace(/^\d+[.)]\s+/, '');
+    const b = /^([^:\d]{2,60}):$/u.exec(satir);
+    if (b) {
+      ad ||= (b[1] ?? '').trim();
+      continue;
+    }
+    const parcalar = satir.split(/\s+\+\s+/).map(hareketParca);
+    const ilk = parcalar[0];
+    const onceki = l.at(-1)?.[0];
+    // Yalnız set, tekrar ya da süre taşıyan satır önceki harekete aittir.
+    if (parcalar.length === 1 && ilk && !ilk.ad && onceki) {
+      onceki.hedef ??= ilk.hedef;
+      onceki.set ??= ilk.set;
+      onceki.dinlenme ??= ilk.dinlenme;
+      onceki.kg ??= ilk.kg;
+    } else if (parcalar.some((p) => p.ad)) l.push(parcalar.filter((p) => p.ad));
+  }
+  const sayac = new Map<string, number>();
+  return {
+    ad,
+    hareketler: l.map((p) => {
+      const taban = duzle(p.map((x) => x.ad).join(' '));
+      const kac = (sayac.get(taban) ?? 0) + 1;
+      sayac.set(taban, kac);
+      const set = Math.min(20, Math.max(1, ...p.map((x) => x.set ?? 1)));
+      return {
+        anahtar: kac > 1 ? `${taban} ${kac}` : taban,
+        adlar: p.map((x) => ({ ad: x.ad, hedef: x.hedef ?? '' })),
+        set,
+        dinlenme: p.find((x) => x.dinlenme !== null)?.dinlenme ?? (set > 1 ? 60 : 0),
+        kg: p.find((x) => x.kg !== null)?.kg ?? null,
+      };
+    }),
+  };
+}
+
+const hareketYaz = (h: Hareket): string =>
+  [
+    h.adlar.map((x) => `${x.ad} ${x.hedef}`.trim()).join(' + '),
+    `${h.set} set`,
+    `${h.dinlenme} sn dinlenme`,
+    h.kg === null ? '' : `${String(h.kg).replace('.', ',')} kg`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+/** Hareketi bir sıra yukarı alır. */
+export function yukariAl(metin: string, i: number): string {
+  const { ad, hareketler } = sporOku(metin);
+  const l = [...hareketler];
+  const [x] = l.splice(i, 1);
+  if (x) l.splice(Math.max(0, i - 1), 0, x);
+  return [...(ad ? [`${ad}:`] : []), ...l.map(hareketYaz)].join('\n');
+}
+
+export type Bolge = 'omuz' | 'gogus' | 'sirt' | 'karin' | 'kol' | 'bacak' | 'baldir';
+const BOLGE: [RegExp, Bolge[]][] = [
+  [/\b(itis|push)\b/, ['omuz', 'gogus', 'kol']],
+  [/\b(cekis|pull|lat|row)\b/, ['sirt', 'kol']],
+  [/\b(gogus|bench|chest)\b/, ['gogus']],
+  [/\b(omuz|shoulder|shrug|lateral)\b/, ['omuz']],
+  [/\b(sirt|deadlift|back)\b/, ['sirt']],
+  [/\b(kol|triceps|biceps|curl)\b/, ['kol']],
+  [/\b(karin|plank|crunch|core)\b/, ['karin']],
+  [/\b(bacak|leg|legs|squat|lunge|hip)\b/, ['bacak', 'baldir']],
+  [/\b(kardiyo|yuruyus|kosu|calf)\b/, ['baldir']],
+];
+export function bolgeBul(a: Antrenman): Set<Bolge> {
+  const bak = (yazi: string) =>
+    new Set(BOLGE.filter(([d]) => d.test(duzle(yazi))).flatMap(([, b]) => b));
+  const addan = bak(a.ad);
+  return addan.size > 0
+    ? addan
+    : bak(a.hareketler.flatMap((h) => h.adlar.map((x) => x.ad)).join(' '));
+}
+
+function gunBul(yazi: string): number | null {
+  const d = duzle(yazi);
+  const i = [GUNLER, GUN_KISA].map((l) => l.map(duzle).indexOf(d)).find((x) => x >= 0);
+  return i ?? null;
+}
+/** "Pazartesi-Cuma, pazar" → gün sayıları; anlaşılmazsa null. */
+export function gunlerOku(yazi: string): number[] | null {
+  const d = duzle(yazi);
+  if (d === '' || d === 'her gun') return [...HAFTA];
+  if (d === 'hafta ici') return [1, 2, 3, 4, 5];
+  if (d === 'hafta sonu') return [6, 0];
+  const l: number[] = [];
+  for (const p of yazi.split(/,|\s+ve\s+/)) {
+    const [a, b] = p.split(/[-–]/).map(gunBul);
+    if (a === null || a === undefined || b === null) return null;
+    for (let g = a; ; g = (g + 1) % 7) {
+      l.push(g);
+      if (b === undefined || g === b) break;
+    }
+  }
+  return [...new Set(l)];
+}
+
+/** "# Öğün pazartesi-cumartesi" gibi başlıklarla yazılmış bütün programı okur. */
+export function programYapistir(
+  metin: string,
+  eski: Program,
+): { program: Program; ozet: string[]; sorun: string | null } {
+  const bolum: { tur: 'ogun' | 'spor' | 'takviye'; gunler: number[]; l: string[] }[] = [];
+  const ozet: string[] = [];
+  const hata = (sorun: string) => ({ program: eski, ozet: [], sorun });
+  for (const satir of metin.split('\n')) {
+    const b = /^\s*#+\s*(\S+)\s*:?\s*(.*)$/.exec(satir);
+    if (!b) {
+      if (bolum.length === 0 && satir.trim())
+        return hata('İlk satır başlık olmalı: # Öğün, # Spor ya da # Takviye');
+      bolum.at(-1)?.l.push(satir);
+      continue;
+    }
+    const ad = duzle(b[1] ?? '');
+    const tur = /^(ogun|beslenme)/.test(ad)
+      ? 'ogun'
+      : /^(spor|antrenman)/.test(ad)
+        ? 'spor'
+        : /^takviye/.test(ad)
+          ? 'takviye'
+          : null;
+    const gunler = gunlerOku((b[2] ?? '').replace(/:\s*$/, ''));
+    if (tur === null || (gunler === null && tur !== 'takviye'))
+      return hata(`Anlaşılmayan başlık: ${satir.trim()}`);
+    bolum.push({ tur, gunler: gunler ?? [], l: [] });
+  }
+  const program: Program = { ...eski, ogun: { ...eski.ogun }, spor: { ...eski.spor } };
+  for (const { tur, gunler, l } of bolum) {
+    const m = l.join('\n').trim();
+    if (!m) continue;
+    if (tur === 'takviye') {
+      program.takviye = m;
+      ozet.push(`Takviye: ${takviyeOku(m).length} zaman`);
+      continue;
+    }
+    for (const g of gunler) program[tur] = { ...program[tur], [g]: m };
+    const kac = tur === 'ogun' ? ogunOku(m).length : sporOku(m).hareketler.length;
+    ozet.push(
+      `${gunler.map((g) => GUN_KISA[g]).join(', ')}: ${kac} ${tur === 'ogun' ? 'öğün' : 'hareket'}`,
+    );
+  }
+  return { program, ozet, sorun: null };
+}

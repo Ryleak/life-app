@@ -1,6 +1,9 @@
 import { useState } from 'preact/hooks';
 import { disaAktar, iceAktar, type Durum } from '../lib/depo';
 
+import type { EkranOzellik } from './ortak';
+import { ProgramYapistir } from './ProgramDuzenle';
+
 type Tema = 'acik' | 'koyu';
 
 function indir(durum: Durum) {
@@ -12,13 +15,9 @@ function indir(durum: Durum) {
   setTimeout(() => URL.revokeObjectURL(adres), 1000);
 }
 
-export default function Ayarlar({
-  durum,
-  degistir,
-}: {
-  durum: Durum;
-  degistir: (yeni: Durum) => boolean;
-}) {
+export default function Ayarlar(p: EkranOzellik) {
+  const { durum, degistir } = p;
+  const [yapistir, setYapistir] = useState(false);
   const [tema, setTema] = useState(document.documentElement.dataset['tema'] as Tema);
   const [mesaj, setMesaj] = useState<{ metin: string; hata: boolean } | null>(null);
 
@@ -44,6 +43,14 @@ export default function Ayarlar({
 
   return (
     <>
+      <section class="kutu">
+        <h2>Program</h2>
+        <p class="soluk">Öğün, antrenman ve takviyeni tek seferde yapıştır.</p>
+        <button type="button" class="dugme" onClick={() => setYapistir(true)}>
+          Programı yapıştır
+        </button>
+        {yapistir && <ProgramYapistir {...p} kapat={() => setYapistir(false)} />}
+      </section>
       <section class="kutu">
         <h2>Tema</h2>
         <div class="ikili">

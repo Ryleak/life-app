@@ -4,10 +4,14 @@ import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
 import { bugunIso } from '../lib/tarih';
 import '../stil/mutfak.css';
+import '../stil/program.css';
 import Ayarlar from './Ayarlar';
 import Bugun from './Bugun';
 import Ekle from './Ekle';
 import Mutfak from './Mutfak';
+import Ogunler from './Ogunler';
+import Spor from './Spor';
+import Takviye from './Takviye';
 import UrunPenceresi from './UrunPenceresi';
 
 interface Bildirim {
@@ -27,7 +31,7 @@ function ilkDurum(): Durum {
 const EKRANLAR = {
   bugun: {
     ad: 'Bugün',
-    ozet: 'Mutfağında bugün bakman gerekenler',
+    ozet: 'Sıradaki öğün, antrenman ve takviye',
     ikon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   },
   mutfak: {
@@ -37,17 +41,17 @@ const EKRANLAR = {
   },
   ogunler: {
     ad: 'Öğünler',
-    ozet: 'Beslenme planını buradan gireceksin ve değiştireceksin.',
+    ozet: 'Günün öğünleri',
     ikon: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7c-3 0-3-11 0-11z',
   },
   spor: {
     ad: 'Spor',
-    ozet: 'Antrenman programın, setlerin ve ağırlıkların burada olacak.',
+    ozet: 'Yaptığın sete dokun, dinlenme saysın',
     ikon: 'M7 12h10M4 9v6M7 7v10M17 7v10M20 9v6',
   },
   takviye: {
     ad: 'Takviye',
-    ozet: 'Hap kutun ve takviye stokun burada olacak.',
+    ozet: 'Aldığın göze dokun',
     ikon: 'M4.5 19.5a5 5 0 0 1 0-7l8-8a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7 0zM8.5 8.5l7 7',
   },
 } as const;
@@ -97,6 +101,7 @@ export default function Uygulama() {
     return true;
   }
 
+  const ortak = { durum, bugun, degistir };
   const stok = durum.stok ?? [];
   const stokYaz = (yeni: Parti[], metin?: string) => degistir({ ...durum, stok: yeni }, metin);
 
@@ -121,8 +126,11 @@ export default function Uygulama() {
         <p class="soluk">{ekran === 'ayarlar' ? 'Tema ve yedek' : EKRANLAR[ekran].ozet}</p>
       </header>
       <main class="icerik">
-        {ekran === 'ayarlar' && <Ayarlar durum={durum} degistir={degistir} />}
-        {ekran === 'bugun' && <Bugun stok={stok} bugun={bugun} sec={setSecili} />}
+        {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
+        {ekran === 'bugun' && <Bugun {...ortak} sec={setSecili} />}
+        {ekran === 'ogunler' && <Ogunler {...ortak} />}
+        {ekran === 'spor' && <Spor {...ortak} />}
+        {ekran === 'takviye' && <Takviye {...ortak} />}
         {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}
         {ekran === 'mutfak' && (
           <a class="dugme" href={yol('tarifler/')}>

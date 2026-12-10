@@ -83,3 +83,17 @@ export function ara(ad: string, enCok = 6): string[] {
     .slice(0, enCok)
     .map(({ id }) => id);
 }
+
+/** Adı yazının içinde geçen ürünler, en uzun ad önce: "ızgara tavuk göğsü" → Tavuk göğsü. */
+export function icinde(yazi: string, enCok = 3): string[] {
+  const y = ` ${duzle(yazi)} `;
+  return dizin
+    .map(({ id, adlar }) => ({
+      id,
+      uzun: Math.max(0, ...adlar.filter((a) => y.includes(` ${a} `)).map((a) => a.length)),
+    }))
+    .filter((x) => x.uzun > 2)
+    .sort((a, b) => b.uzun - a.uzun)
+    .slice(0, enCok)
+    .map((x) => x.id);
+}
