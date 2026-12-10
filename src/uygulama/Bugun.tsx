@@ -4,6 +4,7 @@ import { miktarYaz } from '../lib/katalog';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/stok';
+import { sonYedek, yedekGecikti } from '../lib/yedekHatirlat';
 import Cizim from './Cizim';
 import { MakroSatiri, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
@@ -131,6 +132,14 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
             </a>
           </div>
         </section>
+      )}
+      {!bosMu(durum) && yedekGecikti(sonYedek(), bugun) && (
+        <a class="kutu tarif" href="#ayarlar">
+          <span>
+            <b>Yedeğini al</b>
+            <small class="soluk">Verin yalnız bu telefonda; kaybolursa geri gelmez.</small>
+          </span>
+        </a>
       )}
       {gecen.length > 0 && (
         <section class="kutu">

@@ -131,6 +131,11 @@ export default function Uygulama() {
     return () => clearTimeout(z);
   }, [bildirim]);
 
+  useEffect(() => {
+    // Tarayıcıdan veriyi yer açmak için silmemesi istenir; reddederse uygulama yine çalışır.
+    void navigator.storage?.persist?.().catch(() => false);
+  }, []);
+
   function degistir(yeni: Durum, metin?: string): boolean {
     try {
       kaydet(yeni, localStorage);

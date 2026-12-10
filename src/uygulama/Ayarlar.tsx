@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { disaAktar, iceAktar } from '../lib/depo';
 
 import { sktTakvimi } from '../lib/takvim';
+import { safariSekmesi, yedekAlindi } from '../lib/yedekHatirlat';
 import Bulut from './Bulut';
 import type { EkranOzellik } from './ortak';
 import { ProgramYapistir } from './ProgramDuzenle';
@@ -15,6 +16,25 @@ function indir(icerik: string, ad: string, type: string) {
   a.download = ad;
   a.click();
   setTimeout(() => URL.revokeObjectURL(adres), 1000);
+}
+
+/** Telefonda paylaşım penceresi ("Dosyalara Kaydet"), bilgisayarda indirme. */
+async function yedekVer(icerik: string, ad: string) {
+  const dosya = new File([icerik], ad, { type: 'application/json' });
+  if (
+    matchMedia('(pointer: coarse)').matches &&
+    'canShare' in navigator &&
+    navigator.canShare({ files: [dosya] })
+  ) {
+    try {
+      await navigator.share({ files: [dosya] });
+      return true;
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return false;
+    }
+  }
+  indir(icerik, ad, 'application/json');
+  return true;
 }
 
 export default function Ayarlar(p: EkranOzellik) {
@@ -78,10 +98,14 @@ export default function Ayarlar(p: EkranOzellik) {
             type="button"
             class="dugme"
             onClick={() =>
-              indir(disaAktar(durum), `life-app-yedek-${bugun}.json`, 'application/json')
+              void yedekVer(disaAktar(durum), `life-app-yedek-${bugun}.json`).then((t) => {
+                if (!t) return;
+                yedekAlindi(bugun);
+                setMesaj({ metin: 'Yedek hazırlandı.', hata: false });
+              })
             }
           >
-            Yedek indir
+            Yedek al
           </button>
           <label class="dugme ikincil">
             Yedekten yükle
@@ -93,6 +117,13 @@ export default function Ayarlar(p: EkranOzellik) {
             />
           </label>
         </div>
+        {safariSekmesi() && (
+          <p class="soluk">
+            iPhone’da Safari, uzun süre girmezsen verini silebilir. Önlemek için yedek al, Safari’de
+            Paylaş’a dokunup “Ana Ekrana Ekle”yi seç. Ana ekrandaki uygulama boş açılır; orada
+            “Yedekten yükle” ile verini geri getir.
+          </p>
+        )}
         {mesaj && (
           <p role="status" class={mesaj.hata ? 'kotu' : ''}>
             {mesaj.metin}

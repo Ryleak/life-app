@@ -429,3 +429,11 @@ details a {
   font-size: 13px;
   color: var(--soluk);
 }
+.baglanti {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ogun-sahne a {
+  min-height: 44px;
+}
