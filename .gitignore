@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Kişisel veri ve tasarım denemeleri: herkese açık repoya girmez
+/kisisel/
+/onizleme/
+/.claude/
