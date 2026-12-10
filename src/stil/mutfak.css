@@ -458,3 +458,14 @@
   font-weight: 700;
   appearance: textfield;
 }
+.miktar select {
+  min-height: 44px;
+  border: 0;
+  background: var(--yuz2);
+  color: inherit;
+  font: inherit;
+}
+.raf-sec {
+  display: grid;
+  gap: 10px;
+}

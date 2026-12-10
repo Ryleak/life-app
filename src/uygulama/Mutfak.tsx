@@ -1,4 +1,4 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { miktarYaz, urunler, YERLER, type Yer } from '../lib/katalog';
 import { grupla, type Grup, type Parti } from '../lib/stok';
 import Cizim from './Cizim';
@@ -19,6 +19,7 @@ export default function Mutfak({
   bugun: string;
   sec: (idler: string[]) => void;
 }) {
+  const [yer, setYer] = useState<Yer | null>(null);
   const kapak = !kapakAcildi;
   useEffect(() => {
     kapakAcildi = true;
@@ -52,29 +53,66 @@ export default function Mutfak({
   );
   const arac = yerde('arac');
 
+  // Sebzelik buzdolabının içindedir.
+  const secenekler = (Object.keys(YERLER) as Yer[]).filter((y) => y !== 'sebzelik');
+  const goster = (y: Yer) => yer === null || yer === y;
+
   return (
     <div class="mutfak">
-      <h2>{YERLER.buzdolabi}</h2>
-      <div class="dolap">
-        {kapak && <div class="kapak" />}
-        <div class="bosluk">
-          <div class="lamba" />
-          {raf(yerde('buzdolabi'))}
-          <h3>{YERLER.sebzelik}</h3>
-          <div class="sebzelik">{raf(yerde('sebzelik'))}</div>
-        </div>
+      <div class="cipler">
+        {[null, ...secenekler].map((y) => (
+          <button
+            key={y}
+            type="button"
+            class="cip"
+            aria-pressed={y === yer}
+            onClick={() => setYer(y)}
+          >
+            {y === null ? 'Hepsi' : YERLER[y]}
+          </button>
+        ))}
       </div>
-      <h2>{YERLER.dondurucu}</h2>
-      <div class="cekmece">{raf(yerde('dondurucu'))}</div>
-      <h2>{YERLER.kiler}</h2>
-      <div class="kiler">{raf(yerde('kiler'))}</div>
-      <h2>{YERLER.arac}</h2>
-      <div class="duvar">
-        <div class="asili">{raf(arac.filter(asilir))}</div>
-        <div class="kiler">{raf(arac.filter((g) => !asilir(g)))}</div>
-      </div>
-      <h2>{YERLER.temizlik}</h2>
-      <div class="kiler">{raf(yerde('temizlik'))}</div>
+      {goster('buzdolabi') && (
+        <>
+          <h2>{YERLER.buzdolabi}</h2>
+          <div class="dolap">
+            {kapak && <div class="kapak" />}
+            <div class="bosluk">
+              <div class="lamba" />
+              {raf(yerde('buzdolabi'))}
+              <h3>{YERLER.sebzelik}</h3>
+              <div class="sebzelik">{raf(yerde('sebzelik'))}</div>
+            </div>
+          </div>
+        </>
+      )}
+      {goster('dondurucu') && (
+        <>
+          <h2>{YERLER.dondurucu}</h2>
+          <div class="cekmece">{raf(yerde('dondurucu'))}</div>
+        </>
+      )}
+      {goster('kiler') && (
+        <>
+          <h2>{YERLER.kiler}</h2>
+          <div class="kiler">{raf(yerde('kiler'))}</div>
+        </>
+      )}
+      {goster('arac') && (
+        <>
+          <h2>{YERLER.arac}</h2>
+          <div class="duvar">
+            <div class="asili">{raf(arac.filter(asilir))}</div>
+            <div class="kiler">{raf(arac.filter((g) => !asilir(g)))}</div>
+          </div>
+        </>
+      )}
+      {goster('temizlik') && (
+        <>
+          <h2>{YERLER.temizlik}</h2>
+          <div class="kiler">{raf(yerde('temizlik'))}</div>
+        </>
+      )}
     </div>
   );
 }

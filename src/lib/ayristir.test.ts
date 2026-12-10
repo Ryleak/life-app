@@ -1,3 +1,4 @@
+import { urunler } from './katalog';
 import { describe, expect, it } from 'vitest';
 import { ayristir, secimUygula, type Satir, miktarSecenekleri } from './ayristir';
 
@@ -87,5 +88,14 @@ describe('miktar seçenekleri', () => {
   it('pakete göre önerir', () => {
     expect(miktarSecenekleri({ urun: 'kiyma', birim: 'g' })).toEqual([250, 500, 1000, 1500]);
     expect(miktarSecenekleri({ urun: null, birim: 'adet' })).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe('katalogdan seçme', () => {
+  it('her ürünün adı kendisine çözülür', () => {
+    const yanlis = Object.entries(urunler)
+      .map(([id, u]) => [id, ayristir(u.ad, '2026-12-10').map((s) => s.urun ?? s.sorun)])
+      .filter(([id, l]) => l?.length !== 1 || l[0] !== id);
+    expect(yanlis).toEqual([]);
   });
 });

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { elleEkle } from '../lib/alisveris';
 import { ayristir, miktarSecenekleri, secimUygula, type Satir } from '../lib/ayristir';
 import type { Durum } from '../lib/depo';
-import { miktarYaz, urunler, YERLER } from '../lib/katalog';
+import { miktarYaz, urunler, YERLER, yerSemasi, type Yer } from '../lib/katalog';
 import { sayacArtir, sikAlinanlar, stogaEkle } from '../lib/stok';
 import Cizim from './Cizim';
 import Pencere from './Pencere';
@@ -28,6 +28,8 @@ export default function Ekle({
   // Belirsiz satır için yapılan seçim, satırın yazılışına göre hatırlanır.
   const [secimler, setSecimler] = useState<ReadonlyMap<string, string | null>>(new Map());
   const [miktarlar, setMiktarlar] = useState<ReadonlyMap<string, number>>(new Map());
+  const [yerler, setYerler] = useState<ReadonlyMap<string, Yer>>(new Map());
+  const [raf, setRaf] = useState<Yer | 'favori'>('favori');
   const alan = useRef<HTMLTextAreaElement>(null);
   useEffect(() => alan.current?.focus(), []);
 
@@ -35,7 +37,11 @@ export default function Ekle({
     const secim = secimler.get(s.ham);
     const y = secim === undefined ? s : secimUygula(s, secim, bugun);
     const miktar = miktarlar.get(s.ham);
-    return miktar === undefined ? y : { ...y, miktar, miktarVar: true };
+    return {
+      ...y,
+      ...(miktar !== undefined && { miktar, miktarVar: true }),
+      yer: yerler.get(s.ham) ?? y.yer,
+    };
   });
   const hazir = satirlar.filter((s) => s.sorun === null);
   const sec = (s: Satir, secim: string | null) => setSecimler(new Map(secimler).set(s.ham, secim));
@@ -43,9 +49,21 @@ export default function Ekle({
   const miktarSec = (s: Satir, miktar: number) =>
     setMiktarlar(new Map(miktarlar).set(s.ham, miktar));
   const favori = durum.favoriUrunler ?? [];
-  const onerilen = [...new Set([...favori, ...sikAlinanlar(durum.sayac ?? {})])].filter(
-    (id) => !satirlar.some((s) => s.urun === id),
-  );
+  // Reyon → ürünler; kiler gibi kalabalık yerler başlıklarla ayrılır.
+  const raftakiler = new Map<string, string[]>();
+  if (raf === 'favori')
+    raftakiler.set('', [...new Set([...favori, ...sikAlinanlar(durum.sayac ?? {})])]);
+  else
+    for (const [id, u] of Object.entries(urunler).sort((x, y) =>
+      x[1].ad.localeCompare(y[1].ad, 'tr'),
+    ))
+      if (u.yer === raf) raftakiler.set(u.reyon, [...(raftakiler.get(u.reyon) ?? []), id]);
+
+  // Hemen eklenmez; miktarı seçilsin diye listeye yazılır. İkinci dokunuş çıkarır.
+  function urunSec(id: string, ad: string) {
+    const kalan = satirlar.filter((s) => s.urun !== id).map((s) => s.ham);
+    setMetin(kalan.length < satirlar.length ? kalan.join('\n') : [...kalan, ad].join('\n'));
+  }
 
   function ekle(eklenecek: Satir[]) {
     const ilk = eklenecek[0];
@@ -131,6 +149,25 @@ export default function Ekle({
                     />
                     {s.birim}
                   </label>
+                  {!sepete && (
+                    <label class="cip">
+                      <select
+                        aria-label={`${s.ad} nereye konsun`}
+                        value={s.yer}
+                        onChange={(e) =>
+                          setYerler(
+                            new Map(yerler).set(s.ham, yerSemasi.parse(e.currentTarget.value)),
+                          )
+                        }
+                      >
+                        {Object.entries(YERLER).map(([k, ad]) => (
+                          <option key={k} value={k}>
+                            {ad}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                   {s.urun !== null && (
                     <button
                       type="button"
@@ -166,11 +203,26 @@ export default function Ekle({
           ))}
         </ul>
       )}
-      {onerilen.length > 0 && (
-        <>
-          <h2>Favoriler</h2>
+      <div class="cipler" role="group" aria-label="Nereye">
+        {([['favori', 'Favoriler'], ...Object.entries(YERLER)] as [Yer | 'favori', string][]).map(
+          ([k, ad]) => (
+            <button
+              key={k}
+              type="button"
+              class="cip"
+              aria-pressed={k === raf}
+              onClick={() => setRaf(k)}
+            >
+              {ad}
+            </button>
+          ),
+        )}
+      </div>
+      {[...raftakiler].map(([reyon, idler]) => (
+        <div key={reyon} class="raf-sec">
+          {raftakiler.size > 1 && <h2>{reyon}</h2>}
           <div class="cipler">
-            {onerilen.map((id) => {
+            {idler.map((id) => {
               const u = urunler[id];
               return (
                 u && (
@@ -178,11 +230,8 @@ export default function Ekle({
                     key={id}
                     type="button"
                     class="cip"
-                    onClick={() => {
-                      // Hemen eklenmez; miktarı seçilsin diye listeye yazılır.
-                      const onceki = metin.replace(/[,\s]+$/, '');
-                      setMetin(onceki ? `${onceki}, ${u.ad}` : u.ad);
-                    }}
+                    aria-pressed={satirlar.some((s) => s.urun === id)}
+                    onClick={() => urunSec(id, u.ad)}
                   >
                     <Cizim urun={id} />
                     {u.ad}
@@ -191,8 +240,8 @@ export default function Ekle({
               );
             })}
           </div>
-        </>
-      )}
+        </div>
+      ))}
       {satirlar.length > 0 && (
         <div class="alt-cubuk">
           <button

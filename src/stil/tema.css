@@ -242,6 +242,7 @@ h2 {
 a.cip {
   text-decoration: none;
 }
-.icerik > .cipler .cip {
+.icerik > .cipler .cip,
+.mutfak > .cipler .cip {
   background: var(--yuz);
 }
