@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { ayristir } from './ayristir';
 import { ANAHTAR, yukle } from './depo';
-import { grupla, kalanGun, partiDegistir, sayacArtir, sikAlinanlar, stogaEkle } from './stok';
+import {
+  grupla,
+  kalanGun,
+  partiDegistir,
+  sayacArtir,
+  sikAlinanlar,
+  stogaEkle,
+  yerDegistir,
+} from './stok';
 
 const BUGUN = '2026-12-10';
 let n = 0;
@@ -54,5 +62,18 @@ describe('stok', () => {
     expect(oku({ surum: 1 }).stok).toBeUndefined();
     const stok = ekle([], 'süt');
     expect(oku({ surum: 1, stok }).stok).toEqual(stok);
+  });
+});
+
+describe('yer değiştirme', () => {
+  it('dondurucu tahmini tarihi uzatır; elle girilene dokunmaz', () => {
+    const p = ekle([], 'kıyma')[0];
+    if (!p) throw new Error('parti yok');
+    expect(yerDegistir(p, 'dondurucu', BUGUN)).toEqual({ yer: 'dondurucu', skt: '2027-03-10' });
+    expect(yerDegistir({ ...p, yer: 'dondurucu' }, 'buzdolabi', BUGUN).skt).toBe('2026-12-11');
+    expect(yerDegistir({ ...p, sktTahmini: false }, 'dondurucu', BUGUN)).toEqual({
+      yer: 'dondurucu',
+    });
+    expect(yerDegistir(p, 'dondurucu', '2026-12-13')).toEqual({ yer: 'dondurucu' });
   });
 });

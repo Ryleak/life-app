@@ -5,6 +5,7 @@ import type { Durum } from '../lib/depo';
 import { duzle, miktarYaz, urunler, YERLER, type Yer } from '../lib/katalog';
 import { sayacArtir, sikAlinanlar, stogaEkle } from '../lib/stok';
 import Cizim from './Cizim';
+import MiktarGirdi from './MiktarGirdi';
 import Pencere from './Pencere';
 
 type Sekme = Yer | 'favori';
@@ -74,10 +75,12 @@ export default function Ekle({
     }
     setAktif(id);
   }
-  function miktarYap(s: Satir, miktar: number) {
+  function satirYap(s: Satir, yeni: Partial<Satir>) {
     const k = sepetAnahtari(s);
     setSecili(
-      secili.flatMap((x) => (sepetAnahtari(x) !== k ? [x] : miktar > 0 ? [{ ...x, miktar }] : [])),
+      secili
+        .map((x) => (sepetAnahtari(x) === k ? { ...x, ...yeni } : x))
+        .filter((x) => x.miktar > 0),
     );
   }
   function yaziyiAl() {
@@ -207,7 +210,9 @@ export default function Ekle({
           {aktifSatir && (
             <MiktarAyari
               s={aktifSatir}
-              yap={(n) => miktarYap(aktifSatir, n)}
+              key={aktif}
+              sktSor={!sepete}
+              yap={(yeni) => satirYap(aktifSatir, yeni)}
               favori={aktifSatir.urun !== null && favori.includes(aktifSatir.urun)}
               favoriYap={() => {
                 const id = aktifSatir.urun;
@@ -291,62 +296,52 @@ export default function Ekle({
 
 function MiktarAyari({
   s,
+  sktSor,
   yap,
   favori,
   favoriYap,
 }: {
   s: Satir;
-  yap: (n: number) => void;
+  sktSor: boolean;
+  yap: (yeni: Partial<Satir>) => void;
   favori: boolean;
   favoriYap: () => void;
 }) {
-  const adim = miktarAdimi(s);
   return (
-    <div class="miktar-ayar">
-      {s.urun !== null && (
-        <button
-          type="button"
-          class="yildiz"
-          aria-label={`${s.ad} favori`}
-          aria-pressed={favori}
-          onClick={favoriYap}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" />
-          </svg>
-        </button>
-      )}
-      <b>{s.ad}</b>
-      <button
-        type="button"
-        class="kucuk-dugme"
-        aria-label={s.miktar <= adim ? `${s.ad} çıkar` : 'Azalt'}
-        onClick={() => yap(s.miktar - adim)}
-      >
-        {s.miktar <= adim ? 'Çıkar' : '−'}
-      </button>
-      <label>
-        <input
-          type="number"
-          inputMode="numeric"
-          min="1"
-          aria-label={`${s.ad} miktarı`}
-          value={s.miktar}
-          onInput={(e) => {
-            const n = e.currentTarget.valueAsNumber;
-            if (n > 0) yap(n);
-          }}
-        />
-        {s.birim}
-      </label>
-      <button
-        type="button"
-        class="kucuk-dugme"
-        aria-label="Artır"
-        onClick={() => yap(s.miktar + adim)}
-      >
-        +
-      </button>
-    </div>
+    <>
+      <div class="secilen">
+        {s.urun !== null && (
+          <button
+            type="button"
+            class="yildiz"
+            aria-label={`${s.ad} favori`}
+            aria-pressed={favori}
+            onClick={favoriYap}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" />
+            </svg>
+          </button>
+        )}
+        <b>{s.ad}</b>
+        {sktSor && (
+          <label class="alan">
+            {s.sktTahmini ? 'Tahmini son gün' : 'Son gün'}
+            <input
+              type="date"
+              value={s.skt ?? ''}
+              onChange={(e) => yap({ skt: e.currentTarget.value || null, sktTahmini: false })}
+            />
+          </label>
+        )}
+      </div>
+      <MiktarGirdi
+        ad={s.ad}
+        miktar={s.miktar}
+        birim={s.birim}
+        adim={miktarAdimi(s)}
+        yap={(miktar) => yap({ miktar })}
+      />
+    </>
   );
 }
