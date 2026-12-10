@@ -17,12 +17,12 @@
 - [x] SKT takibi ve tarihi yaklaşanlar
 
 ## Faz 2: Programlar
-- [ ] Öğün planı ekleme, değiştirme, günü kopyalama; alternatif yemekler
-- [ ] "Yedim" ile stoktan düşme
-- [ ] Antrenman programı ekleme, sırasını ve setini değiştirme
-- [ ] Set işaretleme, dinlenme sayacı, ağırlık kaydı
-- [ ] Takviye planı ve hap kutusu
-- [ ] Programı metinden yapıştırarak ekleme
+- [x] Öğün planı ekleme, değiştirme, günü kopyalama; alternatif yemekler
+- [x] "Yedim" ile stoktan düşme
+- [x] Antrenman programı ekleme, sırasını ve setini değiştirme
+- [x] Set işaretleme, dinlenme sayacı, ağırlık kaydı
+- [x] Takviye planı ve hap kutusu
+- [x] Programı metinden yapıştırarak ekleme
 
 ## Faz 3: Alışveriş
 - [ ] Eksikleri plandan ve seçilen tariflerden çıkarma

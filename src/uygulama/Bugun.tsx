@@ -1,35 +1,48 @@
+import { eksikler, gunKaydi, seciliKalemler, siradakiOgun } from '../lib/gunluk';
 import { miktarYaz } from '../lib/katalog';
-import { kalanGun, type Parti } from '../lib/stok';
+import { haftaninGunu, takviyeOku } from '../lib/program';
+import { kalanGun } from '../lib/stok';
 import Cizim from './Cizim';
+import { MakroSatiri, yedim } from './Ogunler';
+import type { EkranOzellik } from './ortak';
 import SktEtiket, { YAKIN_GUN } from './SktEtiket';
+import { antrenmanDurumu, Halter } from './Spor';
+import Tabak from './Tabak';
+import { HapGozu } from './Takviye';
 
-export default function Bugun({
-  stok,
-  bugun,
-  sec,
-}: {
-  stok: Parti[];
-  bugun: string;
-  sec: (idler: string[]) => void;
-}) {
+export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void }) {
+  const { durum, bugun, sec } = p;
+  const stok = durum.stok ?? [];
+  const kayit = gunKaydi(durum, bugun);
   const tarihli = stok
-    .map((p) => ({ p, n: kalanGun(p, bugun) }))
-    .flatMap(({ p, n }) => (n === null ? [] : [{ p, n }]))
+    .map((x) => ({ p: x, n: kalanGun(x, bugun) }))
+    .flatMap(({ p: x, n }) => (n === null ? [] : [{ p: x, n }]))
     .sort((a, b) => a.n - b.n);
   const gecen = tarihli.filter((x) => x.n < 0);
   const yakin = tarihli.filter((x) => x.n >= 0 && x.n <= YAKIN_GUN);
 
+  const ogun = siradakiOgun(durum, bugun);
+  const kalemler = ogun ? seciliKalemler(ogun, kayit) : [];
+  const yok = eksikler(stok, kalemler, bugun);
+  const { a, toplam, biten } = antrenmanDurumu(durum, bugun);
+  const takviye = takviyeOku(durum.program?.takviye ?? '').find(
+    (z) => !kayit.takviye?.includes(z.ad),
+  );
+  const programVar = Boolean(
+    durum.program?.ogun?.[haftaninGunu(bugun)] || toplam > 0 || durum.program?.takviye,
+  );
+
   const liste = (l: typeof tarihli) => (
     <ul class="liste">
-      {l.map(({ p }) => (
-        <li key={p.id}>
-          <button type="button" class="satir" onClick={() => sec([p.id])}>
-            <Cizim urun={p.urun} oran={p.miktar / p.ilk} />
+      {l.map(({ p: x }) => (
+        <li key={x.id}>
+          <button type="button" class="satir" onClick={() => sec([x.id])}>
+            <Cizim urun={x.urun} oran={x.miktar / x.ilk} />
             <span>
-              <b>{p.ad}</b>
-              <small>{miktarYaz(p.miktar, p.birim)}</small>
+              <b>{x.ad}</b>
+              <small>{miktarYaz(x.miktar, x.birim)}</small>
             </span>
-            <SktEtiket parti={p} bugun={bugun} />
+            <SktEtiket parti={x} bugun={bugun} />
           </button>
         </li>
       ))}
@@ -38,6 +51,53 @@ export default function Bugun({
 
   return (
     <>
+      {ogun && (
+        <section class="ogun-sahne">
+          <Tabak urunler={kalemler.map((k) => k.urun)} />
+          <h2>{ogun.ad} sırada</h2>
+          <p>{kalemler.map((k) => k.ad).join(', ')}</p>
+          {ogun.makro && <MakroSatiri makro={ogun.makro} />}
+          {yok.length > 0 && <p>Mutfakta yetmeyen: {yok.map((k) => k.ad).join(', ')}</p>}
+          <button type="button" class="dugme" onClick={() => yedim(p, ogun)}>
+            Yedim
+          </button>
+          <a href="#ogunler">Öğünü aç</a>
+        </section>
+      )}
+      {toplam > 0 && (
+        <a class="spor-ust" href="#spor">
+          <div>
+            <h2>{a.ad || 'Antrenman'}</h2>
+            <p>
+              {biten} / {toplam} set
+            </p>
+          </div>
+          <span />
+          <Halter oran={biten / toplam} />
+        </a>
+      )}
+      {takviye && (
+        <div class="hapkutu">
+          <HapGozu z={takviye} p={p} />
+        </div>
+      )}
+      {!programVar && (
+        <section class="kutu">
+          <h2>Programını ekle</h2>
+          <p class="soluk">Öğün, antrenman ve takviyeni yaz; her gün burada sıran gelsin.</p>
+          <a class="dugme" href="#ayarlar">
+            Hepsini yapıştır
+          </a>
+          <div class="ikili">
+            <a class="dugme ikincil" href="#ogunler">
+              Öğün yaz
+            </a>
+            <a class="dugme ikincil" href="#spor">
+              Antrenman yaz
+            </a>
+          </div>
+        </section>
+      )}
       {gecen.length > 0 && (
         <section class="kutu">
           <h2>Tarihi geçenler</h2>

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { gunKaydiSemasi } from './gunluk';
+import { programSemasi } from './program';
 import { partiSemasi } from './stok';
 
 // ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
@@ -12,6 +14,11 @@ const durumSemasi = z.looseObject({
   stok: z.array(partiSemasi).optional(),
   /** Ürün kaç kez eklendi; sık alınanları sıralar. */
   sayac: z.record(z.string(), z.number()).optional(),
+  program: programSemasi.optional(),
+  /** Tarih → o gün yapılanlar. */
+  gunluk: z.record(z.string(), gunKaydiSemasi).optional(),
+  /** Takviye → kalan doz. */
+  takviyeStok: z.record(z.string(), z.number()).optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;

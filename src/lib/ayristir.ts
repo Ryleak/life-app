@@ -1,4 +1,4 @@
-import { ara, duzle, tamBul, urunler, type Birim, type Yer } from './katalog';
+import { ara, duzle, icinde, tamBul, urunler, type Birim, type Yer } from './katalog';
 import { gunEkle, gunFarki, tarihYap } from './tarih';
 
 export interface Satir {
@@ -8,6 +8,8 @@ export interface Satir {
   ad: string;
   birim: Birim;
   miktar: number;
+  /** Miktar yazıldı mı, yoksa paket miktarı mı varsayıldı. */
+  miktarVar: boolean;
   yer: Yer;
   skt: string | null;
   sktTahmini: boolean;
@@ -73,7 +75,7 @@ function yilBul(ay: number, gun: number, bugun: string): string | null {
   return t && gunFarki(t, bugun) > 60 ? tarihYap(yil + 1, ay, gun) : t;
 }
 
-function satirOku(ham: string, bugun: string): Satir {
+export function satirOku(ham: string, bugun: string): Satir {
   const soz = ham.split(/\s+/);
   const duz = soz.map((s) => s.toLocaleLowerCase('tr')).map((s) => ({ s, d: duzle(s) }));
   const adSozleri: string[] = [];
@@ -150,7 +152,7 @@ function satirOku(ham: string, bugun: string): Satir {
     if (adaylar.length === 1) {
       id = adaylar[0] ?? null;
       adaylar = [];
-    }
+    } else if (adaylar.length === 0) adaylar = icinde(adYazi);
   }
   const u = id === null ? undefined : urunler[id];
   if (!adYazi) sorun = 'Ürün adı yok';
@@ -190,6 +192,7 @@ function satirOku(ham: string, bugun: string): Satir {
     ad: u?.ad ?? adYazi.charAt(0).toLocaleUpperCase('tr') + adYazi.slice(1),
     birim,
     miktar,
+    miktarVar: m !== undefined,
     yer: u?.yer ?? 'kiler',
     skt: sktTahmini ? gunEkle(bugun, u?.rafOmru ?? 0) : skt,
     sktTahmini,
