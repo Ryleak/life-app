@@ -1,0 +1,30 @@
+{
+  "ad": "Zeytinyağlı kereviz",
+  "ozet": "Portakallı.",
+  "sure": 40,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kereviz",
+      "miktar": 600
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "portakal",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Kereviz ve havucu doğra.",
+    "Yağ, portakal suyu ve yarım bardak suyla tencereye koy.",
+    "Yumuşayana kadar pişir."
+  ]
+}

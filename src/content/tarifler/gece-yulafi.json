@@ -1,0 +1,34 @@
+{
+  "ad": "Gece yulafı",
+  "ozet": "Akşamdan hazır.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 50
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "sut",
+      "miktar": 100
+    },
+    {
+      "urun": "chia",
+      "miktar": 10
+    },
+    {
+      "urun": "donuk-meyve",
+      "miktar": 80
+    }
+  ],
+  "adimlar": [
+    "Yulaf, yoğurt, süt ve chiayı kavanozda karıştır.",
+    "Buzdolabında en az 6 saat beklet.",
+    "Meyveyi ekleyip ye."
+  ]
+}

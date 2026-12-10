@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu sezar usulü",
+  "ozet": "Hafif soslu.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "marul",
+      "miktar": 200
+    },
+    {
+      "urun": "parmesan",
+      "miktar": 20
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 80
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "ekmek",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Tavuğu tamamen pişir, dilimle.",
+    "Ekmeği küp kes, kuru tavada kızart.",
+    "Yoğurt, sarımsak ve peynirli sosla karıştır."
+  ]
+}

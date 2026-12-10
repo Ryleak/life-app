@@ -1,0 +1,26 @@
+{
+  "ad": "Yoğurtlu granola kâsesi",
+  "ozet": "Beş dakikada.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "granola",
+      "miktar": 40
+    },
+    {
+      "urun": "cilek",
+      "miktar": 80
+    },
+    {
+      "urun": "bal",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Yoğurdu kâseye al.", "Granola ve çileği ekle.", "Bal gezdir."]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Kahvaltı tabağı",
+  "ozet": "Klasik serpme.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 30
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 100
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 60
+    }
+  ],
+  "adimlar": ["Yumurtayı 10 dakika haşla.", "Sebzeleri doğra.", "Hepsini tabağa diz."]
+}

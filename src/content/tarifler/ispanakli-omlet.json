@@ -1,0 +1,30 @@
+{
+  "ad": "Ispanaklı omlet",
+  "ozet": "Yeşillikli ve doyurucu.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Ispanağı yağda iki dakika söndür.",
+    "Çırpılmış yumurtayı ekle.",
+    "Peyniri ufala, kapağı kapalı pişir."
+  ]
+}

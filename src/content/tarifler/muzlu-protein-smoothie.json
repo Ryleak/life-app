@@ -1,0 +1,26 @@
+{
+  "ad": "Muzlu protein smoothie",
+  "ozet": "Antrenman sonrası.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 120
+    },
+    {
+      "urun": "sut",
+      "miktar": 250
+    },
+    {
+      "urun": "whey",
+      "miktar": 30
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Hepsini blenderdan geçir.", "Bekletmeden iç."]
+}

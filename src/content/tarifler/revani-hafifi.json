@@ -1,0 +1,38 @@
+{
+  "ad": "Revani hafifi",
+  "ozet": "Yoğurtlu.",
+  "sure": 45,
+  "porsiyon": 6,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "irmik",
+      "miktar": 150
+    },
+    {
+      "urun": "un",
+      "miktar": 60
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "seker",
+      "miktar": 120
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Yumurta ve şekeri çırp, diğerlerini kat.",
+    "180 derecede ortası pişene kadar 30 dakika tut.",
+    "Ilık, az şekerli şurupla ıslat."
+  ]
+}

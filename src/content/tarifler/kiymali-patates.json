@@ -1,0 +1,34 @@
+{
+  "ad": "Kıymalı patates",
+  "ozet": "Sulu tencere.",
+  "sure": 40,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 300
+    },
+    {
+      "urun": "patates",
+      "miktar": 600
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kıyma ve soğanı tamamen kavur.",
+    "Salça ve patatesi ekle.",
+    "Üstüne çıkacak kadar suyla 25 dakika pişir."
+  ]
+}

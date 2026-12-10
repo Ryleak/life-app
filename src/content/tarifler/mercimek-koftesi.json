@@ -1,0 +1,42 @@
+{
+  "ad": "Mercimek köftesi",
+  "ozet": "Çay saatine de.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kirmizi-mercimek",
+      "miktar": 200
+    },
+    {
+      "urun": "ince-bulgur",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 25
+    },
+    {
+      "urun": "taze-sogan",
+      "miktar": 50
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Mercimeği haşla, sıcakken bulguru kat, beklet.",
+    "Soğan ve salçayı yağda kavur, ekle.",
+    "Yeşillikle yoğur, şekillendir."
+  ]
+}

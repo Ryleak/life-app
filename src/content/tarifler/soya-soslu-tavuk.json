@@ -1,0 +1,38 @@
+{
+  "ad": "Soya soslu tavuk",
+  "ozet": "Tatlı tuzlu.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 30
+    },
+    {
+      "urun": "bal",
+      "miktar": 10
+    },
+    {
+      "urun": "susam",
+      "miktar": 5
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 120
+    }
+  ],
+  "adimlar": [
+    "Pirinci haşla.",
+    "Tavuğu yağsız tavada tamamen pişir.",
+    "Soya, bal ve sarımsağı ekle, koyulaşınca susam serp."
+  ]
+}

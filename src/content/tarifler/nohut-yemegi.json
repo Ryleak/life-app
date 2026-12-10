@@ -1,0 +1,34 @@
+{
+  "ad": "Nohut yemeği",
+  "ozet": "Konserveyle pratik.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 500
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğan ve salçayı kavur.",
+    "Domates ve nohudu ekle.",
+    "Bir bardak suyla 15 dakika pişir."
+  ]
+}

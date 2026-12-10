@@ -1,0 +1,30 @@
+{
+  "ad": "Sucuklu nohut",
+  "ozet": "Tek tavada.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 400
+    },
+    {
+      "urun": "sucuk",
+      "miktar": 80
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Sucuğu kendi yağında pişir.",
+    "Soğan ve salçayı ekle.",
+    "Nohut ve yarım bardak suyla 10 dakika pişir."
+  ]
+}

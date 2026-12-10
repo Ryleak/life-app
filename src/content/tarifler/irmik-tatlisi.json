@@ -1,0 +1,30 @@
+{
+  "ad": "İrmik tatlısı",
+  "ozet": "Soğuk kalıp.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "sut",
+      "miktar": 600
+    },
+    {
+      "urun": "irmik",
+      "miktar": 90
+    },
+    {
+      "urun": "seker",
+      "miktar": 70
+    },
+    {
+      "urun": "vanilya",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Sütü şekerle ısıt.",
+    "İrmiği karıştırarak ekle, koyulaştır.",
+    "Islak kaba dök, soğut."
+  ]
+}

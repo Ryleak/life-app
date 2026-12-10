@@ -1,0 +1,38 @@
+{
+  "ad": "Kabak mücver",
+  "ozet": "Fırında ya da tavada.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kabak",
+      "miktar": 500
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "un",
+      "miktar": 60
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 60
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Kabağı rendele, suyunu sık.",
+    "Diğerleriyle karıştır.",
+    "Yağlı tavada iki yüzünü içi pişene kadar kızart."
+  ]
+}

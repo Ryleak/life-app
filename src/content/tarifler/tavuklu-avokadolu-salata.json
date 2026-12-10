@@ -1,0 +1,34 @@
+{
+  "ad": "Tavuklu avokadolu salata",
+  "ozet": "Proteinli kâse.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "avokado",
+      "miktar": 150
+    },
+    {
+      "urun": "marul",
+      "miktar": 150
+    },
+    {
+      "urun": "domates",
+      "miktar": 120
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon",
+      "miktar": 25
+    }
+  ],
+  "adimlar": ["Tavuğu tamamen pişir, dilimle.", "Sebzeleri doğra.", "Limon ve yağla karıştır."]
+}

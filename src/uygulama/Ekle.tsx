@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { elleEkle } from '../lib/alisveris';
 import { ayristir, secimUygula, type Satir } from '../lib/ayristir';
 import type { Durum } from '../lib/depo';
 import { miktarYaz, urunler, YERLER } from '../lib/katalog';
@@ -14,11 +15,14 @@ export default function Ekle({
   bugun,
   degistir,
   kapat,
+  sepete = false,
 }: {
   durum: Durum;
   bugun: string;
   degistir: (yeni: Durum, metin?: string) => boolean;
   kapat: () => void;
+  /** Mutfak yerine alışveriş listesine ekler. */
+  sepete?: boolean;
 }) {
   const [metin, setMetin] = useState('');
   // Belirsiz satır için yapılan seçim, satırın yazılışına göre hatırlanır.
@@ -37,11 +41,13 @@ export default function Ekle({
     const ilk = eklenecek[0];
     if (!ilk) return;
     const tamam = degistir(
-      {
-        ...durum,
-        stok: stogaEkle(durum.stok ?? [], eklenecek),
-        sayac: sayacArtir(durum.sayac ?? {}, eklenecek),
-      },
+      sepete
+        ? elleEkle(durum, eklenecek)
+        : {
+            ...durum,
+            stok: stogaEkle(durum.stok ?? [], eklenecek),
+            sayac: sayacArtir(durum.sayac ?? {}, eklenecek),
+          },
       eklenecek.length === 1 ? `${ilk.ad} eklendi.` : `${eklenecek.length} ürün eklendi.`,
     );
     if (!tamam) return;
@@ -52,7 +58,7 @@ export default function Ekle({
   }
 
   return (
-    <Pencere baslik="Ürün ekle" kapat={kapat}>
+    <Pencere baslik={sepete ? 'Listeye ekle' : 'Ürün ekle'} kapat={kapat}>
       <label class="alan">
         Virgülle ayırıp hepsini yaz
         <textarea
@@ -103,8 +109,9 @@ export default function Ekle({
                     <small class="kotu">{s.sorun}</small>
                   ) : (
                     <small>
-                      {miktarYaz(s.miktar, s.birim)}, {YERLER[s.yer]}
-                      {s.skt && `, ${s.sktTahmini ? 'tahmini ' : ''}${tarihYaz(s.skt)}`}
+                      {miktarYaz(s.miktar, s.birim)}
+                      {!sepete && `, ${YERLER[s.yer]}`}
+                      {!sepete && s.skt && `, ${s.sktTahmini ? 'tahmini ' : ''}${tarihYaz(s.skt)}`}
                     </small>
                   )}
                 </span>

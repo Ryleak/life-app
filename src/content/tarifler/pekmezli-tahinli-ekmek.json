@@ -1,0 +1,22 @@
+{
+  "ad": "Pekmezli tahinli ekmek",
+  "ozet": "Kış enerjisi.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 60
+    },
+    {
+      "urun": "tahin",
+      "miktar": 20
+    },
+    {
+      "urun": "pekmez",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Ekmeği kızart.", "Tahin ve pekmezi karıştırıp sür."]
+}

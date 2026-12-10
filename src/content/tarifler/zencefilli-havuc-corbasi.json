@@ -1,0 +1,34 @@
+{
+  "ad": "Zencefilli havuç çorbası",
+  "ozet": "Turuncu ve kremsi.",
+  "sure": 30,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "havuc",
+      "miktar": 500
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğan ve zencefili yağda çevir.",
+    "Havuç, patates ve 1 litre suyu ekle.",
+    "Yumuşayınca blenderdan geçir."
+  ]
+}

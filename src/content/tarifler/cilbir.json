@@ -1,0 +1,34 @@
+{
+  "ad": "Çılbır",
+  "ozet": "Sarımsaklı yoğurtla.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Yoğurdu ezilmiş sarımsakla karıştır.",
+    "Yumurtaları sirkeli kaynar suda sarısı katılaşana kadar pişir.",
+    "Yoğurda al, pul biberli tereyağını gezdir."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "Ton balıklı makarna",
+  "ozet": "Kilerden çıkan.",
+  "sure": 18,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 160
+    },
+    {
+      "urun": "makarna",
+      "miktar": 160
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 30
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Sarımsak ve domatesi beş dakika pişir.",
+    "Ton, zeytin ve makarnayı kat."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "Kabak çorbası",
+  "ozet": "Dereotlu hafif.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "kabak",
+      "miktar": 600
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 10
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Sebzeleri yağda çevir, 800 ml suda pişir.",
+    "Blenderdan geçir.",
+    "Yoğurt ve dereotuyla sun."
+  ]
+}

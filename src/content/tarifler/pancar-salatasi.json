@@ -1,0 +1,30 @@
+{
+  "ad": "Pancar salatası",
+  "ozet": "Pembe yoğurtlu.",
+  "sure": 50,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "pancar",
+      "miktar": 400
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Pancarı yumuşayana kadar haşla, soy.",
+    "Rendele.",
+    "Sarımsaklı yoğurt ve cevizle karıştır."
+  ]
+}

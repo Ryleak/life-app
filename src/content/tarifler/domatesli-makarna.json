@@ -1,0 +1,30 @@
+{
+  "ad": "Domatesli makarna",
+  "ozet": "En sade sos.",
+  "sure": 18,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Sarımsağı yağda çevir, domatesi ekle, 10 dakika pişir.",
+    "Karıştır."
+  ]
+}

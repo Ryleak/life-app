@@ -1,0 +1,30 @@
+{
+  "ad": "Karabuğday patlağı barı",
+  "ozet": "Pişmeyen bar.",
+  "sure": 20,
+  "porsiyon": 6,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "karabugday-patlagi",
+      "miktar": 60
+    },
+    {
+      "urun": "bal",
+      "miktar": 60
+    },
+    {
+      "urun": "fistik-ezmesi",
+      "miktar": 60
+    },
+    {
+      "urun": "kuru-uzum",
+      "miktar": 40
+    }
+  ],
+  "adimlar": [
+    "Bal ve fıstık ezmesini ısıt.",
+    "Ufalanmış patlak ve üzümü kat.",
+    "Kalıba bas, dolapta dilimle."
+  ]
+}

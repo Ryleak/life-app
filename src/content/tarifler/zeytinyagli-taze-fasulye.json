@@ -1,0 +1,30 @@
+{
+  "ad": "Zeytinyağlı taze fasulye",
+  "ozet": "Soğuk servis.",
+  "sure": 40,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "taze-fasulye",
+      "miktar": 500
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Soğanı yağda çevir.",
+    "Fasulye ve domatesi ekle.",
+    "Az suyla kısık ateşte yumuşat, ılık ya da soğuk ye."
+  ]
+}

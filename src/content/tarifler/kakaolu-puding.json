@@ -1,0 +1,30 @@
+{
+  "ad": "Kakaolu puding",
+  "ozet": "Paketsiz.",
+  "sure": 15,
+  "porsiyon": 3,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "sut",
+      "miktar": 500
+    },
+    {
+      "urun": "kakao",
+      "miktar": 20
+    },
+    {
+      "urun": "nisasta",
+      "miktar": 30
+    },
+    {
+      "urun": "seker",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Kuru malzemeyi sütle topaksız çırp.",
+    "Kısık ateşte karıştırarak koyulaştır.",
+    "Kâselere dök, soğut."
+  ]
+}

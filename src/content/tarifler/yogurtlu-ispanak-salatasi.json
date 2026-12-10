@@ -1,0 +1,30 @@
+{
+  "ad": "Yoğurtlu ıspanak salatası",
+  "ozet": "Çiğ yaprakla.",
+  "sure": 12,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "ispanak",
+      "miktar": 200
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 15
+    }
+  ],
+  "adimlar": ["Ispanağı çok iyi yıka, doğra.", "Sarımsaklı yoğurtla karıştır.", "Ceviz serp."]
+}

@@ -1,0 +1,26 @@
+{
+  "ad": "Süzme yoğurtlu sebze dip",
+  "ozet": "Film atıştırması.",
+  "sure": 8,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "suzme-yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "havuc",
+      "miktar": 150
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 150
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 5
+    }
+  ],
+  "adimlar": ["Yoğurdu dereotu ve tuzla karıştır.", "Sebzeleri çubuk kes.", "Batırarak ye."]
+}

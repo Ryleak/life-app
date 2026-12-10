@@ -1,0 +1,18 @@
+{
+  "ad": "Muzlu dondurma",
+  "ozet": "İki malzeme.",
+  "sure": 10,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 300
+    },
+    {
+      "urun": "kakao",
+      "miktar": 8
+    }
+  ],
+  "adimlar": ["Muzları dilimle, gece dondur.", "Kakaoyla blenderdan geçir.", "Hemen ye."]
+}

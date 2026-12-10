@@ -1,0 +1,38 @@
+{
+  "ad": "Kıymalı ıspanak",
+  "ozet": "Yoğurtla.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "ispanak",
+      "miktar": 600
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 30
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    }
+  ],
+  "adimlar": [
+    "Kıyma ve soğanı tamamen kavur, salçayı ekle.",
+    "Ispanak, pirinç ve yarım bardak suyu koy.",
+    "15 dakika pişir, yoğurtla sun."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Fırında karnabahar",
+  "ozet": "Baharatlı, yoğurtlu.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karnabahar",
+      "miktar": 700
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 4
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Karnabaharı ayır, yağ ve baharatla karıştır.",
+    "210 derecede 25 dakika pişir.",
+    "Sarımsaklı yoğurtla ye."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ad": "Kâğıtta mezgit",
+  "ozet": "Kendi buharında.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 350
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Çözülmüş balığı sebzelerle pişirme kâğıdına koy.",
+    "Yağ ve limon gezdir, paketle.",
+    "190 derecede 20-22 dakika pişir."
+  ]
+}

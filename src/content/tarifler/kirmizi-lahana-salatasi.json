@@ -1,0 +1,26 @@
+{
+  "ad": "Kırmızı lahana salatası",
+  "ozet": "Dolapta üç gün dayanır.",
+  "sure": 12,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "kirmizi-lahana",
+      "miktar": 300
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": ["Lahanayı incecik doğra, tuzla ov.", "Havucu rendele.", "Limon ve yağla karıştır."]
+}

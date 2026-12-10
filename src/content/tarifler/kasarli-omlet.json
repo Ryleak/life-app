@@ -1,0 +1,26 @@
+{
+  "ad": "Kaşarlı omlet",
+  "ozet": "Ortası eriyen peynirli.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "kasar",
+      "miktar": 40
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurtaları çırp, yağlı tavaya dök.",
+    "Yarı pişince kaşarı rendele, yarısına serp.",
+    "Katla, içi tamamen pişene kadar çevir."
+  ]
+}

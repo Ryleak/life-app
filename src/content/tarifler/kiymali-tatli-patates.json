@@ -1,0 +1,38 @@
+{
+  "ad": "Kıymalı tatlı patates",
+  "ozet": "Dolgulu.",
+  "sure": 35,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tatli-patates",
+      "miktar": 400
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Patatesi 200 derecede yumuşat.",
+    "Kıymayı soğan ve kimyonla tamamen kavur.",
+    "İçini aç, doldur, yoğurtla ye."
+  ]
+}

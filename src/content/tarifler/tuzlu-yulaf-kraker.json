@@ -1,0 +1,34 @@
+{
+  "ad": "Tuzlu yulaf kraker",
+  "ozet": "Unsuz.",
+  "sure": 30,
+  "porsiyon": 4,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "susam",
+      "miktar": 15
+    },
+    {
+      "urun": "corek-otu",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Yulafı çek, hepsini yoğur.",
+    "İnce aç, kes.",
+    "180 derecede kuruyana kadar 18 dakika pişir."
+  ]
+}

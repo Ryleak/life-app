@@ -1,0 +1,30 @@
+{
+  "ad": "Izgara çipura",
+  "ozet": "Rokayla.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "cipura",
+      "miktar": 600
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon",
+      "miktar": 50
+    },
+    {
+      "urun": "roka",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Balıkları çiz, yağla.",
+    "Kızgın ızgarada iki yüzünü eti ayrılana kadar 6-8 dakika pişir.",
+    "Roka ve limonla sun."
+  ]
+}

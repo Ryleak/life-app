@@ -1,0 +1,34 @@
+{
+  "ad": "Brokoli çorbası",
+  "ozet": "Süzmeden kremsi.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "brokoli",
+      "miktar": 400
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "sut",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğanı yağda çevir, sebzeleri ekle.",
+    "800 ml suda yumuşayana kadar pişir.",
+    "Blenderdan geçir, sütü kat."
+  ]
+}

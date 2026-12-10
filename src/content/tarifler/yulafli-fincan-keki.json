@@ -1,0 +1,33 @@
+{
+  "ad": "Yulaflı fincan keki",
+  "ozet": "Tek kişilik.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 40
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "muz",
+      "miktar": 80
+    },
+    {
+      "urun": "kakao",
+      "miktar": 5
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Muzu ez, hepsini fincanda karıştır.",
+    "Mikrodalgada ortası tamamen pişene kadar 2-3 dakika tut."
+  ]
+}

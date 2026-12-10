@@ -1,0 +1,22 @@
+{
+  "ad": "Kırmızı meyveli smoothie",
+  "ozet": "Kefirli.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "donuk-meyve",
+      "miktar": 120
+    },
+    {
+      "urun": "kefir",
+      "miktar": 200
+    },
+    {
+      "urun": "bal",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Hepsini blenderdan geçir.", "Soğuk iç."]
+}

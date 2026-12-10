@@ -1,0 +1,26 @@
+{
+  "ad": "Yeşil smoothie",
+  "ozet": "Meyveli.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "ispanak",
+      "miktar": 40
+    },
+    {
+      "urun": "muz",
+      "miktar": 100
+    },
+    {
+      "urun": "elma",
+      "miktar": 100
+    },
+    {
+      "urun": "sut",
+      "miktar": 150
+    }
+  ],
+  "adimlar": ["Ispanağı iyi yıka.", "Hepsini blenderdan geçir."]
+}

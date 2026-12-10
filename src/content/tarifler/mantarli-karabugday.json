@@ -1,0 +1,30 @@
+{
+  "ad": "Mantarlı karabuğday",
+  "ozet": "Risotto gibi.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karabugday",
+      "miktar": 140
+    },
+    {
+      "urun": "mantar",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğan ve mantarı kavur.",
+    "Karabuğday ve 350 ml suyu ekle.",
+    "Suyunu çekene kadar pişir."
+  ]
+}

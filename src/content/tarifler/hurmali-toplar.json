@@ -1,0 +1,26 @@
+{
+  "ad": "Hurmalı toplar",
+  "ozet": "Pişmeden.",
+  "sure": 15,
+  "porsiyon": 5,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "hurma",
+      "miktar": 200
+    },
+    {
+      "urun": "badem",
+      "miktar": 80
+    },
+    {
+      "urun": "kakao",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Hurmaları çekirdeksiz ayıkla.",
+    "Hepsini rondodan geçir.",
+    "Yuvarla, dolapta beklet."
+  ]
+}

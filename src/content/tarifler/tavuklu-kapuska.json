@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu kapuska",
+  "ozet": "Pirinçli lahana.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 300
+    },
+    {
+      "urun": "lahana",
+      "miktar": 500
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 80
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Tavuğu yağda pişir, soğan ve salçayı ekle.",
+    "Lahana, pirinç ve bir bardak suyu koy.",
+    "25 dakika pişir."
+  ]
+}

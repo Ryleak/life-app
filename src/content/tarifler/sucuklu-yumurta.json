@@ -1,0 +1,22 @@
+{
+  "ad": "Sucuklu yumurta",
+  "ozet": "Yağ eklemeden.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "sucuk",
+      "miktar": 50
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Sucuğu dilimle, kendi yağında iki yüzünü pişir.",
+    "Yumurtaları üstüne kır.",
+    "Kapağı kapat, sarısı katılaşana kadar tut."
+  ]
+}

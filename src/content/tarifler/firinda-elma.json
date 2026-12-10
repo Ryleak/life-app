@@ -1,0 +1,30 @@
+{
+  "ad": "Fırında elma",
+  "ozet": "Sıcak tatlı.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "elma",
+      "miktar": 360
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 30
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 2
+    },
+    {
+      "urun": "bal",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Elmaların içini oy.",
+    "Ceviz ve tarçınla doldur.",
+    "190 derecede 25 dakika pişir, bal gezdir."
+  ]
+}

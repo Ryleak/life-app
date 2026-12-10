@@ -1,0 +1,30 @@
+{
+  "ad": "Izgara tavuk göğsü",
+  "ozet": "Temel protein.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 2
+    },
+    {
+      "urun": "limon",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Tavuğu inceltip yağ, limon ve kekikle ov.",
+    "Kızgın tavada iki yüzünü mühürle.",
+    "Orta ateşte içi tamamen pişene kadar 12-14 dakika çevir."
+  ]
+}

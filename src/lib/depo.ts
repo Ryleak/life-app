@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { sepetSemasi } from './alisveris';
 import { gunKaydiSemasi } from './gunluk';
+import { kendiTarifSemasi } from './oneri';
 import { programSemasi } from './program';
 import { partiSemasi } from './stok';
 
@@ -19,6 +21,10 @@ const durumSemasi = z.looseObject({
   gunluk: z.record(z.string(), gunKaydiSemasi).optional(),
   /** Takviye → kalan doz. */
   takviyeStok: z.record(z.string(), z.number()).optional(),
+  sepet: sepetSemasi.optional(),
+  favoriler: z.array(z.string()).optional(),
+  /** Kullanıcının kendi tarifleri. */
+  tarifler: z.array(kendiTarifSemasi).optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;

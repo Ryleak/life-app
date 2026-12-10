@@ -68,7 +68,7 @@ describe('öğün', () => {
       kalemler.flatMap((k) => (k.miktar === null ? [] : [{ ...k, miktar: k.miktar }])),
       BUGUN,
     );
-    expect(s.eksik).toEqual(['Yoğurt']);
+    expect(s.eksik.map((k) => k.ad)).toEqual(['Yoğurt']);
     expect(s.stok.map((p) => [p.id, p.miktar])).toEqual([
       ['p1', 50],
       ['p2', 500],

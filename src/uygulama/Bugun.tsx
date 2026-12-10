@@ -1,3 +1,4 @@
+import { alisverisListesi } from '../lib/alisveris';
 import { eksikler, gunKaydi, seciliKalemler, siradakiOgun } from '../lib/gunluk';
 import { miktarYaz } from '../lib/katalog';
 import { haftaninGunu, takviyeOku } from '../lib/program';
@@ -28,6 +29,7 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
   const takviye = takviyeOku(durum.program?.takviye ?? '').find(
     (z) => !kayit.takviye?.includes(z.ad),
   );
+  const alinacak = alisverisListesi(durum, bugun).length;
   const programVar = Boolean(
     durum.program?.ogun?.[haftaninGunu(bugun)] || toplam > 0 || durum.program?.takviye,
   );
@@ -80,6 +82,14 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
         <div class="hapkutu">
           <HapGozu z={takviye} p={p} />
         </div>
+      )}
+      {alinacak > 0 && (
+        <a class="kutu tarif" href="#alisveris">
+          <span>
+            <b>Alışveriş listesi</b>
+            <small class="soluk">{alinacak} ürün eksik</small>
+          </span>
+        </a>
       )}
       {!programVar && (
         <section class="kutu">

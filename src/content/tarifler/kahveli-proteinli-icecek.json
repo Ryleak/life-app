@@ -1,0 +1,22 @@
+{
+  "ad": "Kahveli proteinli içecek",
+  "ozet": "Soğuk kahve.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "kahve",
+      "miktar": 8
+    },
+    {
+      "urun": "sut",
+      "miktar": 200
+    },
+    {
+      "urun": "whey",
+      "miktar": 25
+    }
+  ],
+  "adimlar": ["Kahveyi demle, soğut.", "Süt ve protein tozuyla çalkala."]
+}

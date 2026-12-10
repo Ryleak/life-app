@@ -1,0 +1,34 @@
+{
+  "ad": "Limonlu fırın tavuk",
+  "ozet": "Parçalanmış bütün tavukla.",
+  "sure": 45,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "butun-tavuk",
+      "miktar": 900
+    },
+    {
+      "urun": "limon",
+      "miktar": 100
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "kekik",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Tavuğu limon, sarımsak ve yağla ov.",
+    "Tepside 200 derecede pişir.",
+    "İçi tamamen pişip suyu berrak akana kadar 40 dakika tut."
+  ]
+}

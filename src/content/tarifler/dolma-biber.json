@@ -1,0 +1,42 @@
+{
+  "ad": "Dolma biber",
+  "ozet": "Tencerede.",
+  "sure": 60,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "dolmalik-biber",
+      "miktar": 500
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 120
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Kıyma, pirinç, soğan ve maydanozu karıştır.",
+    "Biberleri doldur, tencereye diz.",
+    "Salçalı suyla kıyma ve pirinç tamamen pişene kadar 40 dakika pişir."
+  ]
+}

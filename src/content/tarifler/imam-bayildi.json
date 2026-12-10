@@ -1,0 +1,34 @@
+{
+  "ad": "İmam bayıldı",
+  "ozet": "Etsiz karnıyarık.",
+  "sure": 55,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patlican",
+      "miktar": 700
+    },
+    {
+      "urun": "sogan",
+      "miktar": 200
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 35
+    }
+  ],
+  "adimlar": [
+    "Patlıcanları yağla fırında yumuşat.",
+    "Soğan, sarımsak ve domatesi kavur.",
+    "Doldur, 180 derecede 20 dakika pişir."
+  ]
+}

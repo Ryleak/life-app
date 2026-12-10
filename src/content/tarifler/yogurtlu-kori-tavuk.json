@@ -1,0 +1,34 @@
+{
+  "ad": "Yoğurtlu köri tavuk",
+  "ozet": "Kremasız, pilavlı.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "kori",
+      "miktar": 5
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 120
+    }
+  ],
+  "adimlar": [
+    "Pirinci haşla.",
+    "Tavuğu köri ve sarımsakla tamamen pişir.",
+    "Ateşi kıs, yoğurdu ılıştırıp kat."
+  ]
+}

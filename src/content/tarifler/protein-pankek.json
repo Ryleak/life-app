@@ -1,0 +1,26 @@
+{
+  "ad": "Protein pankek",
+  "ozet": "Antrenman öncesi.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "whey",
+      "miktar": 30
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 30
+    },
+    {
+      "urun": "muz",
+      "miktar": 60
+    }
+  ],
+  "adimlar": ["Hepsini blenderdan geçir.", "Yapışmaz tavada iki yüzünü tamamen pişir."]
+}

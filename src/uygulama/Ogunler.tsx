@@ -46,7 +46,7 @@ export function yedim({ durum, bugun, degistir }: EkranOzellik, o: Ogun) {
   degistir(
     gunYaz({ ...durum, stok }, bugun, { yenen: [...(kayit.yenen ?? []), o.ad] }),
     eksik.length > 0
-      ? `${o.ad} yendi. Mutfakta yetmeyen: ${eksik.join(', ')}.`
+      ? `${o.ad} yendi. Mutfakta yetmeyen: ${eksik.map((k) => k.ad).join(', ')}.`
       : `${o.ad} yendi, stoktan düşüldü.`,
   );
 }

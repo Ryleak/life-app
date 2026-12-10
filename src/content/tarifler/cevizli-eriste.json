@@ -1,0 +1,26 @@
+{
+  "ad": "Cevizli erişte",
+  "ozet": "Anadolu usulü.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "eriste",
+      "miktar": 180
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 40
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 60
+    }
+  ],
+  "adimlar": ["Erişteyi haşla.", "Cevizi tereyağında iki dakika çevir.", "Karıştır, peyniri ufala."]
+}

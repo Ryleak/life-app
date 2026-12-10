@@ -1,0 +1,26 @@
+{
+  "ad": "Kuymak",
+  "ozet": "Uzayan peynirle.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "misir-unu",
+      "miktar": 60
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 40
+    },
+    {
+      "urun": "kasar",
+      "miktar": 120
+    }
+  ],
+  "adimlar": [
+    "Mısır ununu tereyağında kokusu çıkana kadar kavur.",
+    "300 ml sıcak suyu azar azar ekle.",
+    "Kaşarı koy, yağı üstüne çıkana kadar karıştır."
+  ]
+}

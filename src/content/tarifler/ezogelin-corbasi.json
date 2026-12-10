@@ -1,0 +1,42 @@
+{
+  "ad": "Ezogelin çorbası",
+  "ozet": "Naneli, koyu.",
+  "sure": 35,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "kirmizi-mercimek",
+      "miktar": 120
+    },
+    {
+      "urun": "bulgur",
+      "miktar": 40
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 30
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 20
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 2
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Soğanı yağda kavur, salçayı ekle.",
+    "Mercimek, bulgur, pirinç ve 1,5 litre suyu koy.",
+    "25 dakika pişir, naneyi yağda yakmadan çevirip ekle."
+  ]
+}

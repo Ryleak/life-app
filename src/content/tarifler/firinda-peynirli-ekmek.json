@@ -1,0 +1,34 @@
+{
+  "ad": "Fırında peynirli ekmek",
+  "ozet": "Tepside çıtır.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "ekmek",
+      "miktar": 160
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 80
+    },
+    {
+      "urun": "kasar",
+      "miktar": 40
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Peynirleri yumurta ve maydanozla karıştır.",
+    "Ekmeklerin üstüne sür.",
+    "200 derecede üstü kızarana kadar 10 dakika pişir."
+  ]
+}

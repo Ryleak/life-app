@@ -1,0 +1,38 @@
+{
+  "ad": "Karnıyarık",
+  "ozet": "Fırında hafif.",
+  "sure": 60,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "patlican",
+      "miktar": 700
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Patlıcanları yağla, 200 derecede 25 dakika közle.",
+    "Kıymayı soğan ve domatesle tamamen kavur.",
+    "Patlıcanları yar, doldur, 20 dakika daha pişir."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "ad": "Airfryer patates",
+  "ozet": "Az yağlı.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "patates",
+      "miktar": 500
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Patatesi parmak doğra, suda beklet, kurula.",
+    "Yağla.",
+    "190 derecede 20 dakika, yarıda sallayarak pişir."
+  ]
+}

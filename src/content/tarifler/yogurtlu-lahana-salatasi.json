@@ -1,0 +1,26 @@
+{
+  "ad": "Yoğurtlu lahana salatası",
+  "ozet": "Coleslaw usulü.",
+  "sure": 10,
+  "porsiyon": 3,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "lahana",
+      "miktar": 300
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 120
+    },
+    {
+      "urun": "limon",
+      "miktar": 20
+    }
+  ],
+  "adimlar": ["Lahana ve havucu ince doğra.", "Yoğurt ve limonla karıştır.", "On dakika beklet."]
+}

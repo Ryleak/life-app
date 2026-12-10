@@ -132,14 +132,14 @@ const kullanilabilir = (stok: Parti[], k: Pick<Parti, 'urun' | 'ad' | 'birim'>, 
 export const yeterMi = (stok: Parti[], k: Ihtiyac, bugun: string): boolean =>
   kullanilabilir(stok, k, bugun).reduce((t, p) => t + p.miktar, 0) >= k.miktar;
 
-/** Yeneni tarihi yakın olandan başlayarak düşer; yetmeyenlerin adını döndürür. */
+/** Yeneni tarihi yakın olandan başlayarak düşer; yetmeyeni döndürür. */
 export function stoktanDus(
   stok: Parti[],
   yenen: Ihtiyac[],
   bugun: string,
-): { stok: Parti[]; eksik: string[] } {
+): { stok: Parti[]; eksik: Ihtiyac[] } {
   let yeni = stok;
-  const eksik: string[] = [];
+  const eksik: Ihtiyac[] = [];
   for (const k of yenen) {
     let kalan = k.miktar;
     for (const p of kullanilabilir(yeni, k, bugun)) {
@@ -148,7 +148,7 @@ export function stoktanDus(
       yeni = partiDegistir(yeni, p.id, { miktar: p.miktar - al });
       kalan -= al;
     }
-    if (kalan > 0) eksik.push(k.ad);
+    if (kalan > 0) eksik.push({ urun: k.urun, ad: k.ad, birim: k.birim, miktar: kalan });
   }
   return { stok: yeni, eksik };
 }

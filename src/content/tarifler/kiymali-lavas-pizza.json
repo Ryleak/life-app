@@ -1,0 +1,38 @@
+{
+  "ad": "Kıymalı lavaş pizza",
+  "ozet": "Lahmacun kolayı.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 200
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "kasar",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Kıymayı sebzelerle tavada tamamen pişir.",
+    "Lavaşlara yay, kaşar serp.",
+    "220 derecede kenarları kızarana kadar 8 dakika tut."
+  ]
+}

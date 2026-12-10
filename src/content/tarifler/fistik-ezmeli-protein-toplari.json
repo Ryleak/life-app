@@ -1,0 +1,26 @@
+{
+  "ad": "Fıstık ezmeli protein topları",
+  "ozet": "Antrenman çantasına.",
+  "sure": 15,
+  "porsiyon": 5,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "yulaf",
+      "miktar": 100
+    },
+    {
+      "urun": "fistik-ezmesi",
+      "miktar": 80
+    },
+    {
+      "urun": "whey",
+      "miktar": 30
+    },
+    {
+      "urun": "bal",
+      "miktar": 30
+    }
+  ],
+  "adimlar": ["Hepsini karıştır.", "Gerekirse bir kaşık su ekle.", "Yuvarla, dolapta sertleştir."]
+}

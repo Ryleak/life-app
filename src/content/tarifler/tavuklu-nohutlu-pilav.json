@@ -1,0 +1,30 @@
+{
+  "ad": "Tavuklu nohutlu pilav",
+  "ozet": "Sokak usulü.",
+  "sure": 35,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 250
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 200
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 200
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Tavuğu haşla, didikle, suyunu sakla.",
+    "Pirinci yağda kavur, nohut ve 350 ml tavuk suyunu ekle.",
+    "Demle, tavukla sun."
+  ]
+}

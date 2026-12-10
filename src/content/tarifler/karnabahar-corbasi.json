@@ -1,0 +1,34 @@
+{
+  "ad": "Karnabahar çorbası",
+  "ozet": "Zerdeçallı.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "karnabahar",
+      "miktar": 500
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "sut",
+      "miktar": 200
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğanı kavur, karnabaharı ve 800 ml suyu ekle.",
+    "Yumuşayınca blenderdan geçir.",
+    "Süt ve zerdeçalı kat."
+  ]
+}

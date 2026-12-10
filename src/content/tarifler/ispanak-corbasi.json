@@ -1,0 +1,34 @@
+{
+  "ad": "Ispanak çorbası",
+  "ozet": "Yoğurtla.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "ispanak",
+      "miktar": 400
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 40
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğanı kavur, pirinç ve 1 litre suyu ekle.",
+    "Yumuşayınca ıspanağı koy, beş dakika pişir.",
+    "Yoğurdu ılıştırıp kat."
+  ]
+}

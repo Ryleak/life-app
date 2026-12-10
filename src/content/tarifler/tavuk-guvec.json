@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuk güveç",
+  "ozet": "Fırında sebzeli.",
+  "sure": 60,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 450
+    },
+    {
+      "urun": "patates",
+      "miktar": 300
+    },
+    {
+      "urun": "patlican",
+      "miktar": 250
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Hepsini doğra, yağla karıştır.",
+    "Güvece koy, üstünü kapat.",
+    "200 derecede tavuk tamamen pişene kadar 50 dakika pişir."
+  ]
+}

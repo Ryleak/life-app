@@ -1,0 +1,38 @@
+{
+  "ad": "Zeytinli açma kolayı",
+  "ozet": "Mayasız rulo.",
+  "sure": 35,
+  "porsiyon": 6,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "un",
+      "miktar": 300
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 80
+    },
+    {
+      "urun": "aycicek-yagi",
+      "miktar": 60
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Hamuru yoğur, aç.",
+    "Zeytin serp, rulo yap, dilimle.",
+    "Yumurta sür, 180 derecede 22 dakika pişir."
+  ]
+}

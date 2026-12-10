@@ -1,0 +1,42 @@
+{
+  "ad": "Kırmızı mercimek dal",
+  "ozet": "Baharatlı, koyu.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kirmizi-mercimek",
+      "miktar": 220
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 5
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 2
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğan, zencefil ve baharatı çevir.",
+    "Mercimek, domates ve 700 ml suyu ekle.",
+    "Koyulaşana kadar 20 dakika pişir."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ad": "Airfryer kabak cipsi",
+  "ozet": "Çıtır dilim.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "kabak",
+      "miktar": 400
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 40
+    },
+    {
+      "urun": "parmesan",
+      "miktar": 20
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kabağı dilimle, yumurtaya batır.",
+    "Galeta ve peynire bula.",
+    "190 derecede 12 dakika pişir."
+  ]
+}

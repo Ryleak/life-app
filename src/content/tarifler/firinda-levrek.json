@@ -1,0 +1,34 @@
+{
+  "ad": "Fırında levrek",
+  "ozet": "Bütün balık.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "levrek",
+      "miktar": 600
+    },
+    {
+      "urun": "limon",
+      "miktar": 60
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    },
+    {
+      "urun": "defne",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Balığı yıka, kurula, limon ve defneyi içine koy.",
+    "Yağla, tepsiye diz.",
+    "200 derecede eti kılçıktan ayrılana kadar 22-25 dakika pişir."
+  ]
+}

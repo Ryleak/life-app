@@ -1,0 +1,30 @@
+{
+  "ad": "Kıymalı yumurta",
+  "ozet": "Akşama da olur.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kıymayı soğanla suyunu çekip tamamen pişene kadar kavur.",
+    "Salçayı ekle.",
+    "Yumurtaları kır, kapağı kapalı pişir."
+  ]
+}

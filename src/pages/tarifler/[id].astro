@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 interface Props {
   tarif: CollectionEntry<'tarifler'>;
 }
-const { data } = Astro.props.tarif;
+const { data, id } = Astro.props.tarif;
 ---
 
 <Taban baslik={`${data.ad} | life-app`} aciklama={data.ozet}>
@@ -25,6 +25,9 @@ const { data } = Astro.props.tarif;
       </p>
     </header>
     <main class="icerik">
+      <a class="dugme" href={yol(`#tarif-${id}`)}>
+        Eksikleri sepete koy
+      </a>
       <section class="kutu">
         <h2>Malzemeler</h2>
         <ul class="malzeme">

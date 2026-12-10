@@ -1,0 +1,42 @@
+{
+  "ad": "Fırında falafel",
+  "ozet": "Kızartmasız.",
+  "sure": 70,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "nohut",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 20
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 8
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 4
+    },
+    {
+      "urun": "un",
+      "miktar": 25
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Nohudu 12 saat ıslat, bir saat haşla, süz.",
+    "Diğerleriyle rondodan geçir, köfte yap.",
+    "Yağla, 200 derecede 25 dakika pişir."
+  ]
+}

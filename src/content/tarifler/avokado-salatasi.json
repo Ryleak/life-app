@@ -1,0 +1,30 @@
+{
+  "ad": "Avokado salatası",
+  "ozet": "Guacamole yakını.",
+  "sure": 10,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "avokado",
+      "miktar": 200
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "kirmizi-sogan",
+      "miktar": 40
+    },
+    {
+      "urun": "limon",
+      "miktar": 25
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": ["Avokadoyu doğra, limonla karıştır.", "Domates ve soğanı ekle."]
+}

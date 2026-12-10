@@ -1,0 +1,38 @@
+{
+  "ad": "Hindi köfte",
+  "ozet": "Çekilmiş hindiyle.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 30
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Hindiyi rondodan geçir, diğerleriyle yoğur.",
+    "Köfte yap.",
+    "Yağlanmış tavada içi tamamen pişene kadar çevir."
+  ]
+}

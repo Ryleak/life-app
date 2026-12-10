@@ -1,0 +1,42 @@
+{
+  "ad": "Karides güveç",
+  "ozet": "Kaşarlı.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 300
+    },
+    {
+      "urun": "mantar",
+      "miktar": 150
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "kasar",
+      "miktar": 50
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Mantar ve biberi kavur, domatesi ekle.",
+    "Karidesi koy, tamamen pişir.",
+    "Kaşarla fırında kızart."
+  ]
+}

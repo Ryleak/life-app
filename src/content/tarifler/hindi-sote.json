@@ -1,0 +1,34 @@
+{
+  "ad": "Hindi sote",
+  "ozet": "Hafif et yemeği.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kuşbaşı hindiyi yağda tamamen pişir.",
+    "Soğan ve biberi ekle.",
+    "Domatesle sekiz dakika pişir."
+  ]
+}

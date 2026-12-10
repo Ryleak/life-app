@@ -6,6 +6,7 @@ const tarif = (urun: string) => ({
   ozet: 'Deneme tarifi',
   sure: 10,
   porsiyon: 1,
+  ogun: 'ana',
   malzemeler: [{ urun, miktar: 100 }],
   adimlar: ['Pişir.'],
 });

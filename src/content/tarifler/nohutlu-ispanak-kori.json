@@ -1,0 +1,38 @@
+{
+  "ad": "Nohutlu ıspanak köri",
+  "ozet": "Vejetaryen köri.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 300
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 250
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "kori",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Soğan ve köriyi yağda çevir.",
+    "Domates ve nohudu ekle, 10 dakika pişir.",
+    "Ispanağı kat, söndür."
+  ]
+}

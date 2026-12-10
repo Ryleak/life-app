@@ -1,0 +1,30 @@
+{
+  "ad": "Mevsim salata",
+  "ozet": "Renkli ve diri.",
+  "sure": 10,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "marul",
+      "miktar": 150
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "kirmizi-lahana",
+      "miktar": 80
+    },
+    {
+      "urun": "limon",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Marulu doğra, havuç ve lahanayı rendele.", "Limon ve yağla karıştır."]
+}

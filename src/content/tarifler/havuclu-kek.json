@@ -1,0 +1,46 @@
+{
+  "ad": "Havuçlu kek",
+  "ozet": "Cevizli.",
+  "sure": 50,
+  "porsiyon": 8,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "havuc",
+      "miktar": 250
+    },
+    {
+      "urun": "un",
+      "miktar": 200
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "seker",
+      "miktar": 120
+    },
+    {
+      "urun": "aycicek-yagi",
+      "miktar": 80
+    },
+    {
+      "urun": "ceviz",
+      "miktar": 50
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 3
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurta ve şekeri çırp, yağı ekle.",
+    "Havuç, ceviz ve kuru malzemeyi kat.",
+    "175 derecede 40 dakika pişir."
+  ]
+}

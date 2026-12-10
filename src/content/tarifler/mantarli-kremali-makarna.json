@@ -1,0 +1,38 @@
+{
+  "ad": "Mantarlı kremalı makarna",
+  "ozet": "Tavada biten.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 180
+    },
+    {
+      "urun": "mantar",
+      "miktar": 250
+    },
+    {
+      "urun": "krema",
+      "miktar": 100
+    },
+    {
+      "urun": "parmesan",
+      "miktar": 20
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla, bir kepçe suyunu ayır.",
+    "Mantarı kavur, krema ve suyu ekle.",
+    "Makarna ve peynirle karıştır."
+  ]
+}

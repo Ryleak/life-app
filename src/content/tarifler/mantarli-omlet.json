@@ -1,0 +1,30 @@
+{
+  "ad": "Mantarlı omlet",
+  "ozet": "Suyunu çekmiş mantarla.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "mantar",
+      "miktar": 100
+    },
+    {
+      "urun": "sogan",
+      "miktar": 40
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Soğan ve mantarı yağda suyunu çekene kadar kavur.",
+    "Çırpılmış yumurtayı üstüne dök.",
+    "Kapağı kapat, tamamen pişir."
+  ]
+}

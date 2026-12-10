@@ -1,0 +1,30 @@
+{
+  "ad": "Tavuk suyu çorbası",
+  "ozet": "İyi gelen kâse.",
+  "sure": 40,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 400
+    },
+    {
+      "urun": "sehriye",
+      "miktar": 50
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    }
+  ],
+  "adimlar": [
+    "Tavuğu 1,5 litre suda içi tamamen pişene kadar haşla, didikle.",
+    "Suya rendelenmiş havuç ve şehriyeyi ekle.",
+    "On dakika sonra tavuğu geri koy, limonla sun."
+  ]
+}

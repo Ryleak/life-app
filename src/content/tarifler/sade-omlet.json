@@ -1,0 +1,22 @@
+{
+  "ad": "Sade omlet",
+  "ozet": "Üç malzemeyle sabah.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Yumurtaları bir tutam tuzla çırp.",
+    "Tereyağını tavada erit, karışımı dök.",
+    "Kapağı kapalı, kısık ateşte üstü tamamen pişene kadar tut."
+  ]
+}

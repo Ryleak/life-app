@@ -1,0 +1,30 @@
+{
+  "ad": "Sebzeli kinoa",
+  "ozet": "Hafif tabak.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kinoa",
+      "miktar": 140
+    },
+    {
+      "urun": "kabak",
+      "miktar": 150
+    },
+    {
+      "urun": "havuc",
+      "miktar": 80
+    },
+    {
+      "urun": "bezelye",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": ["Kinoayı yıka, iki katı suda 15 dakika pişir.", "Sebzeleri yağda çevir.", "Karıştır."]
+}

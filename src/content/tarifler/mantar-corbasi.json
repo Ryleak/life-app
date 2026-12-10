@@ -1,0 +1,34 @@
+{
+  "ad": "Mantar çorbası",
+  "ozet": "Sütlü ve yoğun.",
+  "sure": 25,
+  "porsiyon": 4,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "mantar",
+      "miktar": 400
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "un",
+      "miktar": 20
+    },
+    {
+      "urun": "sut",
+      "miktar": 300
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Soğan ve mantarı yağda suyunu çekene kadar kavur.",
+    "Unu ekle, süt ve 500 ml suyu karıştırarak kat.",
+    "On dakika kaynat."
+  ]
+}

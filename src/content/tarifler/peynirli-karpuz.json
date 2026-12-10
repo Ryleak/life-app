@@ -1,0 +1,22 @@
+{
+  "ad": "Peynirli karpuz",
+  "ozet": "Yaz tabağı.",
+  "sure": 8,
+  "porsiyon": 2,
+  "ogun": "salata",
+  "malzemeler": [
+    {
+      "urun": "karpuz",
+      "miktar": 500
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 100
+    },
+    {
+      "urun": "nane",
+      "miktar": 5
+    }
+  ],
+  "adimlar": ["Karpuzu küp doğra.", "Peyniri ufala.", "Naneyle sun."]
+}

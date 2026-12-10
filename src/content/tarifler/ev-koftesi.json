@@ -1,0 +1,38 @@
+{
+  "ad": "Ev köftesi",
+  "ozet": "Tavada klasik.",
+  "sure": 30,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 500
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 50
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 3
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğanı rendele, hepsini yoğur.",
+    "Köfteleri şekillendir.",
+    "Tavada içi tamamen pişene kadar çevir."
+  ]
+}

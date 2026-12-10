@@ -1,0 +1,34 @@
+{
+  "ad": "Airfryer çıtır tavuk",
+  "ozet": "Kızartmadan.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 60
+    },
+    {
+      "urun": "yulaf",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Tavuğu parmak doğra, yumurtaya batır.",
+    "Galeta ve ezilmiş yulafa bula.",
+    "195 derecede içi tamamen pişene kadar 14 dakika pişir."
+  ]
+}

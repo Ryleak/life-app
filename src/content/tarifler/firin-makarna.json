@@ -1,0 +1,38 @@
+{
+  "ad": "Fırın makarna",
+  "ozet": "Üstü kızarmış.",
+  "sure": 45,
+  "porsiyon": 4,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 300
+    },
+    {
+      "urun": "sut",
+      "miktar": 400
+    },
+    {
+      "urun": "kasar",
+      "miktar": 120
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "un",
+      "miktar": 25
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 25
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Un ve tereyağını kavur, sütle koyulaştır, ılıyınca yumurtayı kat.",
+    "Kaşarla karıştır, 190 derecede 25 dakika pişir."
+  ]
+}

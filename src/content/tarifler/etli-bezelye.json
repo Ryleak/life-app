@@ -1,0 +1,42 @@
+{
+  "ad": "Etli bezelye",
+  "ozet": "Kışlık tencere.",
+  "sure": 50,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kusbasi",
+      "miktar": 250
+    },
+    {
+      "urun": "bezelye",
+      "miktar": 400
+    },
+    {
+      "urun": "havuc",
+      "miktar": 100
+    },
+    {
+      "urun": "patates",
+      "miktar": 150
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Et ve soğanı kavur, az suyla 25 dakika pişir.",
+    "Salça ve sebzeleri ekle.",
+    "20 dakika daha pişir."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "ad": "Airfryer köfte",
+  "ozet": "Yağ eklemeden.",
+  "sure": 25,
+  "porsiyon": 3,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 500
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 40
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Malzemeyi yoğur, köfte yap.",
+    "Airfryer'da 190 derecede 8 dakika pişir.",
+    "Çevir, içi tamamen pişene kadar 6 dakika daha tut."
+  ]
+}
