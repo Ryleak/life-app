@@ -1,18 +1,20 @@
 import { useState } from 'preact/hooks';
 import {
+  alinaniYerlestir,
   alisverisListesi,
-  mutfagaHazirla,
   sepetAnahtari,
   sepetMetni,
   VARSAYILAN_GUN,
   type Sepet,
 } from '../lib/alisveris';
 import { miktarYaz } from '../lib/katalog';
-import { stogaEkle, stoktanDus } from '../lib/stok';
+import { stoktanDus } from '../lib/stok';
 import Cizim from './Cizim';
+import HizliEkle from './HizliEkle';
 import type { EkranOzellik } from './ortak';
 
-export default function Alisveris({ durum, bugun, degistir }: EkranOzellik) {
+export default function Alisveris(p: EkranOzellik) {
+  const { durum, bugun, degistir } = p;
   const [kopya, setKopya] = useState(false);
   const sepet = durum.sepet ?? {};
   const liste = alisverisListesi(durum, bugun);
@@ -22,18 +24,12 @@ export default function Alisveris({ durum, bugun, degistir }: EkranOzellik) {
     degistir({ ...durum, sepet: { ...sepet, ...yeni } }, metin);
 
   const mutfagaKoy = () => {
-    const anahtarlar = new Set(secili.map((s) => s.anahtar));
+    const s = alinaniYerlestir(durum, secili, bugun);
     degistir(
-      {
-        ...durum,
-        stok: stogaEkle(durum.stok ?? [], mutfagaHazirla(secili, bugun)),
-        sepet: {
-          ...sepet,
-          alinan: [],
-          elle: (sepet.elle ?? []).filter((k) => !anahtarlar.has(sepetAnahtari(k))),
-        },
-      },
-      `${secili.length} ürün mutfağa kondu. Tarihlerini paketten kontrol et.`,
+      s.durum,
+      s.sayilmayan.length > 0
+        ? `${secili.length} ürün yerine kondu. Dozunu Takviye ekranından gir: ${s.sayilmayan.join(', ')}.`
+        : `${secili.length} ürün yerine kondu. Tarihlerini paketten kontrol et.`,
     );
   };
   const paylas = async () => {
@@ -55,6 +51,7 @@ export default function Alisveris({ durum, bugun, degistir }: EkranOzellik) {
 
   return (
     <>
+      <HizliEkle {...p} />
       <div class="cipler">
         {[3, 7].map((n) => (
           <button
@@ -175,7 +172,7 @@ export default function Alisveris({ durum, bugun, degistir }: EkranOzellik) {
       )}
       {secili.length > 0 && (
         <button type="button" class="dugme" onClick={mutfagaKoy}>
-          Aldığım {secili.length} ürünü mutfağa koy
+          Aldığım {secili.length} ürünü yerine koy
         </button>
       )}
     </>

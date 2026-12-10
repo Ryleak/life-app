@@ -84,6 +84,13 @@ const OGUN_SEKMELERI: [Ekran | AltEkran, string][] = [
   ['diyet', 'Diyet'],
 ];
 
+const gunAdi = (tarih: string) =>
+  new Date(`${tarih}T00:00:00`).toLocaleDateString('tr', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+
 function adresten(): Ekran | AltEkran {
   const ad = location.hash.slice(1);
   if (ad.startsWith('tarif-')) return 'tarifler';
@@ -109,7 +116,10 @@ export default function Uygulama() {
     const gunTazele = () => setBugun(bugunIso());
     window.addEventListener('storage', tazele);
     document.addEventListener('visibilitychange', gunTazele);
+    // Açık duran ekran da gece yarısı yeni güne geçsin.
+    const saat = setInterval(gunTazele, 60_000);
     return () => {
+      clearInterval(saat);
       window.removeEventListener('storage', tazele);
       document.removeEventListener('visibilitychange', gunTazele);
     };
@@ -174,7 +184,7 @@ export default function Uygulama() {
     <div class="sayfa">
       <header class="ust">
         <h1>{baslik}</h1>
-        <p class="soluk">{bilgi.ozet}</p>
+        <p class="soluk">{ekran === 'bugun' ? gunAdi(bugun) : bilgi.ozet}</p>
       </header>
       <main class="icerik">
         {menu === 'mutfak' && (

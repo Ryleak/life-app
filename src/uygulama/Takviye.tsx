@@ -1,7 +1,17 @@
 import { useState } from 'preact/hooks';
 import { gunKaydi, takviyeIsaretle } from '../lib/gunluk';
+import { elleDegistir, sepetAnahtari } from '../lib/alisveris';
 import { duzle } from '../lib/katalog';
 import { haftaninGunu, takviyeAdi, takviyeOku, type TakviyeZamani } from '../lib/program';
+import {
+  BITIYOR_GUN,
+  dozYaz,
+  kutuEkle,
+  takviyeIhtiyaci,
+  takviyeRafi,
+  type Takviye as Kayit,
+} from '../lib/takviye';
+import MiktarGirdi from './MiktarGirdi';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
 import ProgramDuzenle from './ProgramDuzenle';
@@ -83,25 +93,11 @@ export function HapGozu({ z, p }: { z: TakviyeZamani; p: EkranOzellik }) {
 }
 
 export default function Takviye(p: EkranOzellik) {
-  const { durum, degistir } = p;
+  const { durum } = p;
   const [duzenle, setDuzenle] = useState(false);
   const [secili, setSecili] = useState<string | null>(null);
   const zamanlar = takviyeOku(durum.program?.takviye ?? '');
-  const raf = new Map<string, { ad: string; toz: boolean; gunluk: number }>();
-  for (const x of zamanlar.flatMap((z) => z.icerik)) {
-    const ad = takviyeAdi(x);
-    const var_ = raf.get(duzle(ad));
-    raf.set(duzle(ad), {
-      ad: ad.charAt(0).toLocaleUpperCase('tr') + ad.slice(1),
-      toz: tozMu(x),
-      gunluk: (var_?.gunluk ?? 0) + 1,
-    });
-  }
-  const doz = (k: string) => durum.takviyeStok?.[k];
-  const dozYaz = (k: string, n: number) => {
-    if (Number.isFinite(n) && n >= 0)
-      degistir({ ...durum, takviyeStok: { ...durum.takviyeStok, [k]: Math.floor(n) } });
-  };
+  const raf = takviyeRafi(durum);
   const acik = secili === null ? undefined : raf.get(secili);
 
   return (
@@ -124,18 +120,19 @@ export default function Takviye(p: EkranOzellik) {
           <div class="kiler">
             <div class="raf">
               {[...raf].map(([k, x]) => {
-                const n = doz(k);
-                const gun = n === undefined ? null : Math.floor(n / x.gunluk);
+                const { gun } = x;
                 return (
                   <button key={k} type="button" class="urun" onClick={() => setSecili(k)}>
                     <span class="ust2">
-                      <Sise ad={x.ad} toz={x.toz} />
+                      <Sise ad={x.ad} toz={tozMu(x.yazi)} />
                     </span>
                     <b>{x.ad}</b>
                     {gun === null ? (
                       <small>Dozunu gir</small>
                     ) : (
-                      <span class={`skt ${gun <= 3 ? 'gecti' : gun <= 10 ? 'yakin' : 'iyi'}`}>
+                      <span
+                        class={`skt ${gun <= 3 ? 'gecti' : gun <= BITIYOR_GUN ? 'yakin' : 'iyi'}`}
+                      >
                         {gun} gün yeter
                       </span>
                     )}
@@ -159,18 +156,7 @@ export default function Takviye(p: EkranOzellik) {
         {zamanlar.length > 0 ? 'Takviye programını düzenle' : 'Takviyeleri yaz'}
       </button>
       {secili !== null && acik && (
-        <Pencere baslik={acik.ad} kapat={() => setSecili(null)}>
-          <label class="alan">
-            Elinde kaç doz var? Her "Aldım" bir doz düşer.
-            <input
-              type="number"
-              inputMode="numeric"
-              min="0"
-              value={doz(secili) ?? ''}
-              onInput={(e) => dozYaz(secili, e.currentTarget.valueAsNumber)}
-            />
-          </label>
-        </Pencere>
+        <TakviyePenceresi {...p} k={secili} t={acik} kapat={() => setSecili(null)} />
       )}
       {duzenle && (
         <ProgramDuzenle
@@ -181,5 +167,61 @@ export default function Takviye(p: EkranOzellik) {
         />
       )}
     </>
+  );
+}
+
+function TakviyePenceresi({
+  durum,
+  degistir,
+  k,
+  t,
+  kapat,
+}: EkranOzellik & { k: string; t: Kayit; kapat: () => void }) {
+  const ihtiyac = takviyeIhtiyaci(t);
+  const listede = (durum.sepet?.elle ?? []).some(
+    (x) => sepetAnahtari(x) === sepetAnahtari(ihtiyac),
+  );
+  const azaldi = t.gun !== null && t.gun <= BITIYOR_GUN;
+  return (
+    <Pencere baslik={t.ad} kapat={kapat}>
+      <p class="soluk">
+        {t.doz === null
+          ? 'Elindeki dozu yaz; her "Aldım" bir doz düşsün.'
+          : `Elindeki doz. ${t.gun ?? 0} gün yeter.`}
+      </p>
+      <MiktarGirdi
+        ad={t.ad}
+        miktar={t.doz ?? 0}
+        birim="doz"
+        adim={1}
+        yap={(n) => degistir(dozYaz(durum, k, n))}
+      />
+      <p class="soluk">Bir kutudan çıkan doz</p>
+      <MiktarGirdi
+        ad={`${t.ad} kutusu`}
+        miktar={t.kutu ?? 0}
+        birim="doz"
+        adim={10}
+        yap={(n) =>
+          degistir({ ...durum, takviyeKutu: { ...durum.takviyeKutu, [k]: Math.floor(n) } })
+        }
+      />
+      {t.kutu ? (
+        <button type="button" class="dugme" onClick={() => degistir(kutuEkle(durum, k))}>
+          Yeni kutu aldım (+{t.kutu})
+        </button>
+      ) : null}
+      {azaldi && !listede ? (
+        <p class="soluk">Az kaldı, alışveriş listesine kendiliğinden girdi.</p>
+      ) : (
+        <button
+          type="button"
+          class="dugme ikincil"
+          onClick={() => degistir(elleDegistir(durum, ihtiyac))}
+        >
+          {listede ? 'Alışveriş listesinden çıkar' : 'Alışveriş listesine ekle'}
+        </button>
+      )}
+    </Pencere>
   );
 }

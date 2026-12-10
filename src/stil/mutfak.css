@@ -595,3 +595,21 @@
 .yildiz[aria-pressed='true'] svg {
   fill: var(--hardal);
 }
+/* Uzun birim adı ("adet", "doz") dar ekranda düğmeye değmesin. */
+.adim {
+  gap: 8px;
+}
+.adim label {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 16px;
+}
+.adim input {
+  flex: 0 1 110px;
+  min-width: 0;
+}
+@media (max-width: 360px) {
+  .adim button {
+    width: 56px;
+  }
+}

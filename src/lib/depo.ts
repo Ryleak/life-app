@@ -22,6 +22,8 @@ const durumSemasi = z.looseObject({
   gunluk: z.record(z.string(), gunKaydiSemasi).optional(),
   /** Takviye → kalan doz. */
   takviyeStok: z.record(z.string(), z.number()).optional(),
+  /** Takviye → bir kutudaki doz. */
+  takviyeKutu: z.record(z.string(), z.number()).optional(),
   sepet: sepetSemasi.optional(),
   favoriler: z.array(z.string()).optional(),
   diyet: diyetSemasi.optional(),

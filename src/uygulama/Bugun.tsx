@@ -54,6 +54,20 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
 
   return (
     <>
+      <nav class="kisayol" aria-label="Kısayollar">
+        <a href="#alisveris">
+          <b>Alışveriş</b>
+          <small>{alinacak > 0 ? `${alinacak} ürün` : 'Eksik yok'}</small>
+        </a>
+        <a href="#tarifler">
+          <b>Ne pişirsem?</b>
+          <small>Tarifler</small>
+        </a>
+        <a href="#diyet">
+          <b>Diyet</b>
+          <small>Hedefim</small>
+        </a>
+      </nav>
       {ogun && (
         <section class="ogun-sahne">
           <Tabak urunler={kalemler.map((k) => k.urun)} />
@@ -83,14 +97,6 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
         <div class="hapkutu">
           <HapGozu z={takviye} p={p} />
         </div>
-      )}
-      {alinacak > 0 && (
-        <a class="kutu tarif" href="#alisveris">
-          <span>
-            <b>Alışveriş listesi</b>
-            <small class="soluk">{alinacak} ürün eksik</small>
-          </span>
-        </a>
       )}
       {bosMu(durum) && (
         <section class="kutu">
