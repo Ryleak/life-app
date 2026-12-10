@@ -1,14 +1,23 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { elleEkle } from '../lib/alisveris';
-import { ayristir, miktarSecenekleri, secimUygula, type Satir } from '../lib/ayristir';
+import { useState } from 'preact/hooks';
+import { elleEkle, sepetAnahtari } from '../lib/alisveris';
+import { ayristir, miktarAdimi, secimUygula, type Satir } from '../lib/ayristir';
 import type { Durum } from '../lib/depo';
-import { miktarYaz, urunler, YERLER, yerSemasi, type Yer } from '../lib/katalog';
+import { duzle, miktarYaz, urunler, YERLER, type Yer } from '../lib/katalog';
 import { sayacArtir, sikAlinanlar, stogaEkle } from '../lib/stok';
 import Cizim from './Cizim';
 import Pencere from './Pencere';
 
-const tarihYaz = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString('tr', { day: 'numeric', month: 'short' });
+type Sekme = Yer | 'favori';
+const SEKMELER = Object.entries({ favori: 'Favoriler', ...YERLER }) as [Sekme, string][];
+const YER_RESMI: Record<Yer, string> = {
+  buzdolabi: 'sut',
+  sebzelik: 'domates',
+  dondurucu: 'donuk-meyve',
+  kiler: 'pirinc',
+  arac: 'tencere',
+  temizlik: 'bulasik-deterjani',
+};
+const SIRALI = Object.entries(urunler).sort((a, b) => a[1].ad.localeCompare(b[1].ad, 'tr'));
 
 export default function Ekle({
   durum,
@@ -25,47 +34,66 @@ export default function Ekle({
   sepete?: boolean;
 }) {
   const [metin, setMetin] = useState('');
+  const [sekme, setSekme] = useState<Sekme | null>(null);
+  const [reyon, setReyon] = useState<string | null>(null);
+  const [secili, setSecili] = useState<Satir[]>([]);
+  const [aktif, setAktif] = useState<string | null>(null);
   // Belirsiz satır için yapılan seçim, satırın yazılışına göre hatırlanır.
   const [secimler, setSecimler] = useState<ReadonlyMap<string, string | null>>(new Map());
-  const [miktarlar, setMiktarlar] = useState<ReadonlyMap<string, number>>(new Map());
-  const [yerler, setYerler] = useState<ReadonlyMap<string, Yer>>(new Map());
-  const [raf, setRaf] = useState<Yer | 'favori'>('favori');
-  const alan = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => alan.current?.focus(), []);
 
-  const satirlar = ayristir(metin, bugun).map((s) => {
-    const secim = secimler.get(s.ham);
-    const y = secim === undefined ? s : secimUygula(s, secim, bugun);
-    const miktar = miktarlar.get(s.ham);
-    return {
-      ...y,
-      ...(miktar !== undefined && { miktar, miktarVar: true }),
-      yer: yerler.get(s.ham) ?? y.yer,
-    };
-  });
-  const hazir = satirlar.filter((s) => s.sorun === null);
-  const sec = (s: Satir, secim: string | null) => setSecimler(new Map(secimler).set(s.ham, secim));
-
-  const miktarSec = (s: Satir, miktar: number) =>
-    setMiktarlar(new Map(miktarlar).set(s.ham, miktar));
   const favori = durum.favoriUrunler ?? [];
-  // Reyon → ürünler; kiler gibi kalabalık yerler başlıklarla ayrılır.
-  const raftakiler = new Map<string, string[]>();
-  if (raf === 'favori')
-    raftakiler.set('', [...new Set([...favori, ...sikAlinanlar(durum.sayac ?? {})])]);
-  else
-    for (const [id, u] of Object.entries(urunler).sort((x, y) =>
-      x[1].ad.localeCompare(y[1].ad, 'tr'),
-    ))
-      if (u.yer === raf) raftakiler.set(u.reyon, [...(raftakiler.get(u.reyon) ?? []), id]);
+  const aranan = duzle(metin).trim();
+  const bulunan = aranan
+    ? SIRALI.filter(([, u]) => duzle([u.ad, ...u.esAd].join(' ')).includes(aranan)).map(
+        ([id]) => id,
+      )
+    : [];
+  const okunan = ayristir(metin, bugun).map((s) => {
+    const secim = secimler.get(s.ham);
+    return secim === undefined ? s : secimUygula(s, secim, bugun);
+  });
+  // Tek kelime aramadır; miktar, birden çok ürün ya da katalogda olmayan ad ise eklenecek yazıdır.
+  const yazildi =
+    okunan.length > 1 || okunan.some((s) => s.miktarVar) || (aranan !== '' && bulunan.length === 0);
+  const yazilan = yazildi ? okunan : [];
+  const hazirYazi = yazilan.filter((s) => s.sorun === null);
 
-  // Hemen eklenmez; miktarı seçilsin diye listeye yazılır. İkinci dokunuş çıkarır.
+  const birlestir = (eski: Satir[], yeni: Satir[]) => {
+    const l = new Map(eski.map((s) => [sepetAnahtari(s), s]));
+    for (const s of yeni) l.set(sepetAnahtari(s), s);
+    return [...l.values()];
+  };
+  const eklenecek = birlestir(secili, hazirYazi);
+  const aktifSatir = secili.find((s) => sepetAnahtari(s) === aktif);
+
   function urunSec(id: string, ad: string) {
-    const kalan = satirlar.filter((s) => s.urun !== id).map((s) => s.ham);
-    setMetin(kalan.length < satirlar.length ? kalan.join('\n') : [...kalan, ad].join('\n'));
+    if (!secili.some((s) => s.urun === id)) {
+      const s = ayristir(ad, bugun)[0];
+      if (!s) return;
+      setSecili([...secili, s]);
+    }
+    setAktif(id);
   }
-
-  function ekle(eklenecek: Satir[]) {
+  function miktarYap(s: Satir, miktar: number) {
+    const k = sepetAnahtari(s);
+    setSecili(
+      secili.flatMap((x) => (sepetAnahtari(x) !== k ? [x] : miktar > 0 ? [{ ...x, miktar }] : [])),
+    );
+  }
+  function yaziyiAl() {
+    const son = hazirYazi.at(-1);
+    if (!son) return;
+    setSecili(eklenecek);
+    setAktif(sepetAnahtari(son));
+    // Anlaşılmayanlar kaybolmasın diye yazı alanında kalır.
+    setMetin(
+      yazilan
+        .filter((s) => s.sorun !== null)
+        .map((s) => s.ham)
+        .join(', '),
+    );
+  }
+  function ekle() {
     const ilk = eklenecek[0];
     if (!ilk) return;
     const tamam = degistir(
@@ -78,34 +106,132 @@ export default function Ekle({
           },
       eklenecek.length === 1 ? `${ilk.ad} eklendi.` : `${eklenecek.length} ürün eklendi.`,
     );
-    if (!tamam) return;
-    // Anlaşılmayanlar kaybolmasın diye yazı alanında kalır.
-    const kalan = satirlar.filter((s) => s.sorun !== null).map((s) => s.ham);
-    if (kalan.length > 0) setMetin(kalan.join('\n'));
-    else kapat();
+    if (tamam) kapat();
   }
 
+  // Önce yer, kalabalıksa sonra reyon seçilir; yalnız seçilen kısım görünür.
+  const favoriler = [...new Set([...favori, ...sikAlinanlar(durum.sayac ?? {})])];
+  const yerdeki = SIRALI.filter(([, u]) => u.yer === sekme);
+  const kacUrun = (r: string) => yerdeki.filter(([, u]) => u.reyon === r).length;
+  const reyonlar = [...new Set(yerdeki.map(([, u]) => u.reyon))].sort(
+    (a, b) => kacUrun(b) - kacUrun(a),
+  );
+  const secilenReyon = reyon ?? reyonlar[0];
+  const gorunen = aranan
+    ? bulunan
+    : sekme === 'favori'
+      ? favoriler
+      : yerdeki.filter(([, u]) => u.reyon === secilenReyon).map(([id]) => id);
+  const yereGit = (k: Sekme | null) => {
+    setSekme(k);
+    setReyon(null);
+  };
+
+  const karo = (id: string) => {
+    const u = urunler[id];
+    const s = secili.find((x) => x.urun === id);
+    return (
+      u && (
+        <button
+          key={id}
+          type="button"
+          class="karo"
+          aria-pressed={s !== undefined}
+          onClick={() => urunSec(id, u.ad)}
+        >
+          <Cizim urun={id} />
+          <b>{u.ad}</b>
+          {s && <small>{miktarYaz(s.miktar, s.birim)}</small>}
+        </button>
+      )
+    );
+  };
+
   return (
-    <Pencere baslik={sepete ? 'Listeye ekle' : 'Ürün ekle'} kapat={kapat}>
-      <label class="alan">
-        Virgülle ayırıp hepsini yaz
-        <textarea
-          ref={alan}
-          rows={2}
-          value={metin}
-          placeholder="2 kg tavuk, 10 yumurta, süt 3 gün"
-          autocomplete="off"
-          enterkeyhint="done"
-          onInput={(e) => setMetin(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            // Telefonda satır atlama kalsın; klavyede Ctrl+Enter ekler.
-            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ekle(hazir);
-          }}
-        />
-      </label>
-      {satirlar.length > 0 && (
+    <Pencere
+      baslik={
+        sekme === null
+          ? sepete
+            ? 'Listeye ekle'
+            : 'Nereye ekleyelim?'
+          : sekme === 'favori'
+            ? 'Favoriler'
+            : YERLER[sekme]
+      }
+      geri={sekme === null ? undefined : () => yereGit(null)}
+      kapat={kapat}
+      tam
+      birakma={secili.length > 0 ? 'Seçtiklerin eklenmedi. Yine de kapatılsın mı?' : undefined}
+      ust={
+        <>
+          <form
+            class="alan ara"
+            onSubmit={(e) => {
+              e.preventDefault();
+              yaziyiAl();
+              (document.activeElement as HTMLElement | null)?.blur();
+            }}
+          >
+            <input
+              type="search"
+              aria-label="Ürün ara ya da yaz"
+              placeholder="Ara ya da yaz: 2 kg tavuk"
+              autocomplete="off"
+              enterkeyhint="done"
+              value={metin}
+              onInput={(e) => setMetin(e.currentTarget.value)}
+            />
+          </form>
+          {!aranan && reyonlar.length > 1 && (
+            <div class="serit" role="group" aria-label="Reyon">
+              {reyonlar.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  aria-pressed={x === secilenReyon}
+                  onClick={(e) => {
+                    setReyon(x);
+                    e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' });
+                    e.currentTarget.closest('dialog')?.scrollTo(0, 0);
+                  }}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      }
+      alt={
+        <>
+          {aktifSatir && (
+            <MiktarAyari
+              s={aktifSatir}
+              yap={(n) => miktarYap(aktifSatir, n)}
+              favori={aktifSatir.urun !== null && favori.includes(aktifSatir.urun)}
+              favoriYap={() => {
+                const id = aktifSatir.urun;
+                if (id !== null)
+                  degistir({
+                    ...durum,
+                    favoriUrunler: favori.includes(id)
+                      ? favori.filter((x) => x !== id)
+                      : [...favori, id],
+                  });
+              }}
+            />
+          )}
+          <button type="button" class="dugme" disabled={eklenecek.length === 0} onClick={ekle}>
+            {eklenecek.length === 0
+              ? 'Ürün seç'
+              : `${eklenecek.length} ürünü ${sepete ? 'listeye' : 'mutfağa'} ekle`}
+          </button>
+        </>
+      }
+    >
+      {yazilan.length > 0 && (
         <ul class="liste">
-          {satirlar.map((s, i) => (
+          {yazilan.map((s, i) => (
             <li key={i}>
               <div class="satir">
                 <Cizim urun={s.urun} />
@@ -114,87 +240,27 @@ export default function Ekle({
                   {s.sorun ? (
                     <small class="kotu">{s.sorun}</small>
                   ) : (
-                    <small>
-                      {miktarYaz(s.miktar, s.birim)}
-                      {!sepete && `, ${YERLER[s.yer]}`}
-                      {!sepete && s.skt && `, ${s.sktTahmini ? 'tahmini ' : ''}${tarihYaz(s.skt)}`}
-                    </small>
+                    <small>{miktarYaz(s.miktar, s.birim)}</small>
                   )}
                 </span>
               </div>
-              {s.sorun === null && (
-                <div class="cipler miktar">
-                  {miktarSecenekleri(s).map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      class="cip"
-                      aria-pressed={n === s.miktar}
-                      onClick={() => miktarSec(s, n)}
-                    >
-                      {miktarYaz(n, s.birim)}
-                    </button>
-                  ))}
-                  <label class="cip">
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      min="1"
-                      aria-label={`${s.ad} miktarı`}
-                      value={s.miktar}
-                      onInput={(e) => {
-                        const n = e.currentTarget.valueAsNumber;
-                        if (n > 0) miktarSec(s, n);
-                      }}
-                    />
-                    {s.birim}
-                  </label>
-                  {!sepete && (
-                    <label class="cip">
-                      <select
-                        aria-label={`${s.ad} nereye konsun`}
-                        value={s.yer}
-                        onChange={(e) =>
-                          setYerler(
-                            new Map(yerler).set(s.ham, yerSemasi.parse(e.currentTarget.value)),
-                          )
-                        }
-                      >
-                        {Object.entries(YERLER).map(([k, ad]) => (
-                          <option key={k} value={k}>
-                            {ad}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                  {s.urun !== null && (
-                    <button
-                      type="button"
-                      class="cip"
-                      aria-pressed={favori.includes(s.urun)}
-                      onClick={() =>
-                        degistir({
-                          ...durum,
-                          favoriUrunler: favori.includes(s.urun ?? '')
-                            ? favori.filter((id) => id !== s.urun)
-                            : [...favori, s.urun ?? ''],
-                        })
-                      }
-                    >
-                      Favori
-                    </button>
-                  )}
-                </div>
-              )}
               {s.adaylar.length > 0 && (
                 <div class="cipler">
                   {s.adaylar.map((id) => (
-                    <button key={id} type="button" class="cip" onClick={() => sec(s, id)}>
+                    <button
+                      key={id}
+                      type="button"
+                      class="cip"
+                      onClick={() => setSecimler(new Map(secimler).set(s.ham, id))}
+                    >
                       {urunler[id]?.ad}
                     </button>
                   ))}
-                  <button type="button" class="cip" onClick={() => sec(s, null)}>
+                  <button
+                    type="button"
+                    class="cip"
+                    onClick={() => setSecimler(new Map(secimler).set(s.ham, null))}
+                  >
                     Yeni: {s.ad}
                   </button>
                 </div>
@@ -203,57 +269,84 @@ export default function Ekle({
           ))}
         </ul>
       )}
-      <div class="cipler" role="group" aria-label="Nereye">
-        {([['favori', 'Favoriler'], ...Object.entries(YERLER)] as [Yer | 'favori', string][]).map(
-          ([k, ad]) => (
-            <button
-              key={k}
-              type="button"
-              class="cip"
-              aria-pressed={k === raf}
-              onClick={() => setRaf(k)}
-            >
-              {ad}
-            </button>
-          ),
-        )}
-      </div>
-      {[...raftakiler].map(([reyon, idler]) => (
-        <div key={reyon} class="raf-sec">
-          {raftakiler.size > 1 && <h2>{reyon}</h2>}
-          <div class="cipler">
-            {idler.map((id) => {
-              const u = urunler[id];
-              return (
-                u && (
-                  <button
-                    key={id}
-                    type="button"
-                    class="cip"
-                    aria-pressed={satirlar.some((s) => s.urun === id)}
-                    onClick={() => urunSec(id, u.ad)}
-                  >
-                    <Cizim urun={id} />
-                    {u.ad}
-                  </button>
-                )
-              );
-            })}
-          </div>
-        </div>
-      ))}
-      {satirlar.length > 0 && (
-        <div class="alt-cubuk">
-          <button
-            type="button"
-            class="dugme"
-            disabled={hazir.length === 0}
-            onClick={() => ekle(hazir)}
-          >
-            {hazir.length > 0 ? `${hazir.length} ürünü ekle` : 'Önce ürünü seç'}
-          </button>
+      {yazilan.length === 0 && !aranan && sekme === null && (
+        <div class="yerler">
+          {SEKMELER.map(([k, ad]) => {
+            const resim = k === 'favori' ? favoriler[0] : YER_RESMI[k];
+            return (
+              <button key={k} type="button" class="karo yer" onClick={() => yereGit(k)}>
+                <Cizim urun={resim ?? null} />
+                <b>{ad}</b>
+              </button>
+            );
+          })}
         </div>
       )}
+      {yazilan.length === 0 && (aranan || sekme !== null) && (
+        <div class="karolar">{gorunen.map(karo)}</div>
+      )}
     </Pencere>
+  );
+}
+
+function MiktarAyari({
+  s,
+  yap,
+  favori,
+  favoriYap,
+}: {
+  s: Satir;
+  yap: (n: number) => void;
+  favori: boolean;
+  favoriYap: () => void;
+}) {
+  const adim = miktarAdimi(s);
+  return (
+    <div class="miktar-ayar">
+      {s.urun !== null && (
+        <button
+          type="button"
+          class="yildiz"
+          aria-label={`${s.ad} favori`}
+          aria-pressed={favori}
+          onClick={favoriYap}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" />
+          </svg>
+        </button>
+      )}
+      <b>{s.ad}</b>
+      <button
+        type="button"
+        class="kucuk-dugme"
+        aria-label={s.miktar <= adim ? `${s.ad} çıkar` : 'Azalt'}
+        onClick={() => yap(s.miktar - adim)}
+      >
+        {s.miktar <= adim ? 'Çıkar' : '−'}
+      </button>
+      <label>
+        <input
+          type="number"
+          inputMode="numeric"
+          min="1"
+          aria-label={`${s.ad} miktarı`}
+          value={s.miktar}
+          onInput={(e) => {
+            const n = e.currentTarget.valueAsNumber;
+            if (n > 0) yap(n);
+          }}
+        />
+        {s.birim}
+      </label>
+      <button
+        type="button"
+        class="kucuk-dugme"
+        aria-label="Artır"
+        onClick={() => yap(s.miktar + adim)}
+      >
+        +
+      </button>
+    </div>
   );
 }

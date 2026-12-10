@@ -6,12 +6,24 @@ export default function Pencere({
   baslik,
   kapat,
   birakma,
+  tam = false,
+  geri,
+  ust,
+  alt,
   children,
 }: {
   baslik: string;
   kapat: () => void;
   /** Kaydedilmemiş iş varsa kapatmadan önce sorulacak soru. */
   birakma?: string | undefined;
+  /** Ekranı kaplar; içerik değişince boyu oynamaz. */
+  tam?: boolean;
+  /** Önceki adıma döner. */
+  geri?: (() => void) | undefined;
+  /** Başlıkla birlikte üstte kalır. */
+  ust?: ComponentChildren;
+  /** Altta kalır. */
+  alt?: ComponentChildren;
   children: ComponentChildren;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -26,7 +38,7 @@ export default function Pencere({
   return (
     <dialog
       ref={ref}
-      class="pencere"
+      class={tam ? 'pencere tam' : 'pencere'}
       aria-label={baslik}
       onClose={kapat}
       onCancel={(e) => {
@@ -37,13 +49,22 @@ export default function Pencere({
       }}
     >
       <div class="pencere-ic">
-        <div class="pencere-bas">
-          <h2>{baslik}</h2>
-          <button type="button" class="kucuk-dugme" onClick={dene}>
-            Kapat
-          </button>
+        <div class="pencere-ust">
+          <div class="pencere-bas">
+            {geri && (
+              <button type="button" class="kucuk-dugme" onClick={geri}>
+                Geri
+              </button>
+            )}
+            <h2>{baslik}</h2>
+            <button type="button" class="kucuk-dugme" onClick={dene}>
+              Kapat
+            </button>
+          </div>
+          {ust}
         </div>
         {children}
+        {alt && <div class="alt-cubuk">{alt}</div>}
       </div>
     </dialog>
   );
