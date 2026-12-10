@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { diyetSemasi } from './diyet';
 import { sepetSemasi } from './alisveris';
 import { gunKaydiSemasi } from './gunluk';
 import { kendiTarifSemasi } from './oneri';
@@ -23,6 +24,7 @@ const durumSemasi = z.looseObject({
   takviyeStok: z.record(z.string(), z.number()).optional(),
   sepet: sepetSemasi.optional(),
   favoriler: z.array(z.string()).optional(),
+  diyet: diyetSemasi.optional(),
   favoriUrunler: z.array(z.string()).optional(),
   /** Kullanıcının kendi tarifleri. */
   tarifler: z.array(kendiTarifSemasi).optional(),

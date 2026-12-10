@@ -1,0 +1,257 @@
+import { z } from 'zod';
+import besin from '../veri/besin.json';
+import { urunler } from './katalog';
+import type { UygulamaTarifi } from './oneri';
+import type { Makro } from './program';
+import type { Ihtiyac } from './stok';
+
+/** EFSA 2013 fiziksel aktivite düzeyleri. */
+export const HAREKET = {
+  az: ['Çoğunlukla oturuyorum, spor yok', 1.4],
+  hafif: ['Haftada 1-3 gün spor', 1.6],
+  orta: ['Haftada 4-5 gün spor', 1.8],
+  cok: ['Her gün spor ya da ağır iş', 2],
+} as const;
+/** Ad ve kilo başına protein (ISSN 2017: 1,4-2,0 g). */
+export const HEDEF = {
+  ver: ['Yağ oranımı azaltmak', 2],
+  koru: ['Kilomu korumak', 1.4],
+  al: ['Kas kazanmak', 1.6],
+} as const;
+/** Spor yapmayana ISSN aralığı uygulanmaz. */
+const SPORSUZ_PROTEIN = 1.2;
+/** Daha büyük açık kas kaybettirir (Murphy ve Koehler 2022). */
+const EN_COK_ACIK = 500;
+/** EFSA: yağ, enerjinin %20-35'i. */
+const YAG_PAYI = 0.25;
+export const LIF_GRAM = 25;
+
+export const KAYNAKLAR = [
+  ['Dinlenme enerjisi: Mifflin ve ark. 1990', 'https://pubmed.ncbi.nlm.nih.gov/2305711/'],
+  [
+    'Hareket katsayısı: EFSA 2013',
+    'https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2013.3005',
+  ],
+  ['Kalori açığı: Murphy ve Koehler 2022', 'https://pubmed.ncbi.nlm.nih.gov/34623696/'],
+  ['En az kalori: AHA/ACC/TOS 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/'],
+  ['Protein: ISSN 2017', 'https://pubmed.ncbi.nlm.nih.gov/28642676/'],
+  ['Yağ ve lif: EFSA 2010', 'https://www.efsa.europa.eu/en/press/news/nda100326'],
+] as const;
+export type Hareket = keyof typeof HAREKET;
+export type Hedef = keyof typeof HEDEF;
+
+const profilSemasi = z.looseObject({
+  cinsiyet: z.enum(['kadin', 'erkek']),
+  yas: z.number().min(10).max(100),
+  boy: z.number().min(120).max(230),
+  kilo: z.number().min(30).max(300),
+  yagOrani: z.number().min(3).max(60).nullable(),
+  hareket: z.enum(Object.keys(HAREKET) as [Hareket, ...Hareket[]]),
+  hedef: z.enum(Object.keys(HEDEF) as [Hedef, ...Hedef[]]),
+  ogun: z.number().int().min(2).max(6),
+});
+export type Profil = z.infer<typeof profilSemasi>;
+
+/** İkisi de isteğe bağlıdır. */
+export const diyetSemasi = z.looseObject({
+  profil: profilSemasi.optional(),
+  /** Yalnız yenecek ürünler. */
+  yalniz: z.array(z.string()).optional(),
+});
+
+export type HedefSonucu = { makro: Makro; sorun: null } | { makro: null; sorun: string };
+
+export function gunlukHedef(p: Profil): HedefSonucu {
+  if (p.yas < 18)
+    return { makro: null, sorun: '18 yaşından küçükler için hesap yapılmaz; bir uzmana danış.' };
+  const m2 = (p.boy / 100) ** 2;
+  const bki = p.kilo / m2;
+  if (p.hedef === 'ver' && bki < 18.5)
+    return { makro: null, sorun: 'Kilon boyuna göre düşük; kilo verme hedefi önerilmez.' };
+
+  // İkisi de Mifflin 1990: yağ oranı biliniyorsa yağsız kütleden, yoksa kilodan.
+  const bazal =
+    p.yagOrani === null
+      ? 10 * p.kilo + 6.25 * p.boy - 5 * p.yas + (p.cinsiyet === 'erkek' ? 5 : -161)
+      : 413 + 19.7 * p.kilo * (1 - p.yagOrani / 100);
+  const harcanan = bazal * HAREKET[p.hareket][1];
+  const acik = Math.min(EN_COK_ACIK, harcanan * 0.2);
+  const enAz = Math.min(harcanan, Math.max(bazal, p.cinsiyet === 'erkek' ? 1500 : 1200));
+  const ham = { ver: Math.max(harcanan - acik, enAz), koru: harcanan, al: harcanan * 1.1 };
+  const kcal = Math.round(ham[p.hedef] / 10) * 10;
+  // Fazla kilonun yalnız dörtte biri sayılır (EASO/ESPEN düzeltilmiş kilo).
+  const sinir = 25 * m2;
+  const olcuKilo = Math.min(p.kilo, sinir + Math.max(0, p.kilo - sinir) / 4);
+  const protein = Math.round(olcuKilo * (p.hareket === 'az' ? SPORSUZ_PROTEIN : HEDEF[p.hedef][1]));
+  const yag = Math.round((kcal * YAG_PAYI) / 9);
+  const karb = Math.max(0, Math.round((kcal - protein * 4 - yag * 9) / 4));
+  return { makro: { kcal, protein, karb, yag }, sorun: null };
+}
+
+export const ogunBasina = (m: Makro, ogun: number): Makro => ({
+  kcal: Math.round(m.kcal / ogun),
+  protein: Math.round(m.protein / ogun),
+  karb: Math.round(m.karb / ogun),
+  yag: Math.round(m.yag / ogun),
+});
+
+const BESIN = besin as unknown as Record<string, [number, number, number]>;
+
+/** Çiğ ve kuru tartıya göre yaklaşık değer. */
+export function makroHesapla(l: Pick<Ihtiyac, 'urun' | 'miktar'>[]): Makro {
+  let [protein, karb, yag] = [0, 0, 0];
+  for (const { urun, miktar } of l) {
+    const b = urun ? BESIN[urun] : undefined;
+    if (!urun || !b) continue;
+    const kat = urunler[urun]?.birim === 'adet' ? miktar : miktar / 100;
+    protein += b[0] * kat;
+    karb += b[1] * kat;
+    yag += b[2] * kat;
+  }
+  return {
+    kcal: Math.round(protein * 4 + karb * 4 + yag * 9),
+    protein: Math.round(protein),
+    karb: Math.round(karb),
+    yag: Math.round(yag),
+  };
+}
+
+export const tarifMakro = (t: UygulamaTarifi): Makro =>
+  makroHesapla(t.malzemeler.map((m) => ({ ...m, miktar: m.miktar / t.porsiyon })));
+
+export const yenir = (id: string): boolean => Object.hasOwn(BESIN, id);
+
+const SERBEST = new Set([
+  'su',
+  'maden-suyu',
+  'limon',
+  'limon-suyu',
+  'sirke',
+  'sogan',
+  'kirmizi-sogan',
+  'sarimsak',
+  'zeytinyagi',
+  'kabartma-tozu',
+  'maya',
+  'tuz',
+  'karabiber',
+  'pul-biber',
+  'kirmizi-toz-biber',
+  'kimyon',
+  'kekik',
+  'kuru-nane',
+  'zerdecal',
+  'kori',
+  'tarcin',
+  'sumak',
+  'susam',
+  'corek-otu',
+  'yenibahar',
+  'defne',
+  'sarimsak-tozu',
+  'vanilya',
+]);
+
+/** Tarifte olup seçilenlerde olmayan malzemeler. */
+export const listeDisi = (t: UygulamaTarifi, yalniz: readonly string[]): Ihtiyac[] =>
+  t.malzemeler.filter((m) => m.urun === null || (!SERBEST.has(m.urun) && !yalniz.includes(m.urun)));
+
+export function hedefeUygun(t: UygulamaTarifi, ogun: Makro): boolean {
+  const m = tarifMakro(t);
+  return m.kcal <= ogun.kcal * 1.15 && m.protein >= ogun.protein * 0.6;
+}
+
+const ROL = {
+  protein:
+    'yumurta yumurta-beyazi lor cokelek suzme-yogurt tavuk-gogsu tavuk-but tavuk-kanat butun-tavuk hindi-gogsu kiyma yagsiz-kiyma kusbasi biftek bonfile pirzola mezgit somon levrek cipura hamsi karides ton-baligi kirmizi-mercimek yesil-mercimek nohut kuru-fasulye barbunya haslanmis-nohut edamame',
+  karb: 'siyah-pirinc pirinc bulgur karabugday kinoa makarna tam-bugday-makarna eriste patates tatli-patates tam-bugday-ekmegi ekmek lavas etimek karabugday-patlagi pirinc-patlagi yulaf',
+  sebze:
+    'domates salatalik yesillik marul roka ispanak havuc biber kapya-biber dolmalik-biber patlican kabak brokoli karnabahar lahana kirmizi-lahana mantar taze-fasulye pirasa kereviz pancar kuskonmaz karisik-sebze bezelye donuk-ispanak',
+  yag: 'zeytinyagi avokado ceviz badem findik tereyagi',
+} as const;
+type Rol = keyof typeof ROL;
+const ROLLER = Object.fromEntries(Object.entries(ROL).map(([k, v]) => [k, v.split(' ')])) as Record<
+  Rol,
+  string[]
+>;
+
+const SEBZE_GRAM = 150;
+const sinirla = (n: number, az: number, cok: number) => Math.min(cok, Math.max(az, n));
+
+export interface TabakOnerisi {
+  id: string;
+  ad: string;
+  malzemeler: Ihtiyac[];
+  makro: Makro;
+}
+
+/** Seçilen ürünlerden, öğün hedefine göre gramajlanmış tabak. Protein kaynağı yoksa null. */
+export function tabakOner(
+  yalniz: readonly string[],
+  ogun: Makro,
+  sira: number,
+): TabakOnerisi | null {
+  const sec = (rol: Rol, kaydir: number): string | undefined => {
+    const l = ROLLER[rol].filter((id) => yalniz.includes(id));
+    return l[kaydir % l.length];
+  };
+  const protein = sec('protein', sira);
+  if (!protein) return null;
+  const karb = sec('karb', sira);
+  const sebze = sec('sebze', sira);
+  const yag = sec('yag', sira) ?? 'zeytinyagi';
+
+  // Bir birim (gram ya da tane) başına değer.
+  const deger = (id: string, i: 0 | 1 | 2) =>
+    (BESIN[id]?.[i] ?? 0) / (urunler[id]?.birim === 'adet' ? 1 : 100);
+  const enCok = (id: string, gram: number) => (urunler[id]?.birim === 'adet' ? 4 : gram);
+  let [pG, kG] = [0, 0];
+  for (let i = 0; i < 6; i++) {
+    const sebzeden = (n: 0 | 1) => (sebze ? deger(sebze, n) * SEBZE_GRAM : 0);
+    if (karb)
+      kG = sinirla(
+        (ogun.karb - sebzeden(1) - deger(protein, 1) * pG) / deger(karb, 1),
+        0,
+        enCok(karb, deger(karb, 1) < 0.3 ? 400 : 160),
+      );
+    pG = sinirla(
+      (ogun.protein - sebzeden(0) - (karb ? deger(karb, 0) * kG : 0)) / deger(protein, 0),
+      0,
+      enCok(protein, deger(protein, 1) > 0.3 ? 120 : 300),
+    );
+  }
+  const yagG = sinirla((ogun.yag - deger(protein, 2) * pG) / deger(yag, 2), 0, 40);
+  const malzemeler = (
+    [
+      [protein, pG],
+      [karb, kG],
+      [sebze, SEBZE_GRAM],
+      [yag, yagG],
+    ] as const
+  ).flatMap(([id, n]): Ihtiyac[] => {
+    const u = id && urunler[id];
+    if (!u) return [];
+    const adim = u.birim === 'adet' ? 1 : id === yag ? 5 : 10;
+    const miktar = Math.round(n / adim) * adim;
+    return miktar > 0 ? [{ urun: id, ad: u.ad, birim: u.birim, miktar }] : [];
+  });
+  return {
+    id: `tabak-${malzemeler.map((m) => m.urun).join('-')}`,
+    ad: malzemeler
+      .slice(0, 3)
+      .map((m) => m.ad)
+      .join(', '),
+    malzemeler,
+    makro: makroHesapla(malzemeler),
+  };
+}
+
+/** Birbirinden farklı en çok `adet` tabak. */
+export function tabaklar(yalniz: readonly string[], ogun: Makro, adet = 3): TabakOnerisi[] {
+  const l = new Map<string, TabakOnerisi>();
+  for (let i = 0; i < 30 && l.size < adet; i++) {
+    const t = tabakOner(yalniz, ogun, i);
+    if (t) l.set(t.id, t);
+  }
+  return [...l.values()];
+}

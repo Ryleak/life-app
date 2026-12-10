@@ -1,0 +1,446 @@
+import { useState } from 'preact/hooks';
+import {
+  gunlukHedef,
+  HAREKET,
+  HEDEF,
+  hedefeUygun,
+  KAYNAKLAR,
+  LIF_GRAM,
+  listeDisi,
+  ogunBasina,
+  tabaklar,
+  tarifMakro,
+  yenir,
+  type Hareket,
+  type Hedef,
+  type Profil,
+} from '../lib/diyet';
+import { miktarYaz, urunler } from '../lib/katalog';
+import { kendiTarifi, type UygulamaTarifi } from '../lib/oneri';
+import type { Makro } from '../lib/program';
+import Cizim from './Cizim';
+import { MakroSatiri } from './Ogunler';
+import type { EkranOzellik } from './ortak';
+import Pencere from './Pencere';
+import Tabak from './Tabak';
+
+/** Hedef girilmediyse tabaklar bu ölçüyle hazırlanır. */
+const GENEL_OGUN: Makro = { kcal: 550, protein: 40, karb: 55, yag: 18 };
+const TARIF_SAYISI = 10;
+
+const YIYECEK = Object.entries(urunler)
+  .filter(([id]) => yenir(id))
+  .sort((a, b) => a[1].ad.localeCompare(b[1].ad, 'tr'));
+const REYONLAR = [...new Set(YIYECEK.map(([, u]) => u.reyon))];
+
+export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
+  const { durum, degistir, site } = p;
+  const [pencere, setPencere] = useState<'profil' | 'yiyecek' | null>(null);
+  const diyet = durum.diyet ?? {};
+  const { profil } = diyet;
+  const yalniz = diyet.yalniz ?? [];
+  const hedef = profil ? gunlukHedef(profil) : null;
+  const ogun = profil && hedef?.makro ? ogunBasina(hedef.makro, profil.ogun) : null;
+
+  const oneri = tabaklar(yalniz, ogun ?? GENEL_OGUN);
+  const tarifler = [...(durum.tarifler ?? []).map(kendiTarifi), ...(site ?? [])]
+    .map((t) => ({ t, yok: listeDisi(t, yalniz) }))
+    .filter(({ yok }) => yok.length <= 1)
+    .map((x) => ({ ...x, uygun: ogun !== null && hedefeUygun(x.t, ogun) }))
+    .sort(
+      (a, b) =>
+        a.yok.length - b.yok.length || Number(b.uygun) - Number(a.uygun) || a.t.sure - b.t.sure,
+    )
+    .slice(0, TARIF_SAYISI);
+
+  return (
+    <>
+      <section class="kutu">
+        <h2>Günlük hedefim</h2>
+        {!profil && (
+          <p class="soluk">
+            İsteğe bağlı. Boy, kilo ve hedefini gir; günde ne kadar protein, karbonhidrat ve yağ
+            alman gerektiği hesaplansın.
+          </p>
+        )}
+        {hedef?.sorun && <p class="kotu">{hedef.sorun}</p>}
+        {hedef?.makro && (
+          <>
+            <p class="hedef">
+              <b>{hedef.makro.kcal.toLocaleString('tr')}</b> kcal
+            </p>
+            <dl class="makrolar">
+              {(
+                [
+                  ['Protein', hedef.makro.protein],
+                  ['Karbonhidrat', hedef.makro.karb],
+                  ['Yağ', hedef.makro.yag],
+                  ['Lif', LIF_GRAM],
+                ] as const
+              ).map(([ad, n]) => (
+                <div key={ad}>
+                  <dt>{ad}</dt>
+                  <dd>{n} g</dd>
+                </div>
+              ))}
+            </dl>
+            {ogun && (
+              <p class="soluk">
+                Öğün başına yaklaşık {ogun.kcal} kcal, {ogun.protein} g protein.
+              </p>
+            )}
+            <p class="soluk">
+              Tahmindir, sende %10 kadar sapabilir. Böbrek hastalığı, şeker, ilaç, hamilelik ya da
+              emzirme varsa uygulamadan önce doktoruna danış.
+            </p>
+            <details>
+              <summary>Nasıl hesaplandı?</summary>
+              <ul>
+                {KAYNAKLAR.map(([ad, adres]) => (
+                  <li key={adres}>
+                    <a href={adres} target="_blank" rel="noreferrer">
+                      {ad}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </>
+        )}
+        <div class={profil ? 'ikili' : ''}>
+          <button
+            type="button"
+            class={profil ? 'dugme ikincil' : 'dugme'}
+            onClick={() => setPencere('profil')}
+          >
+            {profil ? 'Değiştir' : 'Hedefimi hesapla'}
+          </button>
+          {profil && (
+            <button
+              type="button"
+              class="dugme ikincil"
+              onClick={() =>
+                degistir({ ...durum, diyet: { ...diyet, profil: undefined } }, 'Hedef kaldırıldı.')
+              }
+            >
+              Kaldır
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section class="kutu">
+        <h2>Sadece bunları yiyeceğim</h2>
+        <p class="soluk">
+          {yalniz.length === 0
+            ? 'Yiyeceklerini işaretle, yalnız onlarla yapılanlar önerilsin.'
+            : yalniz
+                .map((id) => urunler[id]?.ad)
+                .filter(Boolean)
+                .join(', ')}
+        </p>
+        <div class={yalniz.length > 0 ? 'ikili' : ''}>
+          <button
+            type="button"
+            class={yalniz.length > 0 ? 'dugme ikincil' : 'dugme'}
+            onClick={() => setPencere('yiyecek')}
+          >
+            {yalniz.length > 0 ? 'Değiştir' : 'Yiyeceklerimi işaretle'}
+          </button>
+          {yalniz.length > 0 && (
+            <button
+              type="button"
+              class="dugme ikincil"
+              onClick={() =>
+                degistir({ ...durum, diyet: { ...diyet, yalniz: [] } }, 'İşaretler kaldırıldı.')
+              }
+            >
+              Temizle
+            </button>
+          )}
+        </div>
+      </section>
+
+      {yalniz.length > 0 && (
+        <>
+          <h2>Sana göre tabaklar</h2>
+          {oneri.length === 0 && (
+            <p class="soluk">
+              Tabak için et, balık, yumurta, lor ya da bakliyat gibi bir protein kaynağı işaretle.
+            </p>
+          )}
+          {oneri.map((t) => (
+            <section key={t.id} class="kutu">
+              <div class="satir">
+                <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
+                <span>
+                  <b>{t.ad}</b>
+                  <small>
+                    {t.malzemeler.map((m) => `${miktarYaz(m.miktar, m.birim)} ${m.ad}`).join(', ')}
+                  </small>
+                </span>
+              </div>
+              <MakroSatiri makro={t.makro} />
+              <button
+                type="button"
+                class="dugme ikincil"
+                onClick={() =>
+                  degistir(
+                    {
+                      ...durum,
+                      sepet: {
+                        ...durum.sepet,
+                        tarifler: {
+                          ...durum.sepet?.tarifler,
+                          [t.id]: { ad: t.ad, malzemeler: t.malzemeler },
+                        },
+                      },
+                    },
+                    'Pişireceklerine eklendi; eksikleri alışveriş listesinde.',
+                  )
+                }
+              >
+                Bunu pişireceğim
+              </button>
+            </section>
+          ))}
+          {oneri.length > 0 && (
+            <p class="soluk">Çiğ ve kuru tartıya göre, bir öğünlük{ogun ? '' : ' genel ölçü'}.</p>
+          )}
+
+          <h2>Bunlarla yapılan tarifler</h2>
+          {site !== null && tarifler.length === 0 && (
+            <p class="soluk">Uyan tarif yok. Birkaç yiyecek daha işaretle.</p>
+          )}
+          <ul class="liste">
+            {tarifler.map(({ t, yok, uygun }) => (
+              <li key={t.id}>
+                <a class="kutu tarif" href={`#tarif-${t.id}`}>
+                  <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
+                  <span>
+                    <b>{t.ad}</b>
+                    <MakroSatiri makro={tarifMakro(t)} />
+                    {yok.length > 0 ? (
+                      <small class="uyari">Listende yok: {yok.map((m) => m.ad).join(', ')}</small>
+                    ) : (
+                      <small class="iyi">Hepsi listende{uygun ? ', hedefine uygun' : ''}</small>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="soluk">Baharat, limon, soğan, sarımsak ve zeytinyağı serbest sayılır.</p>
+        </>
+      )}
+      {pencere === 'profil' && <ProfilPenceresi {...p} kapat={() => setPencere(null)} />}
+      {pencere === 'yiyecek' && <YiyecekPenceresi {...p} kapat={() => setPencere(null)} />}
+    </>
+  );
+}
+
+const sayi = (s: string) => Number(s.trim().replace(',', '.'));
+
+function ProfilPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void }) {
+  const eski = durum.diyet?.profil;
+  const [cinsiyet, setCinsiyet] = useState<Profil['cinsiyet'] | null>(eski?.cinsiyet ?? null);
+  const [yazi, setYazi] = useState({
+    yas: String(eski?.yas ?? ''),
+    boy: String(eski?.boy ?? ''),
+    kilo: String(eski?.kilo ?? ''),
+    yagOrani: String(eski?.yagOrani ?? ''),
+  });
+  const [hareket, setHareket] = useState<Hareket>(eski?.hareket ?? 'hafif');
+  const [hedef, setHedef] = useState<Hedef>(eski?.hedef ?? 'ver');
+  const [ogun, setOgun] = useState(eski?.ogun ?? 3);
+
+  const ALANLAR = [
+    ['yas', 'Yaş', 10, 100],
+    ['boy', 'Boy (cm)', 120, 230],
+    ['kilo', 'Kilo (kg)', 30, 300],
+    ['yagOrani', 'Yağ oranı % (varsa)', 3, 60],
+  ] as const;
+  const hatali = ALANLAR.filter(([k, , az, cok]) => {
+    if (yazi[k].trim() === '') return k !== 'yagOrani';
+    const n = sayi(yazi[k]);
+    return !(n >= az && n <= cok);
+  });
+  const tamam = cinsiyet !== null && hatali.length === 0;
+
+  return (
+    <Pencere
+      baslik="Hedefimi hesapla"
+      kapat={kapat}
+      alt={
+        <button
+          type="button"
+          class="dugme"
+          disabled={!tamam}
+          onClick={() => {
+            if (cinsiyet === null) return;
+            const profil: Profil = {
+              cinsiyet,
+              yas: sayi(yazi.yas),
+              boy: sayi(yazi.boy),
+              kilo: sayi(yazi.kilo),
+              yagOrani: yazi.yagOrani.trim() ? sayi(yazi.yagOrani) : null,
+              hareket,
+              hedef,
+              ogun,
+            };
+            if (degistir({ ...durum, diyet: { ...durum.diyet, profil } })) kapat();
+          }}
+        >
+          Hesapla
+        </button>
+      }
+    >
+      <p class="soluk">Bilgilerin yalnız bu cihazda durur.</p>
+      <div class="ikili">
+        {(
+          [
+            ['kadin', 'Kadın'],
+            ['erkek', 'Erkek'],
+          ] as const
+        ).map(([k, ad]) => (
+          <button
+            key={k}
+            type="button"
+            class={cinsiyet === k ? 'dugme' : 'dugme ikincil'}
+            aria-pressed={cinsiyet === k}
+            onClick={() => setCinsiyet(k)}
+          >
+            {ad}
+          </button>
+        ))}
+      </div>
+      <div class="ikili">
+        {ALANLAR.map(([k, ad, az, cok]) => {
+          const yanlis = yazi[k] !== '' && hatali.some(([h]) => h === k);
+          return (
+            <label key={k} class="alan">
+              {ad}
+              <input
+                type="text"
+                inputMode="decimal"
+                autocomplete="off"
+                value={yazi[k]}
+                onInput={(e) => {
+                  const v = e.currentTarget.value;
+                  setYazi((y) => ({ ...y, [k]: v }));
+                }}
+              />
+              {yanlis && (
+                <small class="kotu">
+                  {az} ile {cok} arası yaz
+                </small>
+              )}
+            </label>
+          );
+        })}
+      </div>
+      <label class="alan">
+        Hedefim
+        <select value={hedef} onChange={(e) => setHedef(e.currentTarget.value as Hedef)}>
+          {Object.entries(HEDEF).map(([k, [ad]]) => (
+            <option key={k} value={k}>
+              {ad}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label class="alan">
+        Hareketim
+        <select value={hareket} onChange={(e) => setHareket(e.currentTarget.value as Hareket)}>
+          {Object.entries(HAREKET).map(([k, [ad]]) => (
+            <option key={k} value={k}>
+              {ad}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label class="alan">
+        Günde kaç öğün
+        <select value={ogun} onChange={(e) => setOgun(Number(e.currentTarget.value))}>
+          {[2, 3, 4, 5, 6].map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+    </Pencere>
+  );
+}
+
+function YiyecekPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void }) {
+  const [secili, setSecili] = useState<readonly string[]>(durum.diyet?.yalniz ?? []);
+  const [reyon, setReyon] = useState(REYONLAR[0]);
+  const evdeki = [
+    ...new Set((durum.stok ?? []).flatMap((s) => (s.urun && yenir(s.urun) ? [s.urun] : []))),
+  ];
+  return (
+    <Pencere
+      baslik="Ne yiyeceksin?"
+      kapat={kapat}
+      tam
+      ust={
+        <div class="serit" role="group" aria-label="Reyon">
+          {REYONLAR.map((x) => (
+            <button
+              key={x}
+              type="button"
+              aria-pressed={x === reyon}
+              onClick={(e) => {
+                setReyon(x);
+                e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' });
+                e.currentTarget.closest('dialog')?.scrollTo(0, 0);
+              }}
+            >
+              {x}
+            </button>
+          ))}
+        </div>
+      }
+      alt={
+        <>
+          {evdeki.some((id) => !secili.includes(id)) && (
+            <button
+              type="button"
+              class="dugme ikincil"
+              onClick={() => setSecili([...new Set([...secili, ...evdeki])])}
+            >
+              Mutfaktakileri işaretle
+            </button>
+          )}
+          <button
+            type="button"
+            class="dugme"
+            onClick={() => {
+              if (degistir({ ...durum, diyet: { ...durum.diyet, yalniz: [...secili] } })) kapat();
+            }}
+          >
+            {secili.length} yiyeceği kaydet
+          </button>
+        </>
+      }
+    >
+      <div class="karolar">
+        {YIYECEK.filter(([, u]) => u.reyon === reyon).map(([id, u]) => (
+          <button
+            key={id}
+            type="button"
+            class="karo"
+            aria-pressed={secili.includes(id)}
+            onClick={() =>
+              setSecili((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]))
+            }
+          >
+            <Cizim urun={id} />
+            <b>{u.ad}</b>
+          </button>
+        ))}
+      </div>
+    </Pencere>
+  );
+}
