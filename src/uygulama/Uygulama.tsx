@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { yenebilir } from '../lib/istemem';
+import { adresCoz, adresYap } from '../lib/adres';
+import { GUNLER, haftaninGunu } from '../lib/program';
 import { yol } from '../lib/yol';
 import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
@@ -10,12 +12,13 @@ import '../stil/mutfak.css';
 import '../stil/program.css';
 import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
-import Bugun from './Bugun';
+import Bugun, { TakviyeSayfasi } from './Bugun';
 import Diyet from './Diyet';
 import Ekle from './Ekle';
 import Gelisim from './Gelisim';
-import Mutfak from './Mutfak';
-import Ogunler from './Ogunler';
+import BunuYap from './BunuYap';
+import Mutfak, { MUTFAK_YERLERI, MutfakYeri } from './Mutfak';
+import Ogunler, { OgunSayfasi } from './Ogunler';
 import Spor from './Spor';
 import Takviye from './Takviye';
 import Tarifler from './Tarifler';
@@ -67,6 +70,12 @@ const ALT_EKRANLAR = {
   ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'bugun' },
   diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler', menu: 'ogunler' },
   gelisim: { ad: 'Gelişim', ozet: 'Haftan, ölçülerin ve ağırlıkların', menu: 'spor' },
+  /** Bugünün tek işi; detay: "ogun:Öğle" ya da "takviye:Sabah". */
+  is: { ad: 'Bugün', ozet: 'Yaptığını işaretle', menu: 'bugun' },
+  /** Bir günün tek öğünü; detay: "5/Öğle". */
+  ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' },
+  yer: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir', menu: 'mutfak' },
+  oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' },
   tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
   alisveris: {
     ad: 'Alışveriş',
@@ -83,17 +92,18 @@ const gunAdi = (tarih: string) =>
     month: 'long',
   });
 
-function adresten(): Ekran | AltEkran {
-  const ad = location.hash.slice(1);
-  if (ad.startsWith('tarif-')) return 'tarifler';
-  if (Object.hasOwn(ALT_EKRANLAR, ad)) return ad as AltEkran;
-  return Object.hasOwn(EKRANLAR, ad) ? (ad as Ekran) : 'bugun';
+function adresten(): { ekran: Ekran | AltEkran; detay: string } {
+  const { ekran, detay } = adresCoz(location.hash);
+  if (ekran.startsWith('tarif-')) return { ekran: 'tarifler', detay: '' };
+  if (Object.hasOwn(ALT_EKRANLAR, ekran)) return { ekran: ekran as AltEkran, detay };
+  return { ekran: Object.hasOwn(EKRANLAR, ekran) ? (ekran as Ekran) : 'bugun', detay };
 }
 const acikTarif = () =>
   location.hash.startsWith('#tarif-') ? location.hash.slice('#tarif-'.length) : null;
 
 export default function Uygulama() {
-  const [ekran, setEkran] = useState(adresten);
+  const [{ ekran, detay }, setAdres] = useState(adresten);
+  const [tarifGeri, setTarifGeri] = useState('#tarifler');
   const [tarif, setTarif] = useState(acikTarif);
   const [site, setSite] = useState<UygulamaTarifi[] | null>(null);
   const [durum, setDurum] = useState(ilkDurum);
@@ -147,12 +157,14 @@ export default function Uygulama() {
   const stokYaz = (yeni: Parti[], metin?: string) => degistir({ ...durum, stok: yeni }, metin);
 
   useEffect(() => {
-    const degisti = () => {
+    const degisti = (e: HashChangeEvent) => {
       const yeni = adresten();
+      const once = new URL(e.oldURL).hash;
+      if (acikTarif() !== null && !once.startsWith('#tarif-')) setTarifGeri(once || '#tarifler');
       setTarif(acikTarif());
       // Tarif penceresi açılıp kapanınca liste yerinde kalsın.
-      setEkran((eski) => {
-        if (eski !== yeni) window.scrollTo(0, 0);
+      setAdres((eski) => {
+        if (eski.ekran !== yeni.ekran) window.scrollTo(0, 0);
         return yeni;
       });
     };
@@ -174,7 +186,23 @@ export default function Uygulama() {
 
   const bilgi: { ad: string; ozet: string; menu?: Ekran } = { ...EKRANLAR, ...ALT_EKRANLAR }[ekran];
   const menu = (bilgi.menu ?? ekran) as Ekran;
-  const baslik = bilgi.ad;
+  const [tur = '', ...kalan] = detay.split(ekran === 'is' ? ':' : '/');
+  // "is" ve "ogun" sayfasında açılan öğünün ya da takviye zamanının adı.
+  const detayAdi = kalan.join(ekran === 'is' ? ':' : '/');
+  const gun = ekran === 'is' ? haftaninGunu(bugun) : Number(tur);
+  const baslik =
+    (ekran === 'is' || ekran === 'ogun'
+      ? detayAdi
+      : ekran === 'yer'
+        ? MUTFAK_YERLERI[detay]
+        : '') || bilgi.ad;
+  const ozet =
+    ekran === 'bugun' || ekran === 'is'
+      ? gunAdi(bugun)
+      : ekran === 'ogun'
+        ? (GUNLER[gun] ?? '')
+        : bilgi.ozet;
+  const geri = ekran === 'ogun' ? adresYap('ogunler', tur) : `#${menu}`;
   useEffect(() => {
     document.title = `${baslik} | life-app`;
   }, [baslik]);
@@ -183,7 +211,7 @@ export default function Uygulama() {
     <div class="sayfa">
       <header class="ust">
         {menu !== ekran && (
-          <a class="geri" href={`#${menu}`}>
+          <a class="geri" href={geri}>
             ‹ {EKRANLAR[menu].ad}
           </a>
         )}
@@ -195,18 +223,26 @@ export default function Uygulama() {
             </a>
           )}
         </div>
-        <p class="soluk">{ekran === 'bugun' ? gunAdi(bugun) : bilgi.ozet}</p>
+        <p class="soluk">{ozet}</p>
       </header>
       <main class="icerik">
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
-        {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} />}
+        {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} detay={detay} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
-        {ekran === 'mutfak' && <Mutfak {...ortak} sec={setSecili} ekle={() => setEkleAcik(true)} />}
-        {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} hepsi={site} acik={tarif} />}
+        {((ekran === 'is' && tur === 'ogun') || ekran === 'ogun') && (
+          <OgunSayfasi {...ortak} site={oneri} gun={gun} ad={detayAdi} geri={geri} />
+        )}
+        {ekran === 'is' && tur !== 'ogun' && <TakviyeSayfasi {...ortak} ad={detayAdi} />}
+        {ekran === 'mutfak' && <Mutfak {...ortak} ekle={() => setEkleAcik(true)} />}
+        {ekran === 'yer' && (
+          <MutfakYeri {...ortak} yer={detay} sec={setSecili} ekle={() => setEkleAcik(true)} />
+        )}
+        {ekran === 'oneri' && <BunuYap {...ortak} site={oneri} hepsi={site} />}
+        {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} acik={tarif} geri={tarifGeri} />}
         {ekran === 'alisveris' && <Alisveris {...ortak} />}
       </main>
       {ekleAcik && <Ekle {...ortak} kapat={() => setEkleAcik(false)} />}
