@@ -1,3 +1,4 @@
+import { bulut, bulutaBildir } from './otoKayit';
 import { useEffect, useState } from 'preact/hooks';
 import { yenebilir } from '../lib/istemem';
 import { adresCoz, adresYap } from '../lib/adres';
@@ -147,8 +148,13 @@ export default function Uygulama() {
       gunTazele();
       void surumBak();
     };
+    // Uygulamadan çıkarken bekleyen bulut kaydı hemen gönderilir.
+    const cikis = () => {
+      if (document.visibilityState === 'hidden') void bulut.simdiGonder();
+    };
     window.addEventListener('storage', tazele);
     document.addEventListener('visibilitychange', donus);
+    document.addEventListener('visibilitychange', cikis);
     window.addEventListener('pageshow', donus);
     // Açık duran ekran da gece yarısı yeni güne geçsin.
     const saat = setInterval(gunTazele, 60_000);
@@ -157,6 +163,7 @@ export default function Uygulama() {
       window.removeEventListener('storage', tazele);
       window.removeEventListener('pageshow', donus);
       document.removeEventListener('visibilitychange', donus);
+      document.removeEventListener('visibilitychange', cikis);
     };
   }, []);
 
@@ -180,6 +187,7 @@ export default function Uygulama() {
     }
     setBildirim(metin ? { metin, onceki: durum } : null);
     setDurum(yeni);
+    bulutaBildir(yeni);
     return true;
   }
 
