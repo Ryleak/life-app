@@ -18,6 +18,7 @@ import { MakroSatiri } from './Ogunler';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
+import Yemediklerim from './Yemediklerim';
 
 const PLAN_GUN = 3;
 
@@ -31,8 +32,11 @@ const bilgi = (t: UygulamaTarifi) =>
     .filter(Boolean)
     .join(', ');
 
-export default function BunuYap(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
+export default function BunuYap(
+  p: EkranOzellik & { site: UygulamaTarifi[] | null; hepsi: UygulamaTarifi[] | null },
+) {
   const { durum, bugun, degistir, site } = p;
+  const [istememAcik, setIstememAcik] = useState(false);
   const [planAcik, setPlanAcik] = useState(false);
   if (site === null) return <p class="soluk">Yemek seçiliyor…</p>;
 
@@ -41,6 +45,7 @@ export default function BunuYap(p: EkranOzellik & { site: UygulamaTarifi[] | nul
   const oneri = yemekOnerileri(durum, site, bugun);
   const t = secilen ?? oneri[0]?.tarif;
   const alet = durum.yemek?.alet;
+  const istemem = (durum.istemem?.gruplar?.length ?? 0) + (durum.istemem?.urunler?.length ?? 0);
   const eksik = t ? stoktanDus(durum.stok ?? [], t.malzemeler, bugun).eksik : [];
 
   return (
@@ -65,7 +70,7 @@ export default function BunuYap(p: EkranOzellik & { site: UygulamaTarifi[] | nul
             )}
           </>
         )}
-        {!t && <p>Bu pişirme şekline uyan yemek yok.</p>}
+        {!t && <p>Seçimlerine uyan yemek yok. Pişirme şeklini ya da yemediklerini değiştir.</p>}
         {t && !secilen && (
           <>
             <button
@@ -155,9 +160,13 @@ export default function BunuYap(p: EkranOzellik & { site: UygulamaTarifi[] | nul
             <button type="button" class="dugme sade" onClick={() => setPlanAcik(true)}>
               {PLAN_GUN} günün yemeğini seç
             </button>
+            <button type="button" class="dugme sade" onClick={() => setIstememAcik(true)}>
+              Yemediklerim{istemem > 0 && ` (${istemem})`}
+            </button>
           </>
         )}
       </section>
+      {istememAcik && <Yemediklerim {...p} site={p.hepsi} kapat={() => setIstememAcik(false)} />}
       {planAcik && <PlanPenceresi {...p} oneri={oneri} kapat={() => setPlanAcik(false)} />}
     </>
   );

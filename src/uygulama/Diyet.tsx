@@ -22,6 +22,7 @@ import type { Makro } from '../lib/program';
 import Cizim from './Cizim';
 import { MakroSatiri } from './Ogunler';
 import type { EkranOzellik } from './ortak';
+import { yasakli } from '../lib/istemem';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
 
@@ -45,7 +46,9 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
   const hedef = profil ? gunlukHedef(profil) : null;
   const ogun = profil && hedef?.makro ? ogunBasina(hedef.makro, profil.ogun) : null;
 
-  const oneri = tabaklar(yalniz, ogun ?? GENEL_OGUN, 3, ozel);
+  const yasak = yasakli(durum.istemem);
+  const yenenler = yalniz.filter((id) => !yasak.has(id));
+  const oneri = tabaklar(yenenler, ogun ?? GENEL_OGUN, 3, ozel);
   const tarifler = [...(durum.tarifler ?? []).map(kendiTarifi), ...(site ?? [])]
     .map((t) => ({ t, yok: listeDisi(t, yalniz) }))
     .filter(({ yok }) => yok.length <= 1)

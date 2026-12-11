@@ -1,5 +1,6 @@
 import { Fragment } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import { yenebilir } from '../lib/istemem';
 import { yol } from '../lib/yol';
 import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
@@ -148,6 +149,8 @@ export default function Uygulama() {
     return true;
   }
 
+  // Yenmeyen malzemesi olan tarif hiçbir ekranda önerilmez.
+  const oneri = site && yenebilir(site, durum.istemem);
   const ortak = { durum, bugun, degistir };
   const stok = durum.stok ?? [];
   const stokYaz = (yeni: Parti[], metin?: string) => degistir({ ...durum, stok: yeni }, metin);
@@ -210,14 +213,14 @@ export default function Uygulama() {
             ))}
           </nav>
         )}
-        {ekran === 'diyet' && <Diyet {...ortak} site={site} />}
-        {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
-        {ekran === 'bugun' && <Bugun {...ortak} site={site} sec={setSecili} />}
+        {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
+        {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
+        {ekran === 'bugun' && <Bugun {...ortak} site={oneri} hepsi={site} sec={setSecili} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}
-        {ekran === 'tarifler' && <Tarifler {...ortak} site={site} acik={tarif} />}
+        {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} acik={tarif} />}
         {ekran === 'alisveris' && <Alisveris {...ortak} />}
         {ekran === 'bugun' && (
           <a class="dugme ikincil" href="#ayarlar">
