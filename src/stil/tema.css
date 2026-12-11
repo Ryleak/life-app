@@ -1,4 +1,17 @@
 :root {
+  /* Yazı ölçeği: başka boy kullanılmaz. */
+  --y-xs: 12px;
+  --y-s: 13px;
+  --y-m: 14px;
+  --y-govde: 15px;
+  --y-l: 16px;
+  --y-xl: 20px;
+  --y-xxl: 26px;
+  /* Boşluk ve köşe ölçüleri. */
+  --kenar: 16px;
+  --ic: 14px;
+  --ara: 10px;
+  --kose: 20px;
   --bg: #dfebef;
   --yuz: #fff;
   --yuz2: #e6f0f3;
@@ -35,8 +48,10 @@ body {
   background: var(--bg);
   color: var(--yazi);
   font:
-    16px/1.45 'Bricolage Grotesque Variable',
+    var(--y-govde)/1.4 -apple-system,
     system-ui,
+    'Segoe UI',
+    Roboto,
     sans-serif;
 }
 button,
@@ -50,6 +65,12 @@ button {
   cursor: pointer;
   touch-action: manipulation;
 }
+/* 16 pikselin altında iPhone, alana dokununca ekranı yakınlaştırır. */
+input,
+select,
+textarea {
+  font-size: var(--y-l);
+}
 a {
   color: inherit;
 }
@@ -58,13 +79,14 @@ a {
   outline-offset: 2px;
 }
 h1 {
-  font-size: 32px;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: var(--y-xxl);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 800;
 }
 h2 {
-  font-size: 19px;
+  font-size: var(--y-l);
   line-height: 1.2;
 }
 .soluk {
@@ -87,8 +109,8 @@ h2 {
     linear-gradient(#ffffff12 50%, transparent 50%);
   background-size: 44px 44px;
   color: var(--sahne-yazi);
-  padding: calc(30px + env(safe-area-inset-top)) 20px 28px;
-  border-radius: 0 0 36px 36px;
+  padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+  border-radius: 0 0 24px 24px;
 }
 .ust a {
   display: inline-block;
@@ -99,22 +121,23 @@ h2 {
   margin-top: 6px;
 }
 .icerik {
-  padding: 22px 20px;
+  padding: 14px var(--kenar);
   display: grid;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ara);
 }
 .kutu {
   background: var(--yuz);
-  border-radius: 26px;
-  padding: 20px;
+  border-radius: var(--kose);
+  padding: var(--ic);
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .dugme {
   display: grid;
   place-items: center;
-  min-height: 50px;
-  padding: 0 20px;
+  min-height: 46px;
+  padding: 0 16px;
   border-radius: 16px;
   background: var(--ana);
   color: var(--ana-ust);
@@ -163,12 +186,12 @@ h2 {
 }
 .menu a,
 .menu button {
-  min-height: 56px;
+  min-height: 48px;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: 3px;
-  font-size: 13px;
+  font-size: var(--y-xs);
   color: var(--soluk);
   text-decoration: none;
 }
@@ -231,8 +254,9 @@ h2 {
   gap: 8px;
 }
 .cip {
-  min-height: 46px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--y-m);
   border-radius: 14px;
   background: var(--yuz2);
   display: flex;

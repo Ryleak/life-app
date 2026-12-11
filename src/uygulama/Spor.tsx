@@ -112,7 +112,15 @@ export default function Spor(p: EkranOzellik) {
 
   return (
     <>
-      <GunSec secili={gun} bugunku={bugunku} sec={setGun} />
+      <GunSec
+        secili={gun}
+        bugunku={bugunku}
+        sec={setGun}
+        etiket={(g) => {
+          const x = sporOku(durum.program?.spor?.[g] ?? '');
+          return x.ad || (x.hareketler.length > 0 ? `${x.hareketler.length} hareket` : 'Dinlenme');
+        }}
+      />
       <section class="spor-ust">
         <div>
           <p>{buGun ? 'Bugün' : GUNLER[gun]}</p>
@@ -126,20 +134,30 @@ export default function Spor(p: EkranOzellik) {
         <Beden bolgeler={bolgeBul(a)} />
         {toplam > 0 && <Halter oran={biten / toplam} />}
       </section>
-      {a.hareketler.map((h) => {
+      {a.hareketler.map((h, sira) => {
         const n = yapilan(h);
         const kg = kayit.kg?.[h.anahtar] ?? sonKg(durum, h.anahtar, bugun) ?? h.kg ?? 0;
         const agirlikli = h.adlar.length === 1 && /tekrar|kadar/.test(h.adlar[0]?.hedef ?? '');
         return (
-          <section key={h.anahtar} class={`kutu ${n === h.set ? 'bitti' : ''}`}>
-            {h.adlar.length > 1 && <p class="soluk">Süperset</p>}
+          <section key={h.anahtar} class={`kutu hareket ${n === h.set ? 'bitti' : ''}`}>
+            <p class="soluk">
+              {sira + 1}. hareket{h.adlar.length > 1 && ', süperset'}
+            </p>
             {h.adlar.map((x) => (
               <div key={x.ad}>
                 <h2>{x.ad}</h2>
-                {x.hedef && <p class="soluk">{x.hedef}</p>}
+                {x.hedef && h.adlar.length > 1 && <p class="soluk">{x.hedef}</p>}
               </div>
             ))}
-            {h.dinlenme > 0 && <p class="soluk">{h.dinlenme} sn dinlenme</p>}
+            <p class="soluk">
+              {[
+                `${h.set} set`,
+                h.adlar.length === 1 && h.adlar[0]?.hedef,
+                h.dinlenme > 0 && `${h.dinlenme} sn dinlenme`,
+              ]
+                .filter(Boolean)
+                .join(', ')}
+            </p>
             {buGun && (
               <div class="setler">
                 {Array.from({ length: h.set }, (_, i) => (

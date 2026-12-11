@@ -37,6 +37,12 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 - Her iç bağlantı `yol()` ile yazılır (site alt klasörde yayımlanır).
 - Renkler yalnız `src/stil/tema.css` değişkenlerinden gelir; açık ve koyu tema birlikte sınanır.
 - Hiçbir öğe başka bir öğenin ya da içeriğin üstüne binmez: yüzen düğme, yüzen bildirim ve taşan alan yasaktır. Sabit kalması gereken şey alt çubuğun (`.alt`) ya da pencerenin opak başlık ve alt çubuğunun (`.alt-cubuk`) içine, akışta yer kaplayarak konur. Her ekran 320 ve 375 px genişlikte sınanır; iPhone Safari’nin yerel form alanları dahil.
+- **Ekran standardı (bütün ekranlar, yeni yazılanlar dahil):** sıkı ve telefona göre.
+  - Yazı sistem fontuyladır, yalnız `h1` Bricolage Grotesque. Boy yalnız `tema.css` ölçeğinden gelir (`--y-xs` … `--y-xxl`); CSS'e piksel boy yazılmaz, `stil.test.ts` durdurur. Form alanı en az 16 px (iPhone yakınlaştırmasın).
+  - Kenar boşluğu `--kenar`, kutu içi `--ic`, kutular arası `--ara`, köşe `--kose`. İlk ekranda asıl iş ve ana düğme, kaydırmadan görünür.
+  - Gün seçimi her yerde `GunSec` hafta şerididir: kartta gün adı ve o gün ne olduğu yazar.
+  - Alt ekranlar üstte `.sekme`; tarifler iki sütunlu `.izgara`; kayıt ve seçim alttan açılan `Pencere`, ana düğmesi `.alt-cubuk`ta.
+  - Sayısal özet `.makrolar` kutucukları; zaman içindeki değişim `Gelişim` ekranındadır.
 - Dokunma alanı en az 44 px, kontrast WCAG AA. Sık yapılan iş en çok iki dokunuş.
 - Commit: `faz-N: kısa açıklama`.
 - Faz bitti: `pnpm check` yeşil, tarayıcıda iki temada gezildi, PLAN kutuları işaretli, onay alındı.
