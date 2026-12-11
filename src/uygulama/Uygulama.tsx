@@ -258,7 +258,10 @@ export default function Uygulama() {
       <header class="ust">
         {menu !== ekran && (
           <a class="geri" href={geri}>
-            ‹ {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Ne pişireyim?' : EKRANLAR[menu].ad}
+            <span class="ok" aria-hidden="true">
+              ‹
+            </span>
+            {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Ne pişireyim?' : EKRANLAR[menu].ad}
           </a>
         )}
         <div class="ust-satir">
