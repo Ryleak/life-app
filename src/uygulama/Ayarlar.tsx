@@ -42,6 +42,9 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
 
   function temaSec(yeni: Tema) {
     document.documentElement.dataset['tema'] = yeni;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--bg').trim());
     localStorage.setItem('life-app:tema', yeni);
     setTema(yeni);
   }
