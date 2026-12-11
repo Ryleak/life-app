@@ -2,11 +2,21 @@ import { useState } from 'preact/hooks';
 import { gunKaydi, takviyeIsaretle } from '../lib/gunluk';
 import { elleDegistir, sepetAnahtari } from '../lib/alisveris';
 import { duzle } from '../lib/katalog';
-import { haftaninGunu, takviyeAdi, takviyeOku, type TakviyeZamani } from '../lib/program';
 import {
+  haftaninGunu,
+  takviyeAdi,
+  takviyeDozu,
+  takviyeOku,
+  type TakviyeBirimi,
+  type TakviyeZamani,
+} from '../lib/program';
+import {
+  alimYaz,
   BITIYOR_GUN,
+  birimYaz,
   dozYaz,
   kutuEkle,
+  TAKVIYE_BIRIMLERI,
   takviyeIhtiyaci,
   takviyeRafi,
   type Takviye as Kayit,
@@ -19,7 +29,9 @@ import ProgramDuzenle from './ProgramDuzenle';
 const RENKLER = ['#7a5bb8', '#d58f12', '#d9702f', '#3f6fb5', '#4b9154', '#b93a2a', '#0b6673'];
 const renk = (ad: string) =>
   RENKLER[[...duzle(ad)].reduce((t, c) => t + c.charCodeAt(0), 0) % RENKLER.length] ?? '#0b6673';
-const tozMu = (yazi: string) => /\d\s*(g|gr|servis|ölçek)(?!\p{L})/iu.test(yazi);
+const tozMu = (yazi: string) =>
+  takviyeDozu(yazi)?.birim === 'g' || /\d\s*(servis|ölçek)(?!\p{L})/iu.test(yazi);
+const sayi = (n: number) => n.toLocaleString('tr', { maximumFractionDigits: 1 });
 
 function Hap({ yazi }: { yazi: string }) {
   const r = renk(takviyeAdi(yazi));
@@ -124,11 +136,11 @@ export default function Takviye(p: EkranOzellik) {
                 return (
                   <button key={k} type="button" class="urun" onClick={() => setSecili(k)}>
                     <span class="ust2">
-                      <Sise ad={x.ad} toz={tozMu(x.yazi)} />
+                      <Sise ad={x.ad} toz={x.birim !== 'adet'} />
                     </span>
                     <b>{x.ad}</b>
                     {gun === null ? (
-                      <small>Dozunu gir</small>
+                      <small>Kalanı gir</small>
                     ) : (
                       <span
                         class={`skt ${gun <= 3 ? 'gecti' : gun <= BITIYOR_GUN ? 'yakin' : 'iyi'}`}
@@ -182,33 +194,61 @@ function TakviyePenceresi({
     (x) => sepetAnahtari(x) === sepetAnahtari(ihtiyac),
   );
   const azaldi = t.gun !== null && t.gun <= BITIYOR_GUN;
+  const b = TAKVIYE_BIRIMLERI[t.birim];
   return (
     <Pencere baslik={t.ad} kapat={kapat}>
+      <p class="soluk">Nasıl alıyorsun?</p>
+      <div class="cipler">
+        {(Object.keys(TAKVIYE_BIRIMLERI) as TakviyeBirimi[]).map((x) => (
+          <button
+            key={x}
+            type="button"
+            class="cip"
+            aria-pressed={x === t.birim}
+            onClick={() => {
+              if (x !== t.birim)
+                degistir(birimYaz(durum, k, x), `${t.ad}: ${TAKVIYE_BIRIMLERI[x].ad}.`);
+            }}
+          >
+            {TAKVIYE_BIRIMLERI[x].ad}
+          </button>
+        ))}
+      </div>
+      <p class="soluk">Her alımda</p>
+      <MiktarGirdi
+        ad={`${t.ad} alımı`}
+        miktar={t.alim}
+        birim={b.kisa}
+        adim={t.birim === 'adet' ? 1 : 5}
+        yap={(n) => degistir(alimYaz(durum, k, n))}
+      />
       <p class="soluk">
-        {t.doz === null
-          ? 'Elindeki dozu yaz; her "Aldım" bir doz düşsün.'
-          : `Elindeki doz. ${t.gun ?? 0} gün yeter.`}
+        Günde {t.kez} kez, toplam {sayi(t.gunluk)} {b.kisa}. Her "Aldım" {sayi(t.alim)} {b.kisa}{' '}
+        düşer.
+      </p>
+      <p class="soluk">
+        {t.doz === null ? 'Elinde kalan' : `Elinde kalan: ${t.gun ?? 0} gün yeter.`}
       </p>
       <MiktarGirdi
         ad={t.ad}
         miktar={t.doz ?? 0}
-        birim="doz"
-        adim={1}
+        birim={b.kisa}
+        adim={b.adim}
         yap={(n) => degistir(dozYaz(durum, k, n))}
       />
-      <p class="soluk">Bir kutudan çıkan doz</p>
+      <p class="soluk">Bir kutuda</p>
       <MiktarGirdi
         ad={`${t.ad} kutusu`}
         miktar={t.kutu ?? 0}
-        birim="doz"
-        adim={10}
+        birim={b.kisa}
+        adim={t.birim === 'adet' ? 10 : 50}
         yap={(n) =>
-          degistir({ ...durum, takviyeKutu: { ...durum.takviyeKutu, [k]: Math.floor(n) } })
+          degistir({ ...durum, takviyeKutu: { ...durum.takviyeKutu, [k]: Math.max(0, n) } })
         }
       />
       {t.kutu ? (
         <button type="button" class="dugme" onClick={() => degistir(kutuEkle(durum, k))}>
-          Yeni kutu aldım (+{t.kutu})
+          Yeni kutu aldım (+{sayi(t.kutu)} {b.kisa})
         </button>
       ) : null}
       {azaldi && !listede ? (

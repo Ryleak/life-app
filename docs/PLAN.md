@@ -22,6 +22,7 @@
 - [x] Antrenman programı ekleme, sırasını ve setini değiştirme
 - [x] Set işaretleme, dinlenme sayacı, ağırlık kaydı
 - [x] Takviye planı ve hap kutusu
+- [x] Takviyede birim (hap, gram, ml) ve alım miktarı; "Aldım" kalandan o kadar düşer
 - [x] Programı metinden yapıştırarak ekleme
 
 ## Faz 3: Alışveriş

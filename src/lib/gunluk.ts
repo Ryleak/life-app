@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import type { Durum } from './depo';
-import { haftaninGunu, ogunOku, takviyeAdi, type Kalem, type Ogun } from './program';
-import { duzle } from './katalog';
+import { haftaninGunu, ogunOku, type Kalem, type Ogun } from './program';
 import { partiSemasi, yeterMi, type Parti } from './stok';
+import { alimMiktari, takviyeAnahtari } from './takviye';
 
 /** Bir günde yapılanlar. */
 export const gunKaydiSemasi = z.looseObject({
@@ -62,15 +62,16 @@ export function sonKg(d: Durum, anahtar: string, tarih: string): number | null {
   return null;
 }
 
-/** Takviye zamanını işaretler ya da geri alır; sayılan stoğu bir doz oynatır. */
+/** Takviye zamanını işaretler ya da geri alır; sayılan stoktan bir alım düşer ya da geri konur. */
 export function takviyeIsaretle(d: Durum, tarih: string, zaman: string, icerik: string[]): Durum {
   const alinan = gunKaydi(d, tarih).takviye ?? [];
   const geri = alinan.includes(zaman);
   const stok = { ...d.takviyeStok };
   for (const x of icerik) {
-    const k = duzle(takviyeAdi(x));
+    const k = takviyeAnahtari(x);
     const var_ = stok[k];
-    if (var_ !== undefined) stok[k] = Math.max(0, var_ + (geri ? 1 : -1));
+    const n = alimMiktari(d, x);
+    if (var_ !== undefined) stok[k] = Math.max(0, Math.round((var_ + (geri ? n : -n)) * 10) / 10);
   }
   return gunYaz({ ...d, takviyeStok: stok }, tarih, {
     takviye: geri ? alinan.filter((z) => z !== zaman) : [...alinan, zaman],
