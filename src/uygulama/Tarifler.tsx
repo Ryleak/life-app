@@ -14,6 +14,8 @@ import {
 import { pisir } from '../lib/bunuYap';
 import { OGUN_TURLERI, type OgunTuru } from '../lib/tarif';
 import type { EkranOzellik } from './ortak';
+import BunuYap from './BunuYap';
+import { Bolum } from './Mutfak';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
 
@@ -28,7 +30,11 @@ type Suzgec = keyof typeof SUZGECLER;
 const SAYFA = 20;
 
 export default function Tarifler(
-  p: EkranOzellik & { site: UygulamaTarifi[] | null; acik: string | null },
+  p: EkranOzellik & {
+    site: UygulamaTarifi[] | null;
+    hepsi: UygulamaTarifi[] | null;
+    acik: string | null;
+  },
 ) {
   const { durum, bugun, degistir, site, acik } = p;
   const [suzgec, setSuzgec] = useState<Suzgec>('hizli');
@@ -72,6 +78,9 @@ export default function Tarifler(
 
   return (
     <>
+      <Bolum ad="Bana bir yemek öner" ozet="Evdekilere ve aletine göre tek öneri">
+        <BunuYap durum={durum} bugun={bugun} degistir={degistir} site={site} hepsi={p.hepsi} />
+      </Bolum>
       <label class="alan">
         Yemek ya da malzeme ara
         <input
