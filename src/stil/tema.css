@@ -261,12 +261,27 @@ a.cip {
 
 /* Üst başlık: geri bağlantısı ve sağda küçük düğme. */
 .ust .geri {
-  font-size: var(--y-m);
-  font-weight: 600;
-  color: var(--sahne-soluk);
-  text-decoration: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 44px;
-  padding: 10px 0 4px;
+  margin: 0 0 8px;
+  padding: 0 16px 0 10px;
+  border-radius: 14px;
+  background: #ffffff24;
+  border: 1.5px solid #ffffff3d;
+  color: var(--sahne-yazi);
+  font-size: var(--y-m);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ust .geri:active {
+  background: #ffffff3d;
+}
+.ust .geri .ok {
+  font-size: var(--y-xl);
+  line-height: 1;
 }
 .ust-satir {
   display: flex;

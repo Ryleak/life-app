@@ -639,3 +639,9 @@ html:has(.pencere[open]) {
 .mutfak > .duvar {
   margin: 0;
 }
+
+/* Diyet: elle hedef formu sayfanın içinde açılır. */
+.elle-form {
+  display: grid;
+  gap: 12px;
+}

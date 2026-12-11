@@ -59,7 +59,7 @@ describe('ayristir', () => {
   });
 
   it('katalogda olmayanı yazıldığı gibi alır', () => {
-    expect(tek('3 paket cips')).toMatchObject({ urun: null, ad: 'Cips', miktar: 3, sorun: null });
+    expect(tek('3 paket pil')).toMatchObject({ urun: null, ad: 'Pil', miktar: 3, sorun: null });
   });
 
   it('belirsizi tahmin etmez, seçilince miktarı ve tarihi korur', () => {
