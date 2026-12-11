@@ -6,6 +6,7 @@ import { tarifAra, type UygulamaTarifi } from './oneri';
 import type { Kalem, Makro, Ogun } from './program';
 import type { Ihtiyac, Parti } from './stok';
 import type { Alet, OgunTuru } from './tarif';
+import { urunler } from './katalog';
 
 export interface OgunYemegi {
   tarif: UygulamaTarifi;
@@ -61,6 +62,8 @@ export function ogunYemekleri(o: Ogun, tarifler: UygulamaTarifi[], adet = 5): Og
 export interface Pisirilecek extends OgunYemegi {
   /** Öğünün malzemeleriyle yapılıyor; değilse öğünün yerine geçer. */
   uyuyor: boolean;
+  /** Öğünün ana proteinini kullanıyor; programda olmayan en çok bir malzemesi var. */
+  eslesti: boolean;
   /** Bir kişilik. Öğünde olan malzemede programdaki miktar yazar. */
   malzemeler: Kalem[];
   makro: (ozel?: OzelBesin) => Makro;
@@ -80,14 +83,21 @@ const makroTopla = (l: Kalem[], ozel?: OzelBesin) =>
     ozel,
   );
 
-function hazirla(o: Ogun, y: OgunYemegi, uyuyor: boolean): Pisirilecek {
+function hazirla(o: Ogun, y: OgunYemegi, uyuyor: boolean, eslesti: boolean): Pisirilecek {
   const kisilik = birKisilik(y.tarif);
   if (!uyuyor)
-    return { ...y, uyuyor, malzemeler: kisilik, makro: (ozel) => makroTopla(kisilik, ozel) };
+    return {
+      ...y,
+      uyuyor,
+      eslesti,
+      malzemeler: kisilik,
+      makro: (ozel) => makroTopla(kisilik, ozel),
+    };
   const programdaki = o.satirlar.flatMap((s, i) => s[y.secim[i] ?? 0] ?? []);
   return {
     ...y,
     uyuyor,
+    eslesti,
     malzemeler: kisilik.map(
       (m) => programdaki.find((k) => k.urun !== null && k.urun === m.urun) ?? m,
     ),
@@ -106,6 +116,29 @@ export function pisirmeSekli(t: UygulamaTarifi): Alet | undefined {
   return /piş|kavur|kızar|ocak|kayna|sote|ızgara|tost|közle|demle|ısıt|mikrodalga|erit/.test(metin)
     ? undefined
     : 'ocaksiz';
+}
+
+// Programda olmayan tek malzemeye ancak öğünün dengesini bozmuyorsa göz yumulur.
+const MEYVE_VE_NISASTA = new Set([
+  'patates',
+  'tatli-patates',
+  'avokado',
+  'elma',
+  'muz',
+  'portakal',
+  'mandalina',
+  'armut',
+  'cilek',
+]);
+const DONUK_SEBZE = new Set(['karisik-sebze', 'bezelye', 'donuk-ispanak', 'edamame']);
+const AGIR_SOS = new Set(['mayonez', 'ketcap']);
+/** Sebze ya da hafif sos; yağ, et, peynir, nişasta değil. */
+export function hafifEk(urun: string | null): boolean {
+  if (urun === null) return false;
+  const reyon = urunler[urun]?.reyon;
+  if (reyon === 'Manav') return !MEYVE_VE_NISASTA.has(urun);
+  if (reyon === 'Sos ve baharat') return !AGIR_SOS.has(urun);
+  return DONUK_SEBZE.has(urun);
 }
 
 export const HIZLI_DK = 15;
@@ -138,7 +171,7 @@ const EN_AZ: Record<OgunTuru, number> = {
 export function yemekHazirla(o: Ogun, tarif: UygulamaTarifi): Pisirilecek {
   const [y] = ogunYemekleri(o, [tarif], 1);
   // Programda olmayan malzemesi varsa kalorisi ve stoku tarifin kendisinden hesaplanır.
-  return hazirla(o, y ?? { tarif, yok: [], secim: {} }, y?.yok.length === 0);
+  return hazirla(o, y ?? { tarif, yok: [], secim: {} }, y?.yok.length === 0, y !== undefined);
 }
 
 const AZAMI = 60;
@@ -161,8 +194,9 @@ function cesitli(l: Pisirilecek[]): Pisirilecek[] {
 }
 
 /**
- * Öğün için önerilecek yemekler; programa uyan, malzemesi evde olan, kolay ve proteinli önde.
- * Aramada bütün tariflere bakılır. `secili` her zaman listededir.
+ * Öğün için önerilecek yemekler: yalnız öğünün ana proteinini kullananlar (programda olmayan
+ * en çok bir malzemeyle); evde olan, kolay ve proteinli önde. Öğünde katalogdan ürün yoksa
+ * öğüne yakışan proteinli yemekler. Aramada bütün tariflere bakılır. `secili` her zaman listededir.
  */
 export function pisirilecekler(
   o: Ogun,
@@ -175,17 +209,18 @@ export function pisirilecekler(
 ): Pisirilecek[] {
   const araniyor = arama.trim() !== '';
   const turler = ogunTurleri(o);
+  const programli = o.satirlar.some((s) => s.some((k) => k.urun !== null));
   const l = tarifler
     .filter((t) => t.id === secili || suzgecten(t, suzgec))
     .filter((t) => tarifAra(t, arama))
     .map((t) => yemekHazirla(o, t))
     .filter(
-      ({ tarif: t, uyuyor, yok }) =>
+      ({ tarif: t, eslesti, yok }) =>
         araniyor ||
-        uyuyor ||
-        yok.length > 0 ||
         t.id === secili ||
-        (turler.includes(t.ogun) && tarifMakro(t).protein >= EN_AZ[t.ogun]),
+        (programli
+          ? eslesti && yok.every((m) => hafifEk(m.urun))
+          : turler.includes(t.ogun) && tarifMakro(t).protein >= EN_AZ[t.ogun]),
     )
     .map((x) => {
       const t = x.tarif;
@@ -206,7 +241,11 @@ export function pisirilecekler(
     .sort((a, b) => a.puan - b.puan)
     .map(({ x }) => x);
   if (araniyor) return l;
-  const ilk = cesitli(l).slice(0, AZAMI);
+  // Programla birebir uyanlar, bir sebzesi fazla olanlardan önce gelir.
+  const ilk = [...cesitli(l.filter((x) => x.uyuyor)), ...cesitli(l.filter((x) => !x.uyuyor))].slice(
+    0,
+    AZAMI,
+  );
   const s = l.find((x) => x.tarif.id === secili);
   return s && !ilk.includes(s) ? [s, ...ilk] : ilk;
 }
