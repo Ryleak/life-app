@@ -19,6 +19,7 @@ import Gelisim from './Gelisim';
 import BunuYap from './BunuYap';
 import Mutfak, { MUTFAK_YERLERI, MutfakYeri } from './Mutfak';
 import Ogunler, { OgunSayfasi } from './Ogunler';
+import Pisir from './Pisir';
 import Spor from './Spor';
 import Takviye from './Takviye';
 import Tarifler from './Tarifler';
@@ -74,6 +75,8 @@ const ALT_EKRANLAR = {
   is: { ad: 'Bugün', ozet: 'Yaptığını işaretle', menu: 'bugun' },
   /** Bir günün tek öğünü; detay: "5/Öğle". */
   ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' },
+  /** Öğüne yemek seçimi; detay: "Öğle". */
+  pisir: { ad: 'Ne pişireyim?', ozet: '', menu: 'bugun' },
   yer: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir', menu: 'mutfak' },
   oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' },
   tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
@@ -201,8 +204,15 @@ export default function Uygulama() {
       ? gunAdi(bugun)
       : ekran === 'ogun'
         ? (GUNLER[gun] ?? '')
-        : bilgi.ozet;
-  const geri = ekran === 'ogun' ? adresYap('ogunler', tur) : `#${menu}`;
+        : ekran === 'pisir'
+          ? detay
+          : bilgi.ozet;
+  const geri =
+    ekran === 'ogun'
+      ? adresYap('ogunler', tur)
+      : ekran === 'pisir'
+        ? adresYap('is', `ogun:${detay}`)
+        : `#${menu}`;
   useEffect(() => {
     document.title = `${baslik} | life-app`;
   }, [baslik]);
@@ -212,7 +222,7 @@ export default function Uygulama() {
       <header class="ust">
         {menu !== ekran && (
           <a class="geri" href={geri}>
-            ‹ {EKRANLAR[menu].ad}
+            ‹ {ekran === 'pisir' ? detay : EKRANLAR[menu].ad}
           </a>
         )}
         <div class="ust-satir">
@@ -241,6 +251,7 @@ export default function Uygulama() {
         {ekran === 'yer' && (
           <MutfakYeri {...ortak} yer={detay} sec={setSecili} ekle={() => setEkleAcik(true)} />
         )}
+        {ekran === 'pisir' && <Pisir key={detay} {...ortak} site={oneri} ad={detay} />}
         {ekran === 'oneri' && <BunuYap {...ortak} site={oneri} hepsi={site} />}
         {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} acik={tarif} geri={tarifGeri} />}
         {ekran === 'alisveris' && <Alisveris {...ortak} />}

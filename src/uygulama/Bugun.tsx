@@ -1,11 +1,12 @@
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
 import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
+import { ogunBesini } from '../lib/ogunYemek';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
 import type { UygulamaTarifi } from '../lib/oneri';
 import Kart, { Ok } from './Kart';
-import { disaridaYedim, isaretiKaldir, ogunMakrosu, tarifListesi, yedim } from './Ogunler';
+import { disaridaYedim, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
 import { antrenmanDurumu } from './Spor';
 import Tabak from './Tabak';
@@ -60,7 +61,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
 
   const bilgi = (x: Is): { ad: string; alt: string } => {
     if (x.tur === 'ogun') {
-      const m = ogunMakrosu(p, x.ogun, seciliKalemler(x.ogun, kayit));
+      const m = ogunBesini(x.ogun, durum, bugun);
       const yemek = tarifler.find((t) => t.id === kayit.yemek?.[x.ogun.ad]);
       return {
         ad: x.ogun.ad,

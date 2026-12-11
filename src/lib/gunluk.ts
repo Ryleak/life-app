@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Durum } from './depo';
+import { birimSemasi } from './katalog';
 import { haftaninGunu, ogunOku, type Kalem, type Ogun } from './program';
 import { partiSemasi, stogaGeriKoy, yeterMi, type Parti } from './stok';
 import { alimMiktari, takviyeAnahtari } from './takviye';
@@ -19,6 +20,20 @@ export const gunKaydiSemasi = z.looseObject({
   takviye: z.array(z.string()).optional(),
   /** Öğün → bugün pişirilecek tarif. */
   yemek: z.record(z.string(), z.string()).optional(),
+  /** Öğün → programdakinin yerine yenecekler; stoktan bunlar düşer. */
+  yerine: z
+    .record(
+      z.string(),
+      z.array(
+        z.looseObject({
+          urun: z.string().nullable(),
+          ad: z.string(),
+          birim: birimSemasi,
+          miktar: z.number(),
+        }),
+      ),
+    )
+    .optional(),
   /** "Başka öner" denen yemekler. */
   gecilen: z.array(z.string()).optional(),
 });
@@ -58,6 +73,8 @@ export const gununOgunleri = (d: Durum, gun: number): Ogun[] =>
 export const secimAnahtari = (ogun: string, satir: number) => `${ogun}|${satir}`;
 
 export function seciliKalemler(o: Ogun, kayit: GunKaydi): Kalem[] {
+  const yerine = kayit.yerine?.[o.ad];
+  if (yerine) return yerine.map((k) => ({ ...k, ham: '', adaylar: [] }));
   return o.satirlar.flatMap((s, i) => {
     const k = s[kayit.secim?.[secimAnahtari(o.ad, i)] ?? 0] ?? s[0];
     return k ? [k] : [];
