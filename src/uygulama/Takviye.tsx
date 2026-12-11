@@ -164,20 +164,21 @@ export default function Takviye(p: EkranOzellik) {
           )}
         </>
       )}
-      <button
-        type="button"
-        class={`dugme ${zamanlar.length > 0 ? 'ikincil' : ''}`}
-        onClick={() => setDuzenle(true)}
-      >
-        {zamanlar.length > 0 ? 'Takviye programını düzenle' : 'Takviyeleri yaz'}
-      </button>
-      {duzenle && (
+      {duzenle ? (
         <ProgramDuzenle
           {...p}
           tur="takviye"
           gun={haftaninGunu(p.bugun)}
           kapat={() => setDuzenle(false)}
         />
+      ) : (
+        <button
+          type="button"
+          class={`dugme ${zamanlar.length > 0 ? 'ikincil' : ''}`}
+          onClick={() => setDuzenle(true)}
+        >
+          {zamanlar.length > 0 ? 'Takviye programını düzenle' : 'Takviyeleri yaz'}
+        </button>
       )}
       {zamanlar.length > 0 && <Hatirlaticilar {...p} />}
     </>

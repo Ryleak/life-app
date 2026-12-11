@@ -65,11 +65,13 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
       <section class="kutu">
         <h2>Program</h2>
         <p class="soluk">Öğün, antrenman ve takviyeni tek seferde yapıştır.</p>
-        <button type="button" class="dugme" onClick={() => setYapistir(true)}>
-          Programı yapıştır
-        </button>
-        {yapistir && <ProgramYapistir {...p} kapat={() => setYapistir(false)} />}
+        {!yapistir && (
+          <button type="button" class="dugme" onClick={() => setYapistir(true)}>
+            Programı yapıştır
+          </button>
+        )}
       </section>
+      {yapistir && <ProgramYapistir {...p} kapat={() => setYapistir(false)} />}
       <section class="kutu">
         <h2>Tema</h2>
         <div class="ikili">
