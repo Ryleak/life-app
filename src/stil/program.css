@@ -280,28 +280,6 @@ a.spor-ust {
 .iyi {
   color: var(--iyi);
 }
-.sekme {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  background: var(--yuz);
-  border-radius: 18px;
-  padding: 4px;
-}
-.sekme a {
-  min-height: 46px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: var(--y-m);
-  color: var(--soluk);
-}
-.sekme [aria-current] {
-  background: var(--ana);
-  color: var(--ana-ust);
-}
 .kutu.tarif {
   display: flex;
   align-items: center;
@@ -407,28 +385,6 @@ details a {
 .kucuk-dugme:disabled {
   color: var(--soluk);
   cursor: default;
-}
-.kisayol {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.kisayol a {
-  min-height: 56px;
-  padding: 10px 6px;
-  border-radius: 18px;
-  background: var(--yuz);
-  display: grid;
-  align-content: center;
-  text-align: center;
-  text-decoration: none;
-}
-.kisayol b {
-  font-size: var(--y-s);
-}
-.kisayol small {
-  font-size: var(--y-xs);
-  color: var(--soluk);
 }
 .baglanti {
   display: flex;
@@ -650,4 +606,147 @@ details a {
 .olcum .al {
   flex: none;
   text-align: right;
+}
+
+/* Bugün: günün akışına dizilmiş, tik atılan liste. */
+.ilerleme {
+  display: grid;
+  gap: 6px;
+}
+.ilerleme p {
+  font-size: var(--y-m);
+  color: var(--soluk);
+}
+.ilerleme b {
+  font-size: var(--y-xl);
+  color: var(--yazi);
+}
+.cubuk {
+  width: 100%;
+  height: 8px;
+}
+.cubuk rect:first-child {
+  fill: var(--yuz2);
+}
+.cubuk rect:last-child {
+  fill: var(--ana);
+}
+.isler {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.is {
+  background: var(--yuz);
+  border-radius: var(--kose);
+  border-left: 5px solid var(--cizgi);
+}
+.is.ogun {
+  border-left-color: var(--ana);
+}
+.is.takviye {
+  border-left-color: var(--hardal);
+}
+.is.spor {
+  border-left-color: #7a5bb8;
+}
+.is.bitti {
+  background: var(--yuz2);
+}
+.is.bitti .is-ac b {
+  text-decoration: line-through;
+  color: var(--soluk);
+}
+.is-satir {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+}
+.tik {
+  width: 60px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tik svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--soluk);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tik[aria-pressed='true'] circle {
+  fill: var(--ana);
+  stroke: var(--ana);
+}
+.tik[aria-pressed='true'] path {
+  stroke: var(--ana-ust);
+  stroke-width: 2.6;
+}
+.is-ac {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--ic) 10px 0;
+  text-align: left;
+}
+.is-ac > span {
+  flex: 1;
+  min-width: 0;
+}
+.is-ac b,
+.is-ac small {
+  display: block;
+}
+.is-ac small {
+  font-size: var(--y-s);
+  color: var(--soluk);
+}
+.is-ic {
+  padding: 0 var(--ic) var(--ic);
+  display: grid;
+  gap: 8px;
+}
+.duz {
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Öğün kartında açılan yemek listesi. */
+.yemekler {
+  display: grid;
+  gap: 10px;
+  border-top: 1.5px dashed var(--cizgi);
+  padding-top: 10px;
+}
+.yemek {
+  display: grid;
+  gap: 8px;
+  background: var(--yuz2);
+  border-radius: 16px;
+  padding: 12px;
+}
+.yemek b,
+.yemek small {
+  display: block;
+}
+.yemek .dugme.ikincil,
+.is-ic .dugme.ikincil {
+  background: var(--yuz);
+}
+.is.bitti .is-ic .dugme.ikincil {
+  background: var(--yuz);
+}
+.urun[aria-expanded='true'] {
+  outline: 3px solid var(--ana);
+  outline-offset: -3px;
+  border-radius: 14px;
 }

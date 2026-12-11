@@ -46,3 +46,9 @@
 - [x] Boy, kilo ve hedefe göre kalori, protein, karbonhidrat, yağ; kaynakları ekranda
 - [x] "Sadece bunları yiyeceğim": işaretlenenlerle tabak ve tarif önerisi
 - [x] Öğüne göre yemek seçimi: tarif yapılışı verir, miktar ve kalori programdan gelir
+
+## Faz 7: Sade arayüz
+- [x] Alt menüde beş ayrı bölüm: Bugün, Öğün, Spor, Takviye, Mutfak; ortadaki Ekle ve iç sekmeler kalktı
+- [x] Bugün yalnız günün akışına dizilmiş, tik atılan yapılacaklar listesi; satır yerinde açılır
+- [x] "Ne pişireyim?" ve takviye ayarı pencere yerine yerinde açılır
+- [x] Mutfak bölümleri tek tek açılır; Alışveriş, Tarifler, Diyet, Gelişim ve Ayarlar geri bağlantılı alt sayfa

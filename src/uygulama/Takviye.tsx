@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { gunKaydi, takviyeIsaretle } from '../lib/gunluk';
 import { elleDegistir, sepetAnahtari } from '../lib/alisveris';
 import { duzle } from '../lib/katalog';
@@ -23,7 +23,6 @@ import {
 } from '../lib/takviye';
 import MiktarGirdi from './MiktarGirdi';
 import type { EkranOzellik } from './ortak';
-import Pencere from './Pencere';
 import ProgramDuzenle from './ProgramDuzenle';
 
 const RENKLER = ['#7a5bb8', '#d58f12', '#d9702f', '#3f6fb5', '#4b9154', '#b93a2a', '#0b6673'];
@@ -134,7 +133,13 @@ export default function Takviye(p: EkranOzellik) {
               {[...raf].map(([k, x]) => {
                 const { gun } = x;
                 return (
-                  <button key={k} type="button" class="urun" onClick={() => setSecili(k)}>
+                  <button
+                    key={k}
+                    type="button"
+                    class="urun"
+                    aria-expanded={secili === k}
+                    onClick={() => setSecili(secili === k ? null : k)}
+                  >
                     <span class="ust2">
                       <Sise ad={x.ad} toz={x.birim !== 'adet'} />
                     </span>
@@ -158,6 +163,9 @@ export default function Takviye(p: EkranOzellik) {
               ))}
             </div>
           </div>
+          {secili !== null && acik && (
+            <TakviyePenceresi {...p} k={secili} t={acik} kapat={() => setSecili(null)} />
+          )}
         </>
       )}
       <button
@@ -167,9 +175,6 @@ export default function Takviye(p: EkranOzellik) {
       >
         {zamanlar.length > 0 ? 'Takviye programını düzenle' : 'Takviyeleri yaz'}
       </button>
-      {secili !== null && acik && (
-        <TakviyePenceresi {...p} k={secili} t={acik} kapat={() => setSecili(null)} />
-      )}
       {duzenle && (
         <ProgramDuzenle
           {...p}
@@ -195,8 +200,18 @@ function TakviyePenceresi({
   );
   const azaldi = t.gun !== null && t.gun <= BITIYOR_GUN;
   const b = TAKVIYE_BIRIMLERI[t.birim];
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [k]);
   return (
-    <Pencere baslik={t.ad} kapat={kapat}>
+    <section ref={ref} class="kutu takviye-detay" aria-label={t.ad}>
+      <div class="satir">
+        <h2>{t.ad}</h2>
+        <button type="button" class="kucuk-dugme" onClick={kapat}>
+          Kapat
+        </button>
+      </div>
       <p class="soluk">Nasıl alıyorsun?</p>
       <div class="cipler">
         {(Object.keys(TAKVIYE_BIRIMLERI) as TakviyeBirimi[]).map((x) => (
@@ -262,6 +277,6 @@ function TakviyePenceresi({
           {listede ? 'Alışveriş listesinden çıkar' : 'Alışveriş listesine ekle'}
         </button>
       )}
-    </Pencere>
+    </section>
   );
 }

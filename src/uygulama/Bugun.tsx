@@ -1,174 +1,188 @@
-import { alisverisListesi } from '../lib/alisveris';
-import { eksikler, gunKaydi, seciliKalemler, siradakiOgun } from '../lib/gunluk';
-import { miktarYaz } from '../lib/katalog';
+import { useState } from 'preact/hooks';
+import { bugununIsleri, type Is } from '../lib/bugunListe';
+import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
-import { kalanGun } from '../lib/stok';
-import { sonYedek, yedekGecikti } from '../lib/yedekHatirlat';
 import type { UygulamaTarifi } from '../lib/oneri';
-import BunuYap from './BunuYap';
-import Cizim from './Cizim';
-import { MakroSatiri, yedim } from './Ogunler';
+import { OgunIcerik, ogunMakrosu, tarifListesi, yedim, yemeyiGeriAl } from './Ogunler';
 import type { EkranOzellik } from './ortak';
-import SktEtiket, { YAKIN_GUN } from './SktEtiket';
-import { antrenmanDurumu, Halter } from './Spor';
-import Tabak from './Tabak';
-import { HapGozu } from './Takviye';
+import { antrenmanDurumu } from './Spor';
 
-export default function Bugun(
-  p: EkranOzellik & {
-    sec: (idler: string[]) => void;
-    site: UygulamaTarifi[] | null;
-    hepsi: UygulamaTarifi[] | null;
-  },
-) {
-  const { durum, bugun, sec } = p;
-  const stok = durum.stok ?? [];
-  const kayit = gunKaydi(durum, bugun);
-  const tarihli = stok
-    .map((x) => ({ p: x, n: kalanGun(x, bugun) }))
-    .flatMap(({ p: x, n }) => (n === null ? [] : [{ p: x, n }]))
-    .sort((a, b) => a.n - b.n);
-  const gecen = tarihli.filter((x) => x.n < 0);
-  const yakin = tarihli.filter((x) => x.n >= 0 && x.n <= YAKIN_GUN);
-
-  const ogun = siradakiOgun(durum, bugun);
-  const kalemler = ogun ? seciliKalemler(ogun, kayit) : [];
-  const yok = eksikler(stok, kalemler, bugun);
-  const { a, toplam, biten } = antrenmanDurumu(durum, bugun);
-  const takviye = takviyeOku(durum.program?.takviye ?? '').find(
-    (z) => !kayit.takviye?.includes(z.ad),
-  );
-  const alinacak = alisverisListesi(durum, bugun).length;
-  const programVar = Boolean(
-    durum.program?.ogun?.[haftaninGunu(bugun)] || toplam > 0 || durum.program?.takviye,
-  );
-
-  const liste = (l: typeof tarihli) => (
-    <ul class="liste">
-      {l.map(({ p: x }) => (
-        <li key={x.id}>
-          <button type="button" class="satir" onClick={() => sec([x.id])}>
-            <Cizim urun={x.urun} oran={x.miktar / x.ilk} />
-            <span>
-              <b>{x.ad}</b>
-              <small>{miktarYaz(x.miktar, x.birim)}</small>
-            </span>
-            <SktEtiket parti={x} bugun={bugun} />
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-
+function Tik({ bitti }: { bitti: boolean }) {
   return (
-    <>
-      <BunuYap durum={durum} bugun={bugun} degistir={p.degistir} site={p.site} hepsi={p.hepsi} />
-      <nav class="kisayol" aria-label="Kısayollar">
-        <a href="#alisveris">
-          <b>Alışveriş</b>
-          <small>{alinacak > 0 ? `${alinacak} ürün` : 'Eksik yok'}</small>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" />
+      {bitti && <path d="M7 12.5l3.2 3.2L17 9" />}
+    </svg>
+  );
+}
+
+function Ok({ acik }: { acik: boolean }) {
+  return (
+    <svg class="ok" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={acik ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
+    </svg>
+  );
+}
+
+export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
+  const { durum, bugun, degistir } = p;
+  const [acik, setAcik] = useState<string | null>(null);
+  const kayit = gunKaydi(durum, bugun);
+  const ogunler = gununOgunleri(durum, haftaninGunu(bugun));
+  const zamanlar = takviyeOku(durum.program?.takviye ?? '');
+  const spor = antrenmanDurumu(durum, bugun);
+  const isler = bugununIsleri(ogunler, zamanlar, spor.toplam > 0);
+  const tarifler = tarifListesi(durum, p.site);
+
+  const bittiMi = (x: Is): boolean =>
+    x.tur === 'ogun'
+      ? (kayit.yenen?.includes(x.ogun.ad) ?? false)
+      : x.tur === 'takviye'
+        ? (kayit.takviye?.includes(x.zaman.ad) ?? false)
+        : spor.biten >= spor.toplam;
+  const biten = isler.filter(bittiMi).length;
+
+  const tikla = (x: Is) => {
+    const bitti = bittiMi(x);
+    if (x.tur === 'ogun') {
+      if (bitti) yemeyiGeriAl(p, x.ogun);
+      else yedim(p, x.ogun);
+    } else if (x.tur === 'takviye') {
+      degistir(
+        takviyeIsaretle(durum, bugun, x.zaman.ad, x.zaman.icerik),
+        bitti ? `${x.zaman.ad}: işaret kalktı.` : `${x.zaman.ad}: alındı.`,
+      );
+    } else {
+      const setler = Object.fromEntries(
+        spor.a.hareketler.map((h) => [h.anahtar, bitti ? 0 : h.set]),
+      );
+      degistir(
+        gunYaz(durum, bugun, { setler }),
+        bitti ? 'Antrenman işareti kalktı.' : 'Antrenman bitti.',
+      );
+    }
+  };
+
+  const bilgi = (x: Is): { ad: string; alt: string } => {
+    if (x.tur === 'ogun') {
+      const m = ogunMakrosu(p, x.ogun, seciliKalemler(x.ogun, kayit));
+      const yemek = tarifler.find((t) => t.id === kayit.yemek?.[x.ogun.ad]);
+      return {
+        ad: x.ogun.ad,
+        alt: [m.kcal > 0 ? `${m.kcal} kcal` : '', yemek?.ad ?? ''].filter(Boolean).join(' · '),
+      };
+    }
+    if (x.tur === 'takviye') return { ad: x.zaman.ad, alt: x.zaman.icerik.join(', ') };
+    return {
+      ad: spor.a.ad || 'Antrenman',
+      alt: `${spor.biten} / ${spor.toplam} set`,
+    };
+  };
+
+  if (isler.length === 0)
+    return (
+      <section class="kutu">
+        <h2>Bugün için program yok</h2>
+        <p class="soluk">
+          Öğün, antrenman ve takviyeni yaz; her gün burada sırayla tik atacağın bir liste çıksın.
+        </p>
+        <a class="dugme" href="#ayarlar">
+          Programı yapıştır
         </a>
-        <a href="#tarifler">
-          <b>Ne pişirsem?</b>
-          <small>Tarifler</small>
-        </a>
-        <a href="#diyet">
-          <b>Diyet</b>
-          <small>Hedefim</small>
-        </a>
-      </nav>
-      {ogun && (
-        <section class="ogun-sahne">
-          <Tabak urunler={kalemler.map((k) => k.urun)} />
-          <h2>{ogun.ad} sırada</h2>
-          <p>{kalemler.map((k) => k.ad).join(', ')}</p>
-          {ogun.makro && <MakroSatiri makro={ogun.makro} />}
-          {yok.length > 0 && <p>Mutfakta yetmeyen: {yok.map((k) => k.ad).join(', ')}</p>}
-          <button type="button" class="dugme" onClick={() => yedim(p, ogun)}>
-            Yedim
-          </button>
-          <a href="#ogunler">Öğünü aç</a>
-        </section>
-      )}
-      {toplam > 0 && (
-        <a class="spor-ust" href="#spor">
-          <div>
-            <h2>{a.ad || 'Antrenman'}</h2>
-            <p>
-              {biten} / {toplam} set
-            </p>
-          </div>
-          <span />
-          <Halter oran={biten / toplam} />
-        </a>
-      )}
-      {takviye && (
-        <div class="hapkutu">
-          <HapGozu z={takviye} p={p} />
-        </div>
-      )}
-      {bosMu(durum) && (
-        <section class="kutu">
-          <h2>Üç adımda başla</h2>
-          <ol class="adimlar">
-            <li>Evdekileri yaz: alttaki “Ekle”ye dokun.</li>
-            <li>Öğün ve antrenman programını ekle.</li>
-            <li>Alışveriş listen ve yemek önerilerin kendiliğinden çıksın.</li>
-          </ol>
+        {bosMu(durum) && (
           <button
             type="button"
             class="dugme ikincil"
-            onClick={() => p.degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
+            onClick={() => degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
           >
             Önce örnekle dene
           </button>
-        </section>
-      )}
-      {!programVar && (
-        <section class="kutu">
-          <h2>Programını ekle</h2>
-          <p class="soluk">Öğün, antrenman ve takviyeni yaz; her gün burada sıran gelsin.</p>
-          <a class="dugme" href="#ayarlar">
-            Hepsini yapıştır
-          </a>
-          <div class="ikili">
-            <a class="dugme ikincil" href="#ogunler">
-              Öğün yaz
-            </a>
-            <a class="dugme ikincil" href="#spor">
-              Antrenman yaz
-            </a>
-          </div>
-        </section>
-      )}
-      {!bosMu(durum) && yedekGecikti(sonYedek(), bugun) && (
-        <a class="kutu tarif" href="#ayarlar">
-          <span>
-            <b>Yedeğini al</b>
-            <small class="soluk">Verin yalnız bu telefonda; kaybolursa geri gelmez.</small>
-          </span>
-        </a>
-      )}
-      {gecen.length > 0 && (
-        <section class="kutu">
-          <h2>Tarihi geçenler</h2>
-          <p class="kotu">Tüketmeden önce pakete bak. ~ işaretliler tahmindir.</p>
-          {liste(gecen)}
-        </section>
-      )}
-      <section class="kutu">
-        <h2>Tarihi yaklaşanlar</h2>
-        {yakin.length > 0 ? (
-          liste(yakin)
-        ) : (
-          <p class="soluk">
-            {stok.length === 0
-              ? 'Mutfağın boş. Alttaki "Ekle"ye dokunup evdekileri yaz.'
-              : 'Önümüzdeki üç günde tarihi dolan ürün yok.'}
-          </p>
         )}
       </section>
+    );
+
+  return (
+    <>
+      <section class="ilerleme" aria-label="Bugünün ilerlemesi">
+        <p>
+          <b>
+            {biten} / {isler.length}
+          </b>{' '}
+          tamam
+        </p>
+        <svg class="cubuk" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="100" height="6" rx="3" />
+          <rect width={(100 * biten) / isler.length} height="6" rx="3" />
+        </svg>
+      </section>
+      <ol class="isler">
+        {isler.map((x) => {
+          const bitti = bittiMi(x);
+          const { ad, alt } = bilgi(x);
+          const ac = acik === x.anahtar;
+          return (
+            <li key={x.anahtar} class={`is ${bitti ? 'bitti' : ''} ${x.tur}`}>
+              <div class="is-satir">
+                <button
+                  type="button"
+                  class="tik"
+                  aria-pressed={bitti}
+                  aria-label={`${ad}: ${bitti ? 'işareti kaldır' : 'yaptım'}`}
+                  onClick={() => tikla(x)}
+                >
+                  <Tik bitti={bitti} />
+                </button>
+                <button
+                  type="button"
+                  class="is-ac"
+                  aria-expanded={ac}
+                  onClick={() => setAcik(ac ? null : x.anahtar)}
+                >
+                  <span>
+                    <b>{ad}</b>
+                    {alt && <small>{alt}</small>}
+                  </span>
+                  <Ok acik={ac} />
+                </button>
+              </div>
+              {ac && (
+                <div class="is-ic">
+                  {x.tur === 'ogun' && (
+                    <OgunIcerik p={p} o={x.ogun} bugunMu tarifler={tarifler} baslik={false} />
+                  )}
+                  {x.tur === 'takviye' && (
+                    <>
+                      <ul class="duz">
+                        {x.zaman.icerik.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                      <a class="dugme ikincil" href="#takviye">
+                        Takviye rafına git
+                      </a>
+                    </>
+                  )}
+                  {x.tur === 'spor' && (
+                    <>
+                      <ul class="duz">
+                        {spor.a.hareketler.map((h) => (
+                          <li key={h.anahtar}>
+                            {h.adlar.map((a) => a.ad).join(' + ')} · {h.set} set
+                          </li>
+                        ))}
+                      </ul>
+                      <a class="dugme ikincil" href="#spor">
+                        Setleri işaretle
+                      </a>
+                    </>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </>
   );
 }
