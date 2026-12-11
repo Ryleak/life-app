@@ -154,15 +154,43 @@ export interface TakviyeZamani {
 export const takviyeOku = (metin: string): TakviyeZamani[] =>
   bolumler(metin, 'Her gün').map((b) => ({ ad: b.ad, icerik: b.satirlar.flatMap(virgul) }));
 
+const DOZ_BIRIMI = '(?:mcg|mg|gr?|gram|iu|ml|servis|ölçek|kapsül|tablet|hap|damla|adet|tane)';
+const ADET_SAYISI = /(?:^|\s)(?:[x×]\s*(\d+)|(\d+)\s*[x×])(?![\p{L}\d])/iu;
+
 /** "Kolajen 5 g" → "Kolajen": stok adı miktarsız tutulur. */
 export const takviyeAdi = (yazi: string): string =>
   yazi
-    .replace(
-      /\d+(?:[.,]\d+)?\s*(?:mcg|mg|gr?|iu|ml|servis|ölçek|kapsül|tablet|damla|adet|tane)(?![\p{L}])/giu,
-      '',
-    )
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(new RegExp(`\\d+(?:[.,]\\d+)?\\s*${DOZ_BIRIMI}(?![\\p{L}])`, 'giu'), '')
+    .replace(ADET_SAYISI, ' ')
     .replace(/\s+/g, ' ')
     .trim() || yazi;
+
+export type TakviyeBirimi = 'adet' | 'g' | 'ml';
+export interface TakviyeDozu {
+  miktar: number;
+  birim: TakviyeBirimi;
+}
+
+/**
+ * Bir alımda ne kadar alındığı: "10 g", "2 kapsül", "x2", "5 ml". Etken madde
+ * gücü (mg, mcg, IU) alınan miktar sayılmaz. Yazılmamışsa null.
+ */
+export function takviyeDozu(yazi: string): TakviyeDozu | null {
+  const temiz = yazi.replace(/\([^)]*\)/g, ' ');
+  const m = /(\d+(?:[.,]\d+)?)\s*(gr?|gram|ml|kapsül|tablet|hap|adet|tane)(?![\p{L}])/iu.exec(
+    temiz,
+  );
+  if (m) {
+    const birim = (m[2] ?? '').toLocaleLowerCase('tr');
+    return {
+      miktar: Number((m[1] ?? '0').replace(',', '.')),
+      birim: /^g/.test(birim) ? 'g' : birim === 'ml' ? 'ml' : 'adet',
+    };
+  }
+  const x = ADET_SAYISI.exec(temiz);
+  return x ? { miktar: Number(x[1] ?? x[2]), birim: 'adet' } : null;
+}
 
 export interface Hareket {
   anahtar: string;

@@ -8,6 +8,7 @@ import { gunKaydiSemasi } from './gunluk';
 import { kendiTarifSemasi } from './oneri';
 import { programSemasi } from './program';
 import { partiSemasi } from './stok';
+import { takviyeBirimSemasi } from './takviye';
 
 // ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
 export const ANAHTAR = 'life-app:durum';
@@ -23,10 +24,14 @@ const durumSemasi = z.looseObject({
   program: programSemasi.optional(),
   /** Tarih → o gün yapılanlar. */
   gunluk: z.record(z.string(), gunKaydiSemasi).optional(),
-  /** Takviye → kalan doz. */
+  /** Takviye → elde kalan miktar (birimi takviyeBirim). */
   takviyeStok: z.record(z.string(), z.number()).optional(),
-  /** Takviye → bir kutudaki doz. */
+  /** Takviye → bir kutudaki miktar. */
   takviyeKutu: z.record(z.string(), z.number()).optional(),
+  /** Takviye → hap (adet), toz (g) ya da sıvı (ml); yoksa programdan anlaşılır. */
+  takviyeBirim: z.record(z.string(), takviyeBirimSemasi).optional(),
+  /** Takviye → bir alımda alınan miktar; yoksa programdan, o da yoksa 1. */
+  takviyeAlim: z.record(z.string(), z.number()).optional(),
   sepet: sepetSemasi.optional(),
   favoriler: z.array(z.string()).optional(),
   diyet: diyetSemasi.optional(),
