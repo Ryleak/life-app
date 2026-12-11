@@ -18,7 +18,7 @@
   padding: 0;
   border-radius: 15px;
   background: var(--yuz);
-  font-size: 14px;
+  font-size: var(--y-s);
   font-weight: 600;
 }
 .pencere .gunler {
@@ -56,7 +56,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-size: 14px;
+  font-size: var(--y-s);
   margin-top: 4px;
 }
 .makro b {
@@ -83,37 +83,38 @@
 .ogun-sahne {
   background: linear-gradient(160deg, var(--sahne), var(--sahne2));
   color: #fff;
-  border-radius: 28px;
-  padding: 22px;
+  border-radius: 22px;
+  padding: 16px;
   display: grid;
-  grid-template-columns: 1fr 90px;
+  grid-template-columns: 1fr 70px;
   gap: 8px;
   overflow: hidden;
 }
 .spor-ust h2,
 .ogun-sahne h2 {
-  font-size: 30px;
+  font-size: var(--y-xl);
   line-height: 1.05;
 }
 .spor-ust .buyuk {
-  font-size: 44px;
+  font-size: var(--y-xxl);
   font-weight: 800;
   line-height: 1;
-  margin-top: 22px;
+  margin-top: 10px;
   letter-spacing: -0.03em;
 }
 .spor-ust .buyuk small {
-  font-size: 19px;
+  font-size: var(--y-l);
   font-weight: 500;
   letter-spacing: 0;
 }
 .spor-ust > svg:not(.halter) {
-  width: 90px;
-  height: 165px;
+  width: 70px;
+  height: 128px;
 }
 .halter {
   grid-column: 1 / -1;
   width: 100%;
+  height: 64px;
 }
 a.spor-ust {
   text-decoration: none;
@@ -147,11 +148,11 @@ a.spor-ust {
   gap: 10px;
 }
 .set {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--yuz2);
-  border: 5px solid var(--cizgi);
+  border: 4px solid var(--cizgi);
   font-weight: 700;
   padding: 0;
 }
@@ -173,7 +174,7 @@ a.spor-ust {
 .kg button {
   width: 56px;
   height: 50px;
-  font-size: 24px;
+  font-size: var(--y-xl);
 }
 .kg label {
   display: flex;
@@ -200,7 +201,7 @@ a.spor-ust {
   font-weight: 700;
 }
 .sayac b {
-  font-size: 32px;
+  font-size: var(--y-xxl);
   font-variant-numeric: tabular-nums;
 }
 .sayac button {
@@ -236,7 +237,7 @@ a.spor-ust {
 }
 .goz small {
   display: block;
-  font-size: 14px;
+  font-size: var(--y-s);
 }
 .haplar {
   display: flex;
@@ -294,7 +295,7 @@ a.spor-ust {
   place-items: center;
   text-decoration: none;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--y-m);
   color: var(--soluk);
 }
 .sekme [aria-current] {
@@ -317,7 +318,7 @@ a.spor-ust {
   display: block;
 }
 .kutu.tarif small {
-  font-size: 14px;
+  font-size: var(--y-s);
 }
 .pisir {
   display: flex;
@@ -364,7 +365,7 @@ a.spor-ust {
   text-align: right;
 }
 .hedef b {
-  font-size: 34px;
+  font-size: var(--y-xxl);
 }
 .makrolar {
   display: grid;
@@ -378,12 +379,12 @@ a.spor-ust {
   background: var(--yuz2);
 }
 .makrolar dt {
-  font-size: 14px;
+  font-size: var(--y-s);
   color: var(--soluk);
 }
 .makrolar dd {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--y-xl);
   font-weight: 700;
 }
 details summary {
@@ -413,7 +414,7 @@ details a {
   gap: 8px;
 }
 .kisayol a {
-  min-height: 68px;
+  min-height: 56px;
   padding: 10px 6px;
   border-radius: 18px;
   background: var(--yuz);
@@ -423,10 +424,10 @@ details a {
   text-decoration: none;
 }
 .kisayol b {
-  font-size: 14px;
+  font-size: var(--y-s);
 }
 .kisayol small {
-  font-size: 13px;
+  font-size: var(--y-xs);
   color: var(--soluk);
 }
 .baglanti {
@@ -460,4 +461,193 @@ details a {
 }
 .bunu-yap .tabak {
   width: 112px;
+}
+.ogun-sahne .tabak {
+  width: 112px;
+}
+.hafta {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--kenar));
+  padding: 2px var(--kenar);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hafta button {
+  flex: 0 0 76px;
+  min-height: 68px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  background: var(--yuz);
+  border: 1.5px solid var(--cizgi);
+  display: grid;
+  align-content: center;
+  gap: 3px;
+}
+.hafta b {
+  font-size: var(--y-m);
+}
+.hafta small {
+  font-size: var(--y-xs);
+  line-height: 1.25;
+  color: var(--soluk);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.hafta [aria-pressed='true'] {
+  background: var(--ana);
+  border-color: var(--ana);
+  color: var(--ana-ust);
+}
+.hafta [aria-pressed='true'] small {
+  color: inherit;
+}
+.hareket {
+  gap: 4px;
+  font-size: var(--y-s);
+  border-left: 4px solid var(--hardal);
+}
+.hareket.bitti {
+  border-left-color: var(--ana);
+}
+.hareket h2 {
+  font-size: var(--y-l);
+}
+.hareket .setler,
+.hareket .kg {
+  margin-top: 6px;
+}
+.izgara {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.izgara .kutu.tarif {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  height: 100%;
+  padding: 12px;
+}
+.izgara .kutu.tarif .tabak {
+  align-self: center;
+}
+.izgara .kutu.tarif b {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pky {
+  margin: 3px 0;
+}
+.pky i {
+  font-style: normal;
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 7px;
+  background: var(--yuz2);
+}
+.hafta-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hafta-bas button {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--yuz2);
+  font-size: var(--y-xl);
+}
+.hafta-bas button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hafta-gun {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.hafta-gun li {
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--yuz2);
+}
+.hafta-gun small {
+  display: block;
+  font-size: var(--y-xs);
+  color: var(--soluk);
+}
+.hafta-gun .dolu {
+  background: var(--ana);
+  color: var(--ana-ust);
+}
+.hafta-gun .dolu small {
+  color: inherit;
+}
+.makrolar.uclu {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.makrolar dd {
+  font-size: var(--y-l);
+}
+.cizgi {
+  display: grid;
+  gap: 4px;
+}
+.cizgi figcaption,
+.cizgi-alt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.cizgi figcaption b {
+  font-size: var(--y-xxl);
+}
+.cizgi-alt {
+  font-size: var(--y-xs);
+}
+.cizgi svg {
+  width: 100%;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.cizgi polyline {
+  fill: none;
+  stroke: var(--ana);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.cizgi circle {
+  fill: var(--ana);
+  stroke: var(--yuz);
+  stroke-width: 2;
+}
+.cizgi .taban,
+.cizgi .imlec {
+  stroke: var(--cizgi);
+  stroke-width: 1;
+}
+.olcum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1.5px dashed var(--cizgi);
+}
+.olcum b,
+.olcum small {
+  display: block;
+}
+.olcum .al {
+  flex: none;
+  text-align: right;
 }

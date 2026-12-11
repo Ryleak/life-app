@@ -14,6 +14,7 @@ import Ayarlar from './Ayarlar';
 import Bugun from './Bugun';
 import Diyet from './Diyet';
 import Ekle from './Ekle';
+import Gelisim from './Gelisim';
 import Mutfak from './Mutfak';
 import Ogunler from './Ogunler';
 import Spor from './Spor';
@@ -66,6 +67,7 @@ type Ekran = keyof typeof EKRANLAR;
 const ALT_EKRANLAR = {
   ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'bugun' },
   diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler', menu: 'ogunler' },
+  gelisim: { ad: 'Gelişim', ozet: 'Haftan, ölçülerin ve ağırlıkların', menu: 'spor' },
   tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
   alisveris: {
     ad: 'Alışveriş',
@@ -78,6 +80,11 @@ const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
   ['mutfak', 'Raflar'],
   ['tarifler', 'Tarifler'],
   ['alisveris', 'Alışveriş'],
+];
+
+const SPOR_SEKMELERI: [Ekran | AltEkran, string][] = [
+  ['spor', 'Antrenman'],
+  ['gelisim', 'Gelişim'],
 ];
 
 const OGUN_SEKMELERI: [Ekran | AltEkran, string][] = [
@@ -213,6 +220,16 @@ export default function Uygulama() {
             ))}
           </nav>
         )}
+        {menu === 'spor' && (
+          <nav class="sekme" aria-label="Spor">
+            {SPOR_SEKMELERI.map(([k, ad]) => (
+              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
+                {ad}
+              </a>
+            ))}
+          </nav>
+        )}
+        {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} hepsi={site} sec={setSecili} />}
