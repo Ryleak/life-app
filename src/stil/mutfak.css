@@ -701,3 +701,12 @@ html:has(.pencere[open]) {
   display: grid;
   gap: 12px;
 }
+
+/* Sayfanın içinde açılan düzenleyici; başlığın üstünde boşluk bırakır. */
+.sayfa-ici {
+  gap: 14px;
+  scroll-margin-top: 12px;
+}
+.sayfa-ici textarea {
+  min-height: 40dvh;
+}
