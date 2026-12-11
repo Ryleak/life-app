@@ -621,9 +621,9 @@
   display: grid;
   gap: var(--ara);
 }
-.mutfak .bolum .dolap,
-.mutfak .bolum .cekmece,
-.mutfak .bolum .kiler,
-.mutfak .bolum .duvar {
+.mutfak > .dolap,
+.mutfak > .cekmece,
+.mutfak > .kiler,
+.mutfak > .duvar {
   margin: 0;
 }

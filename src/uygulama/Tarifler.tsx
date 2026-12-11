@@ -14,8 +14,7 @@ import {
 import { pisir } from '../lib/bunuYap';
 import { OGUN_TURLERI, type OgunTuru } from '../lib/tarif';
 import type { EkranOzellik } from './ortak';
-import BunuYap from './BunuYap';
-import { Bolum } from './Mutfak';
+import Kart from './Kart';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
 
@@ -32,7 +31,7 @@ const SAYFA = 20;
 export default function Tarifler(
   p: EkranOzellik & {
     site: UygulamaTarifi[] | null;
-    hepsi: UygulamaTarifi[] | null;
+    geri: string;
     acik: string | null;
   },
 ) {
@@ -78,9 +77,7 @@ export default function Tarifler(
 
   return (
     <>
-      <Bolum ad="Bana bir yemek öner" ozet="Evdekilere ve aletine göre tek öneri">
-        <BunuYap durum={durum} bugun={bugun} degistir={degistir} site={site} hepsi={p.hepsi} />
-      </Bolum>
+      <Kart href="#oneri" ad="Bana bir yemek öner" ozet="Evdekilere ve aletine göre tek öneri" />
       <label class="alan">
         Yemek ya da malzeme ara
         <input
@@ -217,6 +214,7 @@ export default function Tarifler(
       {yeni && <TarifYaz {...p} kapat={() => setYeni(false)} />}
       {secili && (
         <TarifPenceresi
+          geri={p.geri}
           key={secili.tarif.id}
           t={secili.tarif}
           p={p}
@@ -233,10 +231,13 @@ function TarifPenceresi({
   p: { durum, bugun, degistir },
   favori,
   sepeteKoy,
+  geri,
 }: {
   t: UygulamaTarifi;
   p: EkranOzellik;
   favori: boolean;
+  /** Pencere kapanınca dönülecek adres. */
+  geri: string;
   sepeteKoy: (l: { t: UygulamaTarifi; kat: number }[], metin: string) => boolean;
 }) {
   const [kisi, setKisi] = useState(t.porsiyon);
@@ -250,7 +251,7 @@ function TarifPenceresi({
   );
   const favoriler = durum.favoriler ?? [];
   const kapat = () => {
-    location.hash = '#tarifler';
+    location.hash = geri;
   };
 
   return (

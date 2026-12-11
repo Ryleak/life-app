@@ -640,7 +640,7 @@ details a {
 .is {
   background: var(--yuz);
   border-radius: var(--kose);
-  border-left: 5px solid var(--cizgi);
+  border: 1.5px solid var(--cizgi);
 }
 .is.ogun {
   border-left-color: var(--ana);
@@ -664,7 +664,7 @@ details a {
   min-height: 64px;
 }
 .tik {
-  width: 60px;
+  width: 54px;
   align-self: stretch;
   display: grid;
   place-items: center;
@@ -696,6 +696,7 @@ details a {
   gap: 10px;
   padding: 10px var(--ic) 10px 0;
   text-align: left;
+  text-decoration: none;
 }
 .is-ac > span {
   flex: 1;
@@ -709,17 +710,6 @@ details a {
   font-size: var(--y-s);
   color: var(--soluk);
 }
-.is-ic {
-  padding: 0 var(--ic) var(--ic);
-  display: grid;
-  gap: 8px;
-}
-.duz {
-  padding-left: 20px;
-  display: grid;
-  gap: 4px;
-}
-
 /* Öğün kartında açılan yemek listesi. */
 .yemekler {
   display: grid;
@@ -738,15 +728,53 @@ details a {
 .yemek small {
   display: block;
 }
-.yemek .dugme.ikincil,
-.is-ic .dugme.ikincil {
+.yemek .dugme.ikincil {
   background: var(--yuz);
 }
-.is.bitti .is-ic .dugme.ikincil {
-  background: var(--yuz);
+.is {
+  border-width: 1.5px 1.5px 1.5px 5px;
+  border-style: solid;
 }
-.urun[aria-expanded='true'] {
-  outline: 3px solid var(--ana);
-  outline-offset: -3px;
+.is-ac > svg:not(.ok) {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.is-ac > svg.hap {
+  padding: 4px;
+}
+.is-halter {
+  fill: none;
+  stroke: #7a5bb8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+[data-tema='koyu'] .is-halter {
+  stroke: #b7a0ea;
+}
+.disarida {
+  flex: none;
+  min-height: 46px;
+  margin-right: 10px;
+  padding: 2px 10px;
   border-radius: 14px;
+  background: var(--yuz2);
+  font-size: var(--y-xs);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.is.ogun:not(.bitti) .is-ac {
+  padding-right: 8px;
+}
+@media (max-width: 360px) {
+  .is-ac {
+    gap: 8px;
+  }
+  .is-ac > svg:not(.ok) {
+    width: 36px;
+    height: 36px;
+  }
+  .tik {
+    width: 46px;
+  }
 }
