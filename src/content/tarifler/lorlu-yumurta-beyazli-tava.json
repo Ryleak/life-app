@@ -1,0 +1,21 @@
+{
+  "ad": "Lorlu, yumurta beyazlı tava",
+  "ozet": "Yüksek proteinli, yağsız tavada sabah tabağı.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    { "urun": "yumurta", "miktar": 2 },
+    { "urun": "yumurta-beyazi", "miktar": 60 },
+    { "urun": "lor", "miktar": 50 },
+    { "urun": "domates", "miktar": 100 },
+    { "urun": "karabiber", "miktar": 1 }
+  ],
+  "adimlar": [
+    "Domatesi küp doğrayıp yapışmaz tavada suyunu çekene kadar 3 dakika çevir.",
+    "Yumurta ve yumurta beyazını çırpıp tavaya dök, kısık ateşte karıştırarak pişir.",
+    "Ocaktan almadan lorı ve karabiberi ekleyip bir kez karıştır."
+  ],
+  "alet": "tava",
+  "bulasik": 1
+}
