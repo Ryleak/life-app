@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { tarifMakro } from '../lib/diyet';
 import { eksikler } from '../lib/gunluk';
 import { miktarYaz } from '../lib/katalog';
 import {
@@ -121,31 +122,41 @@ export default function Tarifler(
           </p>
         </section>
       )}
-      <ul class="liste">
-        {liste.slice(0, kac).map(({ tarif: t, eksik, acil }) => (
-          <li key={t.id}>
-            <a class="kutu tarif" href={`#tarif-${t.id}`}>
-              <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
-              <span>
-                <b>{t.ad}</b>
-                <small class="soluk">{t.sure} dk</small>
-                {eksik.length > 0 ? (
-                  <small class="uyari">
-                    Eksik:{' '}
-                    {eksik
-                      .slice(0, 4)
-                      .map((k) => k.ad)
-                      .join(', ')}
-                    {eksik.length > 4 && ` ve ${eksik.length - 4} ürün`}
+      <ul class="liste izgara">
+        {liste.slice(0, kac).map(({ tarif: t, eksik, acil }) => {
+          const makro = tarifMakro(t, durum.besin);
+          return (
+            <li key={t.id}>
+              <a class="kutu tarif" href={`#tarif-${t.id}`}>
+                <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
+                <span>
+                  <b>{t.ad}</b>
+                  <small class="soluk">
+                    {t.sure} dk, {makro.kcal} kcal
                   </small>
-                ) : (
-                  <small class="iyi">Hepsi mutfakta var</small>
-                )}
-                {acil.length > 0 && <small class="uyari">Tarihi yaklaşan: {acil.join(', ')}</small>}
-              </span>
-            </a>
-          </li>
-        ))}
+                  <small class="pky">
+                    <i>P {makro.protein}</i> <i>K {makro.karb}</i> <i>Y {makro.yag}</i>
+                  </small>
+                  {eksik.length > 0 ? (
+                    <small class="uyari">
+                      Eksik:{' '}
+                      {eksik
+                        .slice(0, 4)
+                        .map((k) => k.ad)
+                        .join(', ')}
+                      {eksik.length > 4 && ` ve ${eksik.length - 4} ürün`}
+                    </small>
+                  ) : (
+                    <small class="iyi">Hepsi mutfakta var</small>
+                  )}
+                  {acil.length > 0 && (
+                    <small class="uyari">Tarihi yaklaşan: {acil.join(', ')}</small>
+                  )}
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
       {liste.length > kac && (
         <button type="button" class="dugme ikincil" onClick={() => setKac(kac + SAYFA)}>

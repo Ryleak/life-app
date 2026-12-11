@@ -45,7 +45,7 @@
   margin-top: 0;
 }
 .mutfak h3 {
-  font-size: 15px;
+  font-size: var(--y-m);
   padding: 0 16px 4px;
 }
 .dolap {
@@ -156,21 +156,21 @@
   transform: scale(0.93);
 }
 .urun b {
-  font-size: 14px;
+  font-size: var(--y-s);
   font-weight: 600;
   line-height: 1.15;
   margin-top: 6px;
   padding: 0 3px;
 }
 .urun small {
-  font-size: 13px;
+  font-size: var(--y-xs);
   color: var(--soluk);
 }
 [data-tema='koyu'] .urun small {
   color: #cfe3e8;
 }
 .skt {
-  font-size: 13px;
+  font-size: var(--y-xs);
   font-weight: 700;
   border-radius: 8px;
   padding: 2px 8px;
@@ -277,7 +277,7 @@
   max-height: 92dvh;
   border: 0;
   padding: 0;
-  border-radius: 30px 30px 0 0;
+  border-radius: 24px 24px 0 0;
   background: var(--yuz);
   color: var(--yazi);
 }
@@ -285,7 +285,7 @@
   background: #021216b3;
 }
 .pencere-ic {
-  padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+  padding: 14px var(--kenar) calc(24px + env(safe-area-inset-bottom));
   display: grid;
   gap: 14px;
 }
@@ -301,16 +301,16 @@
   position: sticky;
   z-index: 1;
   top: 0;
-  margin: -18px -20px 0;
-  padding: 18px 20px 8px;
+  margin: -14px calc(-1 * var(--kenar)) 0;
+  padding: 14px var(--kenar) 8px;
   background: var(--yuz);
 }
 .alt-cubuk {
   position: sticky;
   z-index: 1;
   bottom: 0;
-  margin: 0 -20px calc(-24px - env(safe-area-inset-bottom));
-  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  margin: 0 calc(-1 * var(--kenar)) calc(-24px - env(safe-area-inset-bottom));
+  padding: 10px var(--kenar) calc(14px + env(safe-area-inset-bottom));
   background: var(--yuz);
   border-top: 1px solid var(--cizgi);
 }
@@ -326,7 +326,7 @@
 }
 .alan {
   display: block;
-  font-size: 14px;
+  font-size: var(--y-s);
   color: var(--soluk);
 }
 .alan input,
@@ -342,7 +342,7 @@
   border: 1.5px solid var(--soluk);
   background: var(--bg);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--y-l);
   color: var(--yazi);
 }
 /* iPhone, yerel görünümlü tarih kutusunda verilen genişliği yok sayar. */
@@ -357,7 +357,7 @@
   height: 50px;
 }
 .alan textarea {
-  font-size: 18px;
+  font-size: var(--y-l);
   resize: vertical;
 }
 .alan ::placeholder {
@@ -400,7 +400,7 @@
   color: var(--soluk);
 }
 .satir small {
-  font-size: 14px;
+  font-size: var(--y-s);
 }
 .dugme:disabled {
   background: var(--yuz2);
@@ -430,7 +430,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 22px;
+  font-size: var(--y-xl);
 }
 .adim button {
   width: 64px;
@@ -438,7 +438,7 @@
   border-radius: 16px;
   background: var(--ana);
   color: var(--ana-ust);
-  font-size: 28px;
+  font-size: var(--y-xl);
 }
 .parti-alt {
   display: flex;
@@ -455,7 +455,7 @@
   border-radius: 0;
 }
 .tam .pencere-ust {
-  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-top: calc(14px + env(safe-area-inset-top));
 }
 .yerler {
   display: grid;
@@ -466,7 +466,7 @@
   min-height: 128px;
 }
 .karo.yer b {
-  font-size: 16px;
+  font-size: var(--y-l);
 }
 .tam .pencere-ic {
   min-height: 100%;
@@ -482,13 +482,13 @@
 }
 .ara input {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--y-m);
 }
 .serit {
   display: flex;
   gap: 4px;
-  margin: 0 -20px;
-  padding: 0 20px;
+  margin: 0 calc(-1 * var(--kenar));
+  padding: 0 var(--kenar);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -527,12 +527,12 @@
 }
 .karo b {
   max-width: 100%;
-  font-size: 14px;
+  font-size: var(--y-s);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .karo small {
-  font-size: 13px;
+  font-size: var(--y-xs);
   font-weight: 700;
   color: var(--ana);
 }
@@ -553,7 +553,7 @@
 .secilen .alan {
   flex: none;
   width: 148px;
-  font-size: 13px;
+  font-size: var(--y-xs);
 }
 .adim label {
   display: flex;
@@ -567,7 +567,7 @@
   border-radius: 14px;
   background: var(--bg);
   text-align: center;
-  font-size: 22px;
+  font-size: var(--y-xl);
   font-weight: 700;
 }
 .adim input::placeholder {
@@ -602,7 +602,7 @@
 .adim label {
   flex: 0 1 auto;
   min-width: 0;
-  font-size: 16px;
+  font-size: var(--y-l);
 }
 .adim input {
   flex: 0 1 110px;
@@ -612,4 +612,8 @@
   .adim button {
     width: 56px;
   }
+}
+.kutu .serit {
+  margin: 0 calc(-1 * var(--ic));
+  padding: 0 var(--ic);
 }

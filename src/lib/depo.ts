@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { diyetSemasi, ozelBesinSemasi } from './diyet';
 import { yemekSemasi } from './bunuYap';
+import { istememSemasi } from './istemem';
+import { olcumlerSemasi } from './gelisim';
 import { sepetSemasi } from './alisveris';
 import { gunKaydiSemasi } from './gunluk';
 import { kendiTarifSemasi } from './oneri';
@@ -30,7 +32,11 @@ const durumSemasi = z.looseObject({
   diyet: diyetSemasi.optional(),
   /** Paketten yazılan besin değerleri. */
   besin: ozelBesinSemasi.optional(),
+  /** Tarih → vücut ölçüleri. */
+  olcumler: olcumlerSemasi.optional(),
   yemek: yemekSemasi.optional(),
+  /** Yenmeyenler; önerilere girmez. */
+  istemem: istememSemasi.optional(),
   favoriUrunler: z.array(z.string()).optional(),
   /** Kullanıcının kendi tarifleri. */
   tarifler: z.array(kendiTarifSemasi).optional(),
