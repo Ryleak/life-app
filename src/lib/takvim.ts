@@ -1,11 +1,11 @@
 import type { Parti } from './stok';
 import { gunEkle } from './tarih';
 
-const kacir = (s: string) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+export const kacir = (s: string) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
 const duz = (tarih: string) => tarih.replaceAll('-', '');
 
 /** iCalendar satırı en çok 75 bayt olur; harf ortasından bölünmez. */
-function katla(satir: string): string {
+export function katla(satir: string): string {
   let sonuc = '';
   let boy = 0;
   for (const h of satir) {

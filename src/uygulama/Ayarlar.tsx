@@ -8,17 +8,10 @@ import Yemediklerim from './Yemediklerim';
 import Bulut from './Bulut';
 import type { EkranOzellik } from './ortak';
 import { ProgramYapistir } from './ProgramDuzenle';
+import Hatirlaticilar from './Hatirlaticilar';
+import { indir } from './indir';
 
 type Tema = 'acik' | 'koyu';
-
-function indir(icerik: string, ad: string, type: string) {
-  const adres = URL.createObjectURL(new Blob([icerik], { type }));
-  const a = document.createElement('a');
-  a.href = adres;
-  a.download = ad;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(adres), 1000);
-}
 
 /** Telefonda paylaşım penceresi ("Dosyalara Kaydet"), bilgisayarda indirme. */
 async function yedekVer(icerik: string, ad: string) {
@@ -143,7 +136,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
       </section>
       <Bulut {...p} />
       <section class="kutu">
-        <h2>Takvim</h2>
+        <h2>Son kullanma takvimi</h2>
         <p class="soluk">
           {takvim
             ? 'Son kullanma tarihlerini telefonunun takvimine ekle; bir gün önce hatırlatır.'
@@ -158,6 +151,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
           Takvime ekle
         </button>
       </section>
+      <Hatirlaticilar {...p} />
     </>
   );
 }
