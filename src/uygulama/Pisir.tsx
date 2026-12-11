@@ -125,8 +125,12 @@ export default function Pisir(p: Ozellik) {
       </div>
       {liste.length === 0 && (
         <section class="kutu">
-          <h2>Uyan yemek yok</h2>
-          <p class="soluk">Başka bir pişirme şekli seç ya da başka bir şey ara.</p>
+          <h2>Programına uyan yemek yok</h2>
+          <p class="soluk">
+            {k.suzgec
+              ? 'Bu pişirme şekliyle öğündeki malzemelerden yapılan tarif yok. Hepsi’ni seç.'
+              : 'Öğündeki malzemelerden yapılan tarif yok. Programın dışında bir şey istersen yukarıdan ara.'}
+          </p>
         </section>
       )}
       {acik && (
