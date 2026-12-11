@@ -1,0 +1,22 @@
+{
+  "ad": "Zerdeçallı tavuk, siyah pirinç",
+  "ozet": "Fırında baharatlı tavuk ve kıtır kokulu siyah pirinç.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    { "urun": "tavuk-gogsu", "miktar": 150 },
+    { "urun": "siyah-pirinc", "miktar": 50 },
+    { "urun": "zerdecal", "miktar": 1 },
+    { "urun": "kimyon", "miktar": 1 },
+    { "urun": "limon", "miktar": 15 }
+  ],
+  "adimlar": [
+    "Siyah pirinci yıka, üç katı suyla 30-35 dakika yumuşayana kadar haşla, suyunu süz.",
+    "Tavuğu kuşbaşı doğra; zerdeçal, kimyon, limon ve tuzla karıştır.",
+    "Yağlı kâğıt serili tepside 200 derecede 18-20 dakika pişir.",
+    "Pirinçle bir kâseye al."
+  ],
+  "alet": "firin",
+  "bulasik": 2
+}

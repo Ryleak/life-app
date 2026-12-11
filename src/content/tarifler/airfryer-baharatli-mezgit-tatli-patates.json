@@ -1,0 +1,22 @@
+{
+  "ad": "Airfryer'da baharatlı mezgit, tatlı patates",
+  "ozet": "Tek sepette balık, patates ve sebze.",
+  "sure": 25,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    { "urun": "mezgit", "miktar": 150 },
+    { "urun": "tatli-patates", "miktar": 150 },
+    { "urun": "karisik-sebze", "miktar": 100 },
+    { "urun": "zeytinyagi", "miktar": 5 },
+    { "urun": "kirmizi-toz-biber", "miktar": 1 },
+    { "urun": "sarimsak-tozu", "miktar": 1 }
+  ],
+  "adimlar": [
+    "Tatlı patatesi parmak doğra, yağın yarısı ve tuzla karıştır; 190 derecede 10 dakika pişir.",
+    "Sebzeyi ve mezgiti kalan yağ, toz biber ve sarımsak tozuyla ovup sepete ekle.",
+    "Balık kolayca ayrılana kadar 10-12 dakika daha pişir; limonla ye."
+  ],
+  "alet": "airfryer",
+  "bulasik": 0
+}

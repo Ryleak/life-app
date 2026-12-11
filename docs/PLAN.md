@@ -44,3 +44,4 @@
 ## Faz 6: Diyet (isteğe bağlı)
 - [x] Boy, kilo ve hedefe göre kalori, protein, karbonhidrat, yağ; kaynakları ekranda
 - [x] "Sadece bunları yiyeceğim": işaretlenenlerle tabak ve tarif önerisi
+- [x] Öğüne göre yemek seçimi: tarif yapılışı verir, miktar ve kalori programdan gelir
