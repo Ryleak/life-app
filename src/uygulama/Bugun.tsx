@@ -16,7 +16,11 @@ import Tabak from './Tabak';
 import { HapGozu } from './Takviye';
 
 export default function Bugun(
-  p: EkranOzellik & { sec: (idler: string[]) => void; site: UygulamaTarifi[] | null },
+  p: EkranOzellik & {
+    sec: (idler: string[]) => void;
+    site: UygulamaTarifi[] | null;
+    hepsi: UygulamaTarifi[] | null;
+  },
 ) {
   const { durum, bugun, sec } = p;
   const stok = durum.stok ?? [];
@@ -59,7 +63,7 @@ export default function Bugun(
 
   return (
     <>
-      <BunuYap durum={durum} bugun={bugun} degistir={p.degistir} site={p.site} />
+      <BunuYap durum={durum} bugun={bugun} degistir={p.degistir} site={p.site} hepsi={p.hepsi} />
       <nav class="kisayol" aria-label="Kısayollar">
         <a href="#alisveris">
           <b>Alışveriş</b>

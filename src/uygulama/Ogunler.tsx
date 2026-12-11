@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   eksikler,
   gununOgunleri,
@@ -15,21 +15,31 @@ import type { EkranOzellik } from './ortak';
 import ProgramDuzenle from './ProgramDuzenle';
 import Tabak from './Tabak';
 
+/** Haftanın günleri; her kartta o gün ne olduğu yazar. */
 export function GunSec({
   secili,
   bugunku,
   sec,
+  etiket,
 }: {
   secili: number;
   bugunku: number;
   sec: (g: number) => void;
+  etiket: (g: number) => string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const serit = ref.current;
+    const kart = serit?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (serit && kart)
+      serit.scrollTo({ left: kart.offsetLeft - (serit.clientWidth - kart.offsetWidth) / 2 });
+  }, [secili]);
   return (
-    <div class="gunler">
+    <div class="hafta" ref={ref} role="group" aria-label="Gün">
       {HAFTA.map((g) => (
         <button key={g} type="button" aria-pressed={g === secili} onClick={() => sec(g)}>
-          {GUN_KISA[g]}
-          {g === bugunku && <i />}
+          <b>{g === bugunku ? 'Bugün' : GUN_KISA[g]}</b>
+          <small>{etiket(g)}</small>
         </button>
       ))}
     </div>
@@ -86,7 +96,15 @@ export default function Ogunler(p: EkranOzellik) {
 
   return (
     <>
-      <GunSec secili={gun} bugunku={bugunku} sec={setGun} />
+      <GunSec
+        secili={gun}
+        bugunku={bugunku}
+        sec={setGun}
+        etiket={(g) => {
+          const n = gununOgunleri(durum, g).length;
+          return n > 0 ? `${n} öğün` : 'Boş';
+        }}
+      />
       {ogunler.length === 0 && (
         <section class="kutu">
           <h2>Bu güne öğün yazılmamış</h2>

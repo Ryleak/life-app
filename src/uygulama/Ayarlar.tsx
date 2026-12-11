@@ -3,6 +3,8 @@ import { disaAktar, iceAktar } from '../lib/depo';
 
 import { sktTakvimi } from '../lib/takvim';
 import { safariSekmesi, yedekAlindi } from '../lib/yedekHatirlat';
+import type { UygulamaTarifi } from '../lib/oneri';
+import Yemediklerim from './Yemediklerim';
 import Bulut from './Bulut';
 import type { EkranOzellik } from './ortak';
 import { ProgramYapistir } from './ProgramDuzenle';
@@ -37,7 +39,8 @@ async function yedekVer(icerik: string, ad: string) {
   return true;
 }
 
-export default function Ayarlar(p: EkranOzellik) {
+export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
+  const [istemem, setIstemem] = useState(false);
   const { durum, bugun, degistir } = p;
   const takvim = sktTakvimi(durum.stok ?? [], bugun);
   const [yapistir, setYapistir] = useState(false);
@@ -129,6 +132,14 @@ export default function Ayarlar(p: EkranOzellik) {
             {mesaj.metin}
           </p>
         )}
+      </section>
+      <section class="kutu">
+        <h2>Yemediklerim</h2>
+        <p class="soluk">Gluten, süt ya da sevmediğin yiyecekler yemek önerilerinde çıkmasın.</p>
+        <button type="button" class="dugme ikincil" onClick={() => setIstemem(true)}>
+          Seç
+        </button>
+        {istemem && <Yemediklerim {...p} kapat={() => setIstemem(false)} />}
       </section>
       <Bulut {...p} />
       <section class="kutu">
