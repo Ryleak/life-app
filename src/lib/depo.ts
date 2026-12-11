@@ -5,6 +5,7 @@ import { istememSemasi } from './istemem';
 import { olcumlerSemasi } from './gelisim';
 import { sepetSemasi } from './alisveris';
 import { gunKaydiSemasi } from './gunluk';
+import { hatirlaticiSemasi } from './hatirlatici';
 import { kendiTarifSemasi } from './oneri';
 import { programSemasi } from './program';
 import { partiSemasi } from './stok';
@@ -45,6 +46,8 @@ const durumSemasi = z.looseObject({
   favoriUrunler: z.array(z.string()).optional(),
   /** Kullanıcının kendi tarifleri. */
   tarifler: z.array(kendiTarifSemasi).optional(),
+  /** Takvim hatırlatıcılarının saatleri. */
+  hatirlatici: hatirlaticiSemasi.optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;
