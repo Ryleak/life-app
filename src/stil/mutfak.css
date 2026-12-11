@@ -617,3 +617,13 @@
   margin: 0 calc(-1 * var(--ic));
   padding: 0 var(--ic);
 }
+.mutfak {
+  display: grid;
+  gap: var(--ara);
+}
+.mutfak .bolum .dolap,
+.mutfak .bolum .cekmece,
+.mutfak .bolum .kiler,
+.mutfak .bolum .duvar {
+  margin: 0;
+}

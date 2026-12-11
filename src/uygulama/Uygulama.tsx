@@ -1,4 +1,3 @@
-import { Fragment } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { yenebilir } from '../lib/istemem';
 import { yol } from '../lib/yol';
@@ -39,16 +38,11 @@ function ilkDurum(): Durum {
 const EKRANLAR = {
   bugun: {
     ad: 'Bugün',
-    ozet: 'Sıradaki öğün, antrenman ve takviye',
+    ozet: 'Yaptıkça tik at',
     ikon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   },
-  mutfak: {
-    ad: 'Mutfak',
-    ozet: 'Ürüne dokun: miktarını ve tarihini değiştir',
-    ikon: 'M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.5v-15A2.5 2.5 0 0 1 8.5 2zM6 9.5h12M9 5.5V7M9 13v3',
-  },
   ogunler: {
-    ad: 'Öğünler',
+    ad: 'Öğün',
     ozet: 'Günün öğünleri',
     ikon: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7c-3 0-3-11 0-11z',
   },
@@ -61,6 +55,11 @@ const EKRANLAR = {
     ad: 'Takviye',
     ozet: 'Aldığın göze dokun',
     ikon: 'M4.5 19.5a5 5 0 0 1 0-7l8-8a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7 0zM8.5 8.5l7 7',
+  },
+  mutfak: {
+    ad: 'Mutfak',
+    ozet: 'Ürüne dokun: miktarını ve tarihini değiştir',
+    ikon: 'M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.5v-15A2.5 2.5 0 0 1 8.5 2zM6 9.5h12M9 5.5V7M9 13v3',
   },
 } as const;
 type Ekran = keyof typeof EKRANLAR;
@@ -76,21 +75,6 @@ const ALT_EKRANLAR = {
   },
 } as const;
 type AltEkran = keyof typeof ALT_EKRANLAR;
-const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
-  ['mutfak', 'Raflar'],
-  ['tarifler', 'Tarifler'],
-  ['alisveris', 'Alışveriş'],
-];
-
-const SPOR_SEKMELERI: [Ekran | AltEkran, string][] = [
-  ['spor', 'Antrenman'],
-  ['gelisim', 'Gelişim'],
-];
-
-const OGUN_SEKMELERI: [Ekran | AltEkran, string][] = [
-  ['ogunler', 'Öğünler'],
-  ['diyet', 'Diyet'],
-];
 
 const gunAdi = (tarih: string) =>
   new Date(`${tarih}T00:00:00`).toLocaleDateString('tr', {
@@ -189,7 +173,7 @@ export default function Uygulama() {
   }, []);
 
   const bilgi: { ad: string; ozet: string; menu?: Ekran } = { ...EKRANLAR, ...ALT_EKRANLAR }[ekran];
-  const menu = bilgi.menu ?? ekran;
+  const menu = (bilgi.menu ?? ekran) as Ekran;
   const baslik = bilgi.ad;
   useEffect(() => {
     document.title = `${baslik} | life-app`;
@@ -198,56 +182,34 @@ export default function Uygulama() {
   return (
     <div class="sayfa">
       <header class="ust">
-        <h1>{baslik}</h1>
+        {menu !== ekran && (
+          <a class="geri" href={`#${menu}`}>
+            ‹ {EKRANLAR[menu].ad}
+          </a>
+        )}
+        <div class="ust-satir">
+          <h1>{baslik}</h1>
+          {ekran === 'bugun' && (
+            <a class="ust-dugme" href="#ayarlar">
+              Ayarlar
+            </a>
+          )}
+        </div>
         <p class="soluk">{ekran === 'bugun' ? gunAdi(bugun) : bilgi.ozet}</p>
       </header>
       <main class="icerik">
-        {menu === 'mutfak' && (
-          <nav class="sekme" aria-label="Mutfak">
-            {MUTFAK_SEKMELERI.map(([k, ad]) => (
-              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
-                {ad}
-              </a>
-            ))}
-          </nav>
-        )}
-        {menu === 'ogunler' && (
-          <nav class="sekme" aria-label="Öğünler">
-            {OGUN_SEKMELERI.map(([k, ad]) => (
-              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
-                {ad}
-              </a>
-            ))}
-          </nav>
-        )}
-        {menu === 'spor' && (
-          <nav class="sekme" aria-label="Spor">
-            {SPOR_SEKMELERI.map(([k, ad]) => (
-              <a key={k} href={`#${k}`} aria-current={k === ekran ? 'page' : undefined}>
-                {ad}
-              </a>
-            ))}
-          </nav>
-        )}
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
-        {ekran === 'bugun' && <Bugun {...ortak} site={oneri} hepsi={site} sec={setSecili} />}
+        {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
-        {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}
-        {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} acik={tarif} />}
+        {ekran === 'mutfak' && <Mutfak {...ortak} sec={setSecili} ekle={() => setEkleAcik(true)} />}
+        {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} hepsi={site} acik={tarif} />}
         {ekran === 'alisveris' && <Alisveris {...ortak} />}
-        {ekran === 'bugun' && (
-          <a class="dugme ikincil" href="#ayarlar">
-            Ayarlar ve yedek
-          </a>
-        )}
       </main>
-      {ekleAcik && (
-        <Ekle {...ortak} sepete={ekran === 'alisveris'} kapat={() => setEkleAcik(false)} />
-      )}
+      {ekleAcik && <Ekle {...ortak} kapat={() => setEkleAcik(false)} />}
       {secili && (
         <UrunPenceresi
           partiler={stok.filter((p) => secili.includes(p.id))}
@@ -273,30 +235,14 @@ export default function Uygulama() {
         <div id="alt-sayac" />
         <nav class="menu" aria-label="Ana menü">
           {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
-            <Fragment key={k}>
-              {k === 'ogunler' && (
-                <button
-                  type="button"
-                  aria-label={ekran === 'alisveris' ? 'Listeye ekle' : 'Ürün ekle'}
-                  onClick={() => setEkleAcik(true)}
-                >
-                  <span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                  Ekle
-                </button>
-              )}
-              <a href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
-                <span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={EKRANLAR[k].ikon} />
-                  </svg>
-                </span>
-                {EKRANLAR[k].ad}
-              </a>
-            </Fragment>
+            <a key={k} href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={EKRANLAR[k].ikon} />
+                </svg>
+              </span>
+              {EKRANLAR[k].ad}
+            </a>
           ))}
         </nav>
       </div>
