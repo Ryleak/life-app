@@ -15,6 +15,8 @@ export const gunKaydiSemasi = z.looseObject({
   setler: z.record(z.string(), z.number()).optional(),
   kg: z.record(z.string(), z.number()).optional(),
   takviye: z.array(z.string()).optional(),
+  /** Öğün → bugün pişirilecek tarif. */
+  yemek: z.record(z.string(), z.string()).optional(),
   /** "Başka öner" denen yemekler. */
   gecilen: z.array(z.string()).optional(),
 });
