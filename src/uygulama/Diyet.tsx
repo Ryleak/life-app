@@ -130,7 +130,7 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
               class={hedef ? 'dugme ikincil' : 'dugme'}
               onClick={() => setElleAcik(true)}
             >
-              {elle ? 'Değiştir' : 'Kendim gireceğim'}
+              {elle ? 'Değiştir' : 'Elle gir'}
             </button>
             {elle ? (
               <button

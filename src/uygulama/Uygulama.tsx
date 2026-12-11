@@ -231,16 +231,13 @@ export default function Uygulama() {
         : ekran === 'yemek'
           ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
           : '') || bilgi.ad;
+  // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
       ? gunAdi(bugun)
       : ekran === 'ogun'
         ? (GUNLER[gun] ?? '')
-        : ekran === 'pisir'
-          ? detay
-          : ekran === 'yemek'
-            ? detayAdi
-            : bilgi.ozet;
+        : '';
   const geri =
     ekran === 'ogun'
       ? adresYap('ogunler', tur)
@@ -256,15 +253,21 @@ export default function Uygulama() {
   return (
     <div class="sayfa">
       <header class="ust">
-        {menu !== ekran && (
-          <a class="geri" href={geri}>
-            <span class="ok" aria-hidden="true">
-              ‹
-            </span>
-            {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Ne pişireyim?' : EKRANLAR[menu].ad}
-          </a>
-        )}
         <div class="ust-satir">
+          {menu !== ekran && (
+            <a class="geri" href={geri}>
+              <span class="ok" aria-hidden="true">
+                ‹
+              </span>
+              <span class="geri-ad">
+                {ekran === 'pisir'
+                  ? detay
+                  : ekran === 'yemek'
+                    ? 'Ne pişireyim?'
+                    : EKRANLAR[menu].ad}
+              </span>
+            </a>
+          )}
           <h1>{baslik}</h1>
           {ekran === 'bugun' && (
             <a class="ust-dugme" href="#ayarlar">
@@ -272,7 +275,7 @@ export default function Uygulama() {
             </a>
           )}
         </div>
-        <p class="soluk">{ozet}</p>
+        {ozet && <p class="soluk">{ozet}</p>}
       </header>
       <main class="icerik">
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
