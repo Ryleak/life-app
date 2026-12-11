@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { alinaniYerlestir, alisverisListesi, elleEkle, elleDegistir } from './alisveris';
 import { ayristir } from './ayristir';
 import { bosDurum, type Durum } from './depo';
-import { kutuEkle, takviyeIhtiyaci, takviyeRafi } from './takviye';
+import { takviyeIsaretle } from './gunluk';
+import { takviyeAdi, takviyeDozu } from './program';
+import { alimYaz, birimYaz, dozYaz, kutuEkle, takviyeIhtiyaci, takviyeRafi } from './takviye';
 
 const BUGUN = '2026-12-10';
 const durum = (x: Partial<Durum> = {}): Durum => ({
@@ -43,5 +45,45 @@ describe('takviye', () => {
     expect(s.durum.stok?.map((p) => p.urun)).toEqual(['yumurta']);
     expect(s.durum.sepet?.elle).toEqual([]);
     expect(kutuEkle(d, 'deneme').takviyeStok).toEqual({ deneme: 63 });
+  });
+
+  it('miktarı ve birimini programdan okur; güç (mg) miktar sayılmaz', () => {
+    expect(takviyeDozu('Glutamin 10 g')).toEqual({ miktar: 10, birim: 'g' });
+    expect(takviyeDozu('D vitamini 2 kapsül')).toEqual({ miktar: 2, birim: 'adet' });
+    expect(takviyeDozu('Berberin x2')).toEqual({ miktar: 2, birim: 'adet' });
+    expect(takviyeDozu('Şurup 5 ml')).toEqual({ miktar: 5, birim: 'ml' });
+    expect(takviyeDozu('Demir 20 mg')).toBeNull();
+    expect(takviyeDozu('Prebiyotik (400 ml su ile)')).toBeNull();
+    expect(takviyeDozu('Omega-3')).toBeNull();
+    expect(takviyeAdi('Berberin x2')).toBe('Berberin');
+    expect(takviyeAdi('Prebiyotik (400 ml su ile)')).toBe('Prebiyotik');
+  });
+
+  it('gramlı takviyede kalan gramdan düşer, gün günlük gramla bulunur', () => {
+    let d = durum({
+      program: { takviye: 'Sabah: Glutamin 10 g, D3 2 kapsül\nAkşam: Glutamin 10 g' },
+      takviyeStok: { glutamin: 340, d3: 30 },
+    });
+    expect(takviyeRafi(d).get('glutamin')).toMatchObject({
+      birim: 'g',
+      kez: 2,
+      alim: 10,
+      gunluk: 20,
+      gun: 17,
+    });
+    expect(takviyeRafi(d).get('d3')).toMatchObject({ birim: 'adet', gunluk: 2, gun: 15 });
+    d = takviyeIsaretle(d, BUGUN, 'Sabah', ['Glutamin 10 g', 'D3 2 kapsül']);
+    expect(d.takviyeStok).toEqual({ glutamin: 330, d3: 28 });
+    d = takviyeIsaretle(d, BUGUN, 'Sabah', ['Glutamin 10 g', 'D3 2 kapsül']);
+    expect(d.takviyeStok).toEqual({ glutamin: 340, d3: 30 });
+  });
+
+  it('elle seçilen alım ve birim programdakinin önüne geçer', () => {
+    let d = durum({ program: { takviye: 'Sabah: Kreatin' }, takviyeStok: { kreatin: 30 } });
+    d = birimYaz(d, 'kreatin', 'g');
+    expect(d.takviyeStok).toEqual({});
+    d = alimYaz(dozYaz(d, 'kreatin', 300), 'kreatin', 5);
+    expect(takviyeRafi(d).get('kreatin')).toMatchObject({ birim: 'g', alim: 5, gun: 60 });
+    expect(takviyeIsaretle(d, BUGUN, 'Sabah', ['Kreatin']).takviyeStok).toEqual({ kreatin: 295 });
   });
 });

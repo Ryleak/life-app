@@ -17,12 +17,12 @@ import Pencere from './Pencere';
 const ORNEK = {
   ogun: 'Kahvaltı: 2 yumurta, 50 g lor, 1 dilim ekmek\nÖğle:\n150 g tavuk / hindi\n50 g pirinç\nyeşillik',
   spor: 'Bacak:\nLeg extension 3x12 60 sn 30 kg\nPlank 60 sn + Crunch 15 tekrar 2 tur\nTempolu yürüyüş 45 dk',
-  takviye: 'Sabah: D3, omega-3\nYatmadan önce: magnezyum 1 tablet',
+  takviye: 'Sabah: D3 2 kapsül, omega-3\nAkşam: glutamin 10 g\nYatmadan önce: magnezyum 1 tablet',
 };
 const YARDIM = {
   ogun: 'Öğün adından sonra iki nokta koy. Seçenekleri / ile ayır.',
   spor: 'Her satıra bir hareket. Süperset için araya + koy.',
-  takviye: 'Önce zaman, iki nokta, sonra takviyeler.',
+  takviye: 'Önce zaman, iki nokta, sonra takviyeler. Miktarı yanına yaz: 2 kapsül, 10 g, 5 ml.',
 };
 const BIRAK = 'Değişiklik kaydedilmedi. Yine de kapatılsın mı?';
 
