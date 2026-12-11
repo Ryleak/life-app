@@ -1,0 +1,48 @@
+{
+  "ad": "Tavada domatesli mezgit, domates ve biber",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Balığı bu karışıma bula.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt. Balığı koy, 4 dakika oynatma. Geniş spatulayla bir kez çevirip 8 dakikaya tamamla. Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Biberi ekle 2 dakika çevir, sonra domatesi koy; toplam 6 dakikada suyunu salıp koyulaşsın.",
+    "Balığı geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

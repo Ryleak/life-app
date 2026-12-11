@@ -1,0 +1,48 @@
+{
+  "ad": "Fırında baharatlı tavuk, kabak ve biber",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 32,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 3
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    }
+  ],
+  "adimlar": [
+    "Tavuk göğsünü kâğıt havluyla kurula, 3 cm'lik küpler doğra. Parçalar aynı boyda olsun ki birlikte pişsin. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Kırmızı toz biber, sarımsak tozu, kimyon, yağ ve tuzu karıştır. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Tavuğu ve sebzeyi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 20 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın parçayı kes: içi bembeyaz, akan su berrak olmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

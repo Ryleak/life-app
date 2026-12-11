@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında domatesli tavuk but, patates",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 42,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 180
+    },
+    {
+      "urun": "patates",
+      "miktar": 180
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kemiksiz, derisiz tavuk budunu kurula, 4 cm'lik parçalara böl. But, göğüs gibi kurumaz; birkaç dakika fazla kalsa da sulu olur. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Patatesi soy, 2 cm'lik küpler doğra. Soğuk suda 5 dakika bekletip iyice kurula; nişastası gider, çıtır olur.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Patatesi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Tavuğu ve patatesi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 30 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın parçayı kes: pembelik kalmamalı, suyu berrak akmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

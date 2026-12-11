@@ -1,0 +1,48 @@
+{
+  "ad": "Fırında soyalı ballı karides, kuşkonmaz",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 24,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "kuskonmaz",
+      "miktar": 150
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 15
+    },
+    {
+      "urun": "bal",
+      "miktar": 8
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 4
+    },
+    {
+      "urun": "susam",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 9
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Kuşkonmazın dibindeki odunsu kısmı kır, gerisini ikiye böl.",
+    "Soya sosu, bal ve rendelenmiş zencefili karıştır; soya tuzlu olduğu için ayrıca tuz koyma. Yağı da kat. Karidesi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Kuşkonmazı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Karidesi ve kuşkonmazı tepsiye tek sıra yay; üst üste gelirse kızarmaz. 12 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir.",
+    "Tabağa al, sıcak ye. Susamı üstüne serp."
+  ]
+}

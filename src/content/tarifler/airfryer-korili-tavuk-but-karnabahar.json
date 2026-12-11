@@ -1,0 +1,45 @@
+{
+  "ad": "Airfryer körili tavuk but, karnabahar",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 26,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 180
+    },
+    {
+      "urun": "karnabahar",
+      "miktar": 200
+    },
+    {
+      "urun": "kori",
+      "miktar": 2
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Kemiksiz, derisiz tavuk budunu kurula, 4 cm'lik parçalara böl. But, göğüs gibi kurumaz; birkaç dakika fazla kalsa da sulu olur. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Karnabaharı lokma büyüklüğünde çiçeklere ayır, yıka ve iyice kurula.",
+    "Köri, zerdeçal, yağ, limon suyu ve tuzu karıştır. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 195 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Tavuğu sepete tek sıra yay, 3 dakika pişir. Yarısında sepeti bir kez salla.",
+    "Karnabaharı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, yanına ekle, 13 dakika daha pişir.",
+    "En kalın parçayı kes: pembelik kalmamalı, suyu berrak akmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

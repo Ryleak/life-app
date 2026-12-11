@@ -1,0 +1,48 @@
+{
+  "ad": "Tavada acılı tavuk but, kabak ve biber",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 27,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 180
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kemiksiz, derisiz tavuk budunu kurula, 4 cm'lik parçalara böl. But, göğüs gibi kurumaz; birkaç dakika fazla kalsa da sulu olur. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Yağ, biber salçası, pul biber, kimyon ve bir kaşık suyu ez. Tavuğu bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Butları orta ateşte tek sıra yay, 4 dakika dokunma. Sonra iki dakikada bir çevirerek 13 dakikaya tamamla. En kalın parçayı kes: pembelik kalmamalı, suyu berrak akmalı. Termometren varsa 74 derece. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Kabağı ve biberi ekle, yüksek ateşte 6 dakika çevir. Diri kalsın, sulanmasın.",
+    "Tavuğu geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

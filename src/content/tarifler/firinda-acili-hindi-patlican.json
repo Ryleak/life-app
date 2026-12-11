@@ -1,0 +1,45 @@
+{
+  "ad": "Fırında acılı hindi, patlıcan",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "patlican",
+      "miktar": 180
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Hindi göğsünü kurula, liflerine dik yönde parmak kalınlığında şeritler kes; böyle kesince yumuşak kalır. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Patlıcanı alacalı soy, 2 cm'lik küpler doğra, tuzlayıp 10 dakika beklet. Yıkayıp sıkarak kurula; acısı gider.",
+    "Yağ, biber salçası, pul biber, kimyon ve bir kaşık suyu ez. Hindiyi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Patlıcanı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 8 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Hindiyi ekle, üst üste gelmesin. 20 dakika daha pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın şeridi kes: içi beyaz olmalı, pembelik kalmamalı. Daha uzun tutma, hindi çabuk kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

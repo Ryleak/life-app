@@ -1,0 +1,38 @@
+{
+  "ad": "Tavada biberli lorlu yumurta",
+  "ozet": "Tek tava, bol protein.",
+  "sure": 11,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "lor",
+      "miktar": 100
+    },
+    {
+      "urun": "biber",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Biberi ince halka doğra.",
+    "Yağda orta ateşte 4 dakika, kenarları kızarana kadar çevir.",
+    "Loru ekle, 1 dakika ısıt; fazla durursa sulanır.",
+    "Yumurtaları üstüne kır, çatalla dağıt.",
+    "2-3 dakikada tamamen katılaşınca kapat, pul biberi serp."
+  ]
+}

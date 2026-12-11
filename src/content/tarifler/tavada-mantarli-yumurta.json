@@ -1,0 +1,37 @@
+{
+  "ad": "Tavada mantarlı yumurta",
+  "ozet": "On iki dakikada doyuran kahvaltı.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "mantar",
+      "miktar": 120
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 5
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Mantarı nemli bezle sil, ince dilimle.",
+    "Tavayı yüksek ateşte ısıt, yağı koy. Mantarı tek kat yay, 3 dakika dokunma; kızarsın.",
+    "Karıştırıp 2 dakika daha çevir. Tuzu şimdi at; erken atarsan sulanır.",
+    "Ateşi orta yap. Çırpılmış yumurtayı dök, kenardan ortaya çekerek 2 dakikada katılaştır.",
+    "Ocağı kapat, karabiber ve maydanozu serp."
+  ]
+}

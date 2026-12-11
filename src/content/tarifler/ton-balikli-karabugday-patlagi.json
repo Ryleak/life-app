@@ -1,0 +1,41 @@
+{
+  "ad": "Ton balıklı karabuğday patlağı",
+  "ozet": "Çıtır, doyurucu, altı dakikalık.",
+  "sure": 6,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "ocaksiz",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 120
+    },
+    {
+      "urun": "karabugday-patlagi",
+      "miktar": 40
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 80
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 5
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 4
+    }
+  ],
+  "adimlar": [
+    "Ton balığını süz, çatalla ufala.",
+    "Salatalığı minik küp doğra, dereotunu ince kıy.",
+    "Balık, salatalık, dereotu, limon ve yağı karıştır.",
+    "Karabuğday patlaklarının üstüne yemeden hemen önce paylaştır; beklerse yumuşar."
+  ]
+}

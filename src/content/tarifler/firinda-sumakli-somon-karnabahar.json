@@ -1,0 +1,45 @@
+{
+  "ad": "Fırında sumaklı somon, karnabahar",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 37,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "karnabahar",
+      "miktar": 200
+    },
+    {
+      "urun": "sumak",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Karnabaharı lokma büyüklüğünde çiçeklere ayır, yıka ve iyice kurula.",
+    "Sumak, kuru nane, yağ, limon suyu ve tuzu karıştır. Somonu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Karnabaharı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 11 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Somonu ekle, üst üste gelmesin. 14 dakika daha pişir. Balığı çevirme, dağılır.",
+    "Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

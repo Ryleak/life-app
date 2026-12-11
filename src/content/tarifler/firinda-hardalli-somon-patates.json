@@ -1,0 +1,45 @@
+{
+  "ad": "Fırında hardallı somon, patates",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 42,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "patates",
+      "miktar": 180
+    },
+    {
+      "urun": "hardal",
+      "miktar": 12
+    },
+    {
+      "urun": "bal",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 9
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Patatesi soy, 2 cm'lik küpler doğra. Soğuk suda 5 dakika bekletip iyice kurula; nişastası gider, çıtır olur.",
+    "Hardal, bal, karabiber, bir tutam tuz ve bir kaşık suyu çırp. Yağı da kat. Somonu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Patatesi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 16 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Somonu ekle, üst üste gelmesin. 14 dakika daha pişir. Balığı çevirme, dağılır.",
+    "Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

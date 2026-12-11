@@ -1,0 +1,44 @@
+{
+  "ad": "Airfryer hardallı somon, kuşkonmaz",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 20,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "kuskonmaz",
+      "miktar": 150
+    },
+    {
+      "urun": "hardal",
+      "miktar": 12
+    },
+    {
+      "urun": "bal",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 9
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Kuşkonmazın dibindeki odunsu kısmı kır, gerisini ikiye böl.",
+    "Hardal, bal, karabiber, bir tutam tuz ve bir kaşık suyu çırp. Yağı da kat. Somonu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 190 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Kuşkonmazı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Somonu ve kuşkonmazı sepete tek sıra yay; üst üste gelirse kızarmaz. 10 dakika pişir. Balığı çevirme, dağılır.",
+    "Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

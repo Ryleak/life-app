@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada dereotlu mezgit, kuşkonmaz",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "kuskonmaz",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 6
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Kuşkonmazın dibindeki odunsu kısmı kır, gerisini ikiye böl.",
+    "İnce kıyılmış dereotu, ezilmiş sarımsak, yağ, limon suyu ve tuzu karıştır. Balığı bu karışıma bula.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt. Balığı koy, 4 dakika oynatma. Geniş spatulayla bir kez çevirip 8 dakikaya tamamla. Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Kuşkonmazı ekle, 6 dakika, rengi parlak yeşile dönene kadar çevir.",
+    "Balığı geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

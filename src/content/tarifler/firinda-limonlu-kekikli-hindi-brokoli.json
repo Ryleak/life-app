@@ -1,0 +1,45 @@
+{
+  "ad": "Fırında limonlu kekikli hindi, brokoli",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 32,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 180
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Hindi göğsünü kurula, liflerine dik yönde parmak kalınlığında şeritler kes; böyle kesince yumuşak kalır. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Brokoliyi küçük çiçeklere ayır, sapını soyup ince dilimle; sapı da yenir.",
+    "Yağ, limon suyu, kekik, sarımsak tozu, tuz ve karabiberi çırp. Hindiyi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Hindiyi tepsiye tek sıra yay, 5 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "Brokoliyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, yanına ekle, 15 dakika daha pişir.",
+    "En kalın şeridi kes: içi beyaz olmalı, pembelik kalmamalı. Daha uzun tutma, hindi çabuk kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "Ton balıklı avokado tabağı",
+  "ozet": "Ocağı açmadan öğle yemeği.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "ocaksiz",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 120
+    },
+    {
+      "urun": "avokado",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Ton balığını süzgeçte iyice süz.",
+    "Avokadoyu ikiye böl, çekirdeğini çıkar, kaşıkla al; limon suyu ve tuzla ez. Limon kararmasını önler.",
+    "Domatesi küçük doğra, avokadoya kat.",
+    "Yeşilliği yıka, kurula, tabağa yay.",
+    "Avokadoyu ve ton balığını üstüne koy, karabiber çek."
+  ]
+}

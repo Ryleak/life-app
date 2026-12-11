@@ -1,0 +1,48 @@
+{
+  "ad": "Tavada soyalı ballı karides, karışık sebze",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 180
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 15
+    },
+    {
+      "urun": "bal",
+      "miktar": 8
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 4
+    },
+    {
+      "urun": "susam",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Donmuş sebzeyi çözdürme, paketten doğrudan kullan; çözülünce hamurlaşır.",
+    "Soya sosu, bal ve rendelenmiş zencefili karıştır; soya tuzlu olduğu için ayrıca tuz koyma. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt, yağı gezdir; tava kızmazsa et suyunu bırakır. Karidesi tek sıra yay, altı pembeleşince çevir, 4 dakikaya tamamla. Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Donmuş sebzeyi at, yüksek ateşte 7 dakika, suyu uçana kadar çevir.",
+    "Karidesi geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Tabağa al, sıcak ye. Susamı üstüne serp."
+  ]
+}

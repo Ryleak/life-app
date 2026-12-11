@@ -1,9 +1,11 @@
+import { serp, TEMEL } from './bunuYap';
 import type { Durum } from './depo';
-import { listeDisi, makroHesapla, type OzelBesin } from './diyet';
+import { listeDisi, makroHesapla, tarifMakro, type OzelBesin } from './diyet';
 import { eksikler, gunKaydi, gunYaz, secimAnahtari, seciliKalemler } from './gunluk';
-import { oneriler, tarifAra, type UygulamaTarifi } from './oneri';
+import { tarifAra, type UygulamaTarifi } from './oneri';
 import type { Kalem, Makro, Ogun } from './program';
 import type { Ihtiyac, Parti } from './stok';
+import type { Alet, OgunTuru } from './tarif';
 
 export interface OgunYemegi {
   tarif: UygulamaTarifi;
@@ -64,7 +66,6 @@ export interface Pisirilecek extends OgunYemegi {
   makro: (ozel?: OzelBesin) => Makro;
 }
 
-const ONERI = 30;
 const yuvarla = (n: number) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10);
 const birKisilik = (t: UygulamaTarifi): Kalem[] =>
   t.malzemeler.map((m) => ({
@@ -94,10 +95,74 @@ function hazirla(o: Ogun, y: OgunYemegi, uyuyor: boolean): Pisirilecek {
   };
 }
 
+/** Yemeğin pişirildiği yer; yazılmamışsa yapılışından anlaşılır. */
+export function pisirmeSekli(t: UygulamaTarifi): Alet | undefined {
+  if (t.alet) return t.alet;
+  const metin = [t.ad, ...t.adimlar].join(' ').toLocaleLowerCase('tr');
+  if (metin.includes('airfryer')) return 'airfryer';
+  if (metin.includes('fırın')) return 'firin';
+  if (/tencere|haşla/.test(metin)) return undefined;
+  if (/(^|\s)tava/.test(metin)) return 'tava';
+  return /piş|kavur|kızar|ocak|kayna|sote|ızgara|tost|közle|demle|ısıt|mikrodalga|erit/.test(metin)
+    ? undefined
+    : 'ocaksiz';
+}
+
+export const HIZLI_DK = 15;
+export type Suzgec = Alet | 'hizli';
+const suzgecten = (t: UygulamaTarifi, s: Suzgec | null) =>
+  s === null || (s === 'hizli' ? t.sure <= HIZLI_DK : pisirmeSekli(t) === s);
+
+const ET =
+  /tavuk|hindi|kiyma|kusbasi|biftek|bonfile|pirzola|mezgit|somon|levrek|cipura|hamsi|karides|balig/;
+const SUTLU = /^yumurta$|^lor$|peynir|kasar|yulaf/;
+
+/** Öğünde yenebilecek tarif türleri. */
+export function ogunTurleri(o: Ogun): OgunTuru[] {
+  const ad = o.ad.toLocaleLowerCase('tr');
+  if (/kahvalt|sabah/.test(ad)) return ['kahvalti'];
+  if (/ara|atıştır|gece/.test(ad)) return ['atistirmalik', 'kahvalti'];
+  const l = o.satirlar.flat().flatMap((k) => k.urun ?? []);
+  if (!l.some((u) => ET.test(u)) && l.some((u) => SUTLU.test(u))) return ['kahvalti'];
+  return ['ana', 'salata'];
+}
+const EN_AZ: Record<OgunTuru, number> = {
+  kahvalti: 10,
+  ana: 18,
+  salata: 18,
+  corba: 18,
+  atistirmalik: 8,
+};
+
+/** Seçilmemiş tek yemek; öğünün malzemeleriyle yapılıyorsa programdaki miktarlarla. */
+export function yemekHazirla(o: Ogun, tarif: UygulamaTarifi): Pisirilecek {
+  const [y] = ogunYemekleri(o, [tarif], 1);
+  // Programda olmayan malzemesi varsa kalorisi ve stoku tarifin kendisinden hesaplanır.
+  return hazirla(o, y ?? { tarif, yok: [], secim: {} }, y?.yok.length === 0);
+}
+
+const AZAMI = 60;
+const CESIT_ARAMA = 8;
+
+/** Sırayı az bozarak, art arda aynı etle ve aynı yerde pişen yemek gelmesini önler. */
+function cesitli(l: Pisirilecek[]): Pisirilecek[] {
+  const kalan = [...l];
+  const cikan: Pisirilecek[] = [];
+  const et = (x?: Pisirilecek) => x?.tarif.malzemeler[0]?.urun;
+  const yer = (x?: Pisirilecek) => x && pisirmeSekli(x.tarif);
+  while (kalan.length > 0) {
+    const son = cikan.at(-1);
+    const aday = kalan.slice(0, CESIT_ARAMA);
+    let i = aday.findIndex((x) => et(x) !== et(son) && yer(x) !== yer(son));
+    if (i < 0) i = aday.findIndex((x) => yer(x) !== yer(son));
+    cikan.push(...kalan.splice(Math.max(i, 0), 1));
+  }
+  return cikan;
+}
+
 /**
- * Öğün için gezilecek yemekler: önce öğünün malzemeleriyle yapılanlar,
- * içlerinde mutfakta eksiği az olan.
- * Arama yazılınca bütün tarifler, eksiği az olan önde. `secili` her zaman listededir.
+ * Öğün için önerilecek yemekler; programa uyan, malzemesi evde olan, kolay ve proteinli önde.
+ * Aramada bütün tariflere bakılır. `secili` her zaman listededir.
  */
 export function pisirilecekler(
   o: Ogun,
@@ -106,21 +171,44 @@ export function pisirilecekler(
   bugun: string,
   arama = '',
   secili?: string,
+  suzgec: Suzgec | null = null,
 ): Pisirilecek[] {
-  const bulunan = tarifler.filter((t) => tarifAra(t, arama));
-  const uyan = ogunYemekleri(o, bulunan, bulunan.length);
-  const eksik = (x: Pisirilecek) => eksikler(stok, x.malzemeler, bugun).length;
-  const l = uyan
-    .map((y) => hazirla(o, y, true))
-    .sort((a, b) => a.yok.length - b.yok.length || eksik(a) - eksik(b))
-    .slice(0, arama.trim() ? undefined : ONERI);
-  const var_ = new Set(l.map((x) => x.tarif.id));
-  const kalan = bulunan.filter((t) => !var_.has(t.id) && (arama.trim() !== '' || t.id === secili));
-  for (const { tarif } of oneriler(kalan, stok, bugun)) {
-    const y = uyan.find((x) => x.tarif.id === tarif.id);
-    l.push(hazirla(o, y ?? { tarif, yok: [], secim: {} }, y !== undefined));
-  }
-  return l;
+  const araniyor = arama.trim() !== '';
+  const turler = ogunTurleri(o);
+  const l = tarifler
+    .filter((t) => t.id === secili || suzgecten(t, suzgec))
+    .filter((t) => tarifAra(t, arama))
+    .map((t) => yemekHazirla(o, t))
+    .filter(
+      ({ tarif: t, uyuyor, yok }) =>
+        araniyor ||
+        uyuyor ||
+        yok.length > 0 ||
+        t.id === secili ||
+        (turler.includes(t.ogun) && tarifMakro(t).protein >= EN_AZ[t.ogun]),
+    )
+    .map((x) => {
+      const t = x.tarif;
+      const sekil = pisirmeSekli(t);
+      const puan =
+        (x.uyuyor ? -3 : x.yok.length > 0 ? -1.5 : 0) +
+        eksikler(stok, x.malzemeler, bugun).reduce(
+          (n, k) => n + (k.urun && TEMEL.has(k.urun) ? 0.1 : 1.2),
+          0,
+        ) +
+        t.sure / 20 -
+        Math.min(tarifMakro(t).protein, 50) / 25 -
+        (sekil === 'airfryer' || sekil === 'firin' ? 0.8 : sekil ? 0.4 : 0) +
+        (t.bulasik ?? 2) * 0.2 +
+        serp(t.id + bugun) * 0.4;
+      return { x, puan };
+    })
+    .sort((a, b) => a.puan - b.puan)
+    .map(({ x }) => x);
+  if (araniyor) return l;
+  const ilk = cesitli(l).slice(0, AZAMI);
+  const s = l.find((x) => x.tarif.id === secili);
+  return s && !ilk.includes(s) ? [s, ...ilk] : ilk;
 }
 
 /** Öğünde yapılacak yemeği yazar; öğüne uymayan yemek öğünün malzemesinin yerine geçer. */

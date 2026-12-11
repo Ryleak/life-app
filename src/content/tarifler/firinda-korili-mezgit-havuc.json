@@ -1,0 +1,45 @@
+{
+  "ad": "Fırında körili mezgit, havuç",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "havuc",
+      "miktar": 150
+    },
+    {
+      "urun": "kori",
+      "miktar": 2
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Havucu soy, yarım parmak kalınlığında çubuklar kes; ince çubuk çabuk pişer.",
+    "Köri, zerdeçal, yağ, limon suyu ve tuzu karıştır. Balığı bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Havucu kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 14 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Balığı ekle, üst üste gelmesin. 14 dakika daha pişir. Balığı çevirme, dağılır.",
+    "Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır.",
+    "Tabağa al, sıcak ye."
+  ]
+}

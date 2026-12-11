@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada hardallı biftek, mantar",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 160
+    },
+    {
+      "urun": "mantar",
+      "miktar": 160
+    },
+    {
+      "urun": "hardal",
+      "miktar": 12
+    },
+    {
+      "urun": "bal",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Eti pişirmeden 20 dakika önce dolaptan çıkar, kurula, liflerine dik yönde ince şeritler kes. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Mantarı nemli bezle sil, yıkama; suyu emer. Dörde böl.",
+    "Hardal, bal, karabiber, bir tutam tuz ve bir kaşık suyu çırp. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt, yağı gezdir; tava kızmazsa et suyunu bırakır. Eti tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 5 dakikaya tamamla. Şeritlerin dışı kahverengi, içi pişmiş olunca hemen al; beklerse sertleşir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Mantarı ekle, yüksek ateşte 6 dakika, suyunu salıp çekene kadar çevir.",
+    "Eti geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

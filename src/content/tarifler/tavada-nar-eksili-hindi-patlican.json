@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada nar ekşili hindi, patlıcan",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 27,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "patlican",
+      "miktar": 180
+    },
+    {
+      "urun": "nar-eksisi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Hindi göğsünü kurula, liflerine dik yönde parmak kalınlığında şeritler kes; böyle kesince yumuşak kalır. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Patlıcanı alacalı soy, 2 cm'lik küpler doğra, tuzlayıp 10 dakika beklet. Yıkayıp sıkarak kurula; acısı gider.",
+    "Nar ekşisi, pul biber, sarımsak tozu ve tuzu karıştır. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt, yağı gezdir; tava kızmazsa et suyunu bırakır. Hindiyi tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 8 dakikaya tamamla. En kalın şeridi kes: içi beyaz olmalı, pembelik kalmamalı. Daha uzun tutma, hindi çabuk kurur. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Patlıcanı ve 2 kaşık suyu ekle, kapağı kapat, orta ateşte 11 dakika, arada çevirerek yumuşat.",
+    "Hindiyi geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

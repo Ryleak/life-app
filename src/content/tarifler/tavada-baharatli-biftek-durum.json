@@ -1,0 +1,52 @@
+{
+  "ad": "Tavada baharatlı biftek dürüm",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 160
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 3
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "lavas",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Eti pişirmeden 20 dakika önce dolaptan çıkar, kurula, liflerine dik yönde ince şeritler kes. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Kırmızı toz biber, sarımsak tozu, kimyon, yağ ve tuzu karıştır. Eti bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Eti tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 5 dakikaya tamamla. Şeritlerin dışı kahverengi, içi pişmiş olunca hemen al; beklerse sertleşir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Kabağı ve biberi ekle, yüksek ateşte 6 dakika çevir. Diri kalsın, sulanmasın.",
+    "Eti geri koy, birlikte 1 dakika ısıt.",
+    "Lavaşı 20 saniye ısıt ki kırılmasın. Ortasına diz, altını içe katla, sıkıca sar."
+  ]
+}

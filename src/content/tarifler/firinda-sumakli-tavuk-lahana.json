@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında sumaklı tavuk, lahana",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 34,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "lahana",
+      "miktar": 180
+    },
+    {
+      "urun": "sumak",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Tavuk göğsünü kâğıt havluyla kurula, 3 cm'lik küpler doğra. Parçalar aynı boyda olsun ki birlikte pişsin. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Lahanayı incecik şeritler kes, bir tutam tuzla 1 dakika ovala; çabuk yumuşar.",
+    "Sumak, kuru nane, yağ, limon suyu ve tuzu karıştır. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Lahanayı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Tavuğu ve lahanayı tepsiye tek sıra yay; üst üste gelirse kızarmaz. 22 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın parçayı kes: içi bembeyaz, akan su berrak olmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "ad": "Fırında domatesli levrek, kabak ve biber",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 32,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "levrek",
+      "miktar": 180
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Levrek filetoyu kurula, derisine keskin bıçakla iki çizik at; pişerken kıvrılmaz.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Levreği bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 6 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Levreği ekle, üst üste gelmesin. 14 dakika daha pişir. Balığı çevirme, dağılır.",
+    "Çatalla ayrılıyor ve eti mat beyazsa hazırdır.",
+    "Tabağa al, sıcak ye."
+  ]
+}

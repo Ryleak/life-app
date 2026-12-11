@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada limonlu kekikli köfte, ıspanak",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 21,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yagsiz-kiyma",
+      "miktar": 160
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 120
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kıymayı bir tutam tuz ve karabiberle 2 dakika yoğur. Elini ıslatıp 5 yassı köfte yap, ortalarına parmağınla hafifçe bastır; pişerken şişmez.",
+    "Ispanağı bol suda iki kez yıka, süz, iri doğra.",
+    "Yağ, limon suyu, kekik, sarımsak tozu, tuz ve karabiberi çırp. Köfteleri bu karışıma bula.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt. Köfteleri diz, 4 dakika dokunma, çevir. İki yüzü kızarınca ateşi kıs, 10 dakikaya tamamla. Bir köfteyi ortadan kes: içinde pembelik kalmamalı. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Ispanağı ekle, 3 dakikada sönünce kapat; fazla durursa sulanır.",
+    "Köfteleri geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

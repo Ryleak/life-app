@@ -1,0 +1,35 @@
+{
+  "ad": "Tavada hindi fümeli omlet",
+  "ozet": "Eti hazır, sadece katla.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "hindi-fume",
+      "miktar": 50
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 4
+    }
+  ],
+  "adimlar": [
+    "Füme hindiyi şerit, domatesi küçük küp doğra.",
+    "Yumurtaları bir çimdik tuzla 30 saniye, köpürene kadar çırp.",
+    "Yapışmaz tavayı orta ateşte yağla, yumurtayı dök, tavayı eğerek yay.",
+    "Altı tutunca, üstü hâlâ ıslakken hindiyi ve domatesi yarısına koy.",
+    "İkiye katla, kapağı kapat, 2 dakika kısık ateşte tut. İçi akışkan kalmamalı.",
+    "Tabağa kaydır."
+  ]
+}

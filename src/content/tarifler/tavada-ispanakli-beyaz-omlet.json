@@ -1,0 +1,39 @@
+{
+  "ad": "Tavada ıspanaklı beyaz omlet",
+  "ozet": "Yağı düşük, proteini yüksek.",
+  "sure": 10,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta-beyazi",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 4
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Ispanağı iki su yıka, süz, iri doğra.",
+    "Tavada yağın yarısıyla 1 dakika çevir, sönünce suyunu süz.",
+    "Yumurta beyazını ve bir bütün yumurtayı tuzla çırp.",
+    "Kalan yağı gezdir, yumurtayı ıspanağın üstüne dök.",
+    "Kapağı kapat, kısık ateşte 4 dakika pişir; üstü de kurumalı.",
+    "Karabiberi serp, katla."
+  ]
+}

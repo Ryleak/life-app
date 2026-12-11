@@ -161,9 +161,13 @@ export function OgunIcerik({
           </div>
           <p class="soluk">Dışarıda yersen mutfaktan düşmez.</p>
           <Kart
-            href={adresYap('pisir', o.ad)}
+            href={yemek ? adresYap('yemek', `${yemek.id}/${o.ad}`) : adresYap('pisir', o.ad)}
             ad={yemek ? yemek.ad : 'Ne pişireyim?'}
-            ozet={yemek ? 'Seçtiğin yemek: tarife bak ya da değiştir' : 'Önerilere bak, yemek ara'}
+            ozet={
+              yemek
+                ? 'Seçtiğin yemek: yapılışına bak ya da değiştir'
+                : 'Airfryer, fırın, pratik: yüzlerce yemek'
+            }
           />
         </>
       )}

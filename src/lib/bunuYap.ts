@@ -18,7 +18,7 @@ export const yemekSemasi = z.looseObject({
 export const EN_AZ_PROTEIN = 25;
 const TEKRAR_GUN = 5;
 /** Çoğu evde duran; eksikliği yemeği geriye atmasın. */
-const TEMEL = new Set(
+export const TEMEL = new Set(
   'zeytinyagi tereyagi tuz karabiber pul-biber kekik kimyon kirmizi-toz-biber sarimsak-tozu kori sarimsak limon limon-suyu sogan'.split(
     ' ',
   ),
@@ -29,7 +29,7 @@ export interface YemekOnerisi extends Oneri {
 }
 
 /** Güne göre değişen, gün içinde sabit kalan 0-1 arası sayı. */
-function serp(metin: string): number {
+export function serp(metin: string): number {
   let h = 2166136261;
   for (const c of metin) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return (h >>> 0) / 2 ** 32;

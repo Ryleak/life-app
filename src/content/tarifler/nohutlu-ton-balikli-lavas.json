@@ -1,0 +1,42 @@
+{
+  "ad": "Nohutlu ton balıklı lavaş",
+  "ozet": "Beslenme çantasına girer.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "ocaksiz",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 100
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 80
+    },
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Nohudu süz, yıka, çatalla iri iri ez.",
+    "Süzülmüş ton balığını, limonu, kimyonu ve tuzu ekle, karıştır.",
+    "Domatesi ince dilimle, çekirdeğini al; dürümü ıslatmasın.",
+    "Lavaşın alt üçte birine yay, altını içe katla, sıkıca sar.",
+    "Hemen yemeyeceksen kâğıda sarıp dolapta tut, aynı gün ye."
+  ]
+}

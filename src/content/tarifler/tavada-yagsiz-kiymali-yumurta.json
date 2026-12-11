@@ -1,0 +1,38 @@
+{
+  "ad": "Tavada yağsız kıymalı yumurta",
+  "ozet": "Uzun süre tok tutar.",
+  "sure": 16,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yagsiz-kiyma",
+      "miktar": 80
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "domates",
+      "miktar": 80
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Tavayı yağsız ısıt, kıymayı ufalayarak 5-6 dakika kavur; pembelik kalmasın.",
+    "Kimyon, pul biber ve tuzu ekle, 30 saniye çevir.",
+    "Küçük doğranmış domatesi kat, 3 dakikada suyunu çeksin.",
+    "İki çukur aç, yumurtaları kır, kapağı kapat.",
+    "Kısık ateşte 4 dakika, akı tamamen katılaşana kadar pişir."
+  ]
+}

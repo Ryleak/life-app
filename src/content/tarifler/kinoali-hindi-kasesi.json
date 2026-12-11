@@ -1,0 +1,45 @@
+{
+  "ad": "Kinoalı hindi kâsesi",
+  "ozet": "Dolapta ertesi güne de kalır.",
+  "sure": 28,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 2,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "kinoa",
+      "miktar": 50
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 80
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kinoayı ince süzgeçte 1 dakika yıka; acı tadı gider.",
+    "110 ml suyla kapağı kapalı, kısık ateşte 13 dakika pişir, 5 dakika dinlendir, çatalla kabart.",
+    "Hindiyi şerit kes, kimyon ve tuzla ov. Kızgın tavada yağın yarısıyla 7-8 dakika, pembelik kalmayana kadar çevir.",
+    "Biberi küçük doğra, son 2 dakikada tavaya at.",
+    "Hepsini maydanoz, limon ve kalan yağla karıştır."
+  ]
+}

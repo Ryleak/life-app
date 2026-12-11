@@ -1,0 +1,34 @@
+{
+  "ad": "Airfryer yumurtalı biber halkaları",
+  "ozet": "Bulaşığı az, renkli kahvaltı.",
+  "sure": 14,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "bulasik": 0,
+  "malzemeler": [
+    {
+      "urun": "kapya-biber",
+      "miktar": 120
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Biberi enine, 2 cm kalınlığında halkalar kes, çekirdeklerini al.",
+    "Sepete pişirme kâğıdı ser, kenarlarını yukarı kıvır ki yumurta akmasın. Halkaları diz.",
+    "180 derecede 3 dakika önden pişir; biber yumuşar.",
+    "Yumurtaları bardakta çırp, tuzla, halkaların içine paylaştır.",
+    "180 derecede 6-7 dakika, ortası tamamen katılaşana kadar pişir.",
+    "Pul biber ve maydanoz serp."
+  ]
+}

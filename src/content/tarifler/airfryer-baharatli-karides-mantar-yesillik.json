@@ -1,0 +1,56 @@
+{
+  "ad": "Airfryer baharatlı karides, mantar, yeşillik",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "mantar",
+      "miktar": 160
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 3
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 60
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 60
+    },
+    {
+      "urun": "limon",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Mantarı nemli bezle sil, yıkama; suyu emer. Dörde böl.",
+    "Kırmızı toz biber, sarımsak tozu, kimyon, yağ ve tuzu karıştır. Karidesi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 200 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Mantarı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Karidesi ve mantarı sepete tek sıra yay; üst üste gelirse kızarmaz. 9 dakika pişir. Yarısında sepeti bir kez salla.",
+    "Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir.",
+    "Yeşilliği ve salatalığı doğra, limonu sık. Sıcak yemeği yeşilliğin üstüne koy; suyu sosu olur."
+  ]
+}

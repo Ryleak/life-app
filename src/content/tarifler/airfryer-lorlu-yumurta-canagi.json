@@ -1,0 +1,38 @@
+{
+  "ad": "Airfryer lorlu yumurta çanağı",
+  "ozet": "Kahvaltıda tek kap, yüksek protein.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "lor",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Airfryer'a sığan küçük bir fırın kabını yağla sil.",
+    "Domatesi küçük küp doğra, çekirdekli suyunu süz; sulu domates yumurtayı gevşetir.",
+    "Loru, domatesi, kekiği ve bir tutam tuzu kapta karıştırıp yay. Kaşıkla iki çukur aç.",
+    "Yumurtaları çukurlara kır.",
+    "170 derecede 10 dakika pişir. Akı bembeyaz olmalı; sarısını katı istersen 2 dakika daha tut.",
+    "Kap çok sıcak olur, bezle tut. 2 dakika bekleyip kaşıkla ye."
+  ]
+}
