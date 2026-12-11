@@ -35,6 +35,7 @@ export const KAYNAKLAR = [
   ['Kalori açığı: Murphy ve Koehler 2022', 'https://pubmed.ncbi.nlm.nih.gov/34623696/'],
   ['En az kalori: AHA/ACC/TOS 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/'],
   ['Protein: ISSN 2017', 'https://pubmed.ncbi.nlm.nih.gov/28642676/'],
+  ['Besin değerleri: USDA FoodData Central', 'https://fdc.nal.usda.gov/'],
   ['Yağ ve lif: EFSA 2010', 'https://www.efsa.europa.eu/en/press/news/nda100326'],
 ] as const;
 export type Hareket = keyof typeof HAREKET;
@@ -95,29 +96,55 @@ export const ogunBasina = (m: Makro, ogun: number): Makro => ({
   yag: Math.round(m.yag / ogun),
 });
 
-const BESIN = besin as unknown as Record<string, [number, number, number]>;
+/**
+ * 100 g/ml, adetli üründe 1 tane için: protein, lif hariç karbonhidrat, yağ, lif.
+ * Son alan USDA FoodData Central kimliğidir; "~" benzer üründen ya da tahmini demektir.
+ */
+type Besin = readonly [number, number, number, number, string];
+const BESIN = besin as unknown as Record<string, Besin>;
 
-/** Çiğ ve kuru tartıya göre yaklaşık değer. */
-export function makroHesapla(l: Pick<Ihtiyac, 'urun' | 'miktar'>[]): Makro {
-  let [protein, karb, yag] = [0, 0, 0];
+/** Kullanıcının paketten yazdığı protein, karbonhidrat ve yağ. */
+export const ozelBesinSemasi = z.record(
+  z.string(),
+  z.tuple([z.number().min(0), z.number().min(0), z.number().min(0)]),
+);
+export type OzelBesin = z.infer<typeof ozelBesinSemasi>;
+
+const deger = (id: string, ozel: OzelBesin): readonly number[] | undefined =>
+  Object.hasOwn(ozel, id) ? ozel[id] : (BESIN[id]?.slice(0, 4) as number[] | undefined);
+
+/** Paketten yazılmışsa o, değilse tablodaki değer. */
+export function urunBesini(id: string, ozel: OzelBesin = {}) {
+  const [protein = 0, karb = 0, yag = 0] = deger(id, ozel) ?? [];
+  const yazildi = Object.hasOwn(ozel, id);
+  return { protein, karb, yag, yazildi, yaklasik: !yazildi && BESIN[id]?.[4].startsWith('~') };
+}
+
+/** Çiğ ve kuru tartıya göre değer; enerji AB etiket kuralıyla (lif 2 kcal) bulunur. */
+export function makroHesapla(l: Pick<Ihtiyac, 'urun' | 'miktar'>[], ozel: OzelBesin = {}): Makro {
+  let [protein, karb, yag, lif] = [0, 0, 0, 0];
   for (const { urun, miktar } of l) {
-    const b = urun ? BESIN[urun] : undefined;
+    const b = urun ? deger(urun, ozel) : undefined;
     if (!urun || !b) continue;
     const kat = urunler[urun]?.birim === 'adet' ? miktar : miktar / 100;
-    protein += b[0] * kat;
-    karb += b[1] * kat;
-    yag += b[2] * kat;
+    protein += (b[0] ?? 0) * kat;
+    karb += (b[1] ?? 0) * kat;
+    yag += (b[2] ?? 0) * kat;
+    lif += (b[3] ?? 0) * kat;
   }
   return {
-    kcal: Math.round(protein * 4 + karb * 4 + yag * 9),
+    kcal: Math.round(protein * 4 + karb * 4 + yag * 9 + lif * 2),
     protein: Math.round(protein),
     karb: Math.round(karb),
     yag: Math.round(yag),
   };
 }
 
-export const tarifMakro = (t: UygulamaTarifi): Makro =>
-  makroHesapla(t.malzemeler.map((m) => ({ ...m, miktar: m.miktar / t.porsiyon })));
+export const tarifMakro = (t: UygulamaTarifi, ozel: OzelBesin = {}): Makro =>
+  makroHesapla(
+    t.malzemeler.map((m) => ({ ...m, miktar: m.miktar / t.porsiyon })),
+    ozel,
+  );
 
 export const yenir = (id: string): boolean => Object.hasOwn(BESIN, id);
 
@@ -156,8 +183,8 @@ const SERBEST = new Set([
 export const listeDisi = (t: UygulamaTarifi, yalniz: readonly string[]): Ihtiyac[] =>
   t.malzemeler.filter((m) => m.urun === null || (!SERBEST.has(m.urun) && !yalniz.includes(m.urun)));
 
-export function hedefeUygun(t: UygulamaTarifi, ogun: Makro): boolean {
-  const m = tarifMakro(t);
+export function hedefeUygun(t: UygulamaTarifi, ogun: Makro, ozel: OzelBesin = {}): boolean {
+  const m = tarifMakro(t, ozel);
   return m.kcal <= ogun.kcal * 1.15 && m.protein >= ogun.protein * 0.6;
 }
 
@@ -190,6 +217,7 @@ export function tabakOner(
   yalniz: readonly string[],
   ogun: Makro,
   sira: number,
+  ozel: OzelBesin = {},
 ): TabakOnerisi | null {
   const sec = (rol: Rol, kaydir: number): string | undefined => {
     const l = ROLLER[rol].filter((id) => yalniz.includes(id));
@@ -202,25 +230,30 @@ export function tabakOner(
   const yag = sec('yag', sira) ?? 'zeytinyagi';
 
   // Bir birim (gram ya da tane) başına değer.
-  const deger = (id: string, i: 0 | 1 | 2) =>
-    (BESIN[id]?.[i] ?? 0) / (urunler[id]?.birim === 'adet' ? 1 : 100);
+  const birimde = (id: string, i: 0 | 1 | 2) =>
+    (deger(id, ozel)?.[i] ?? 0) / (urunler[id]?.birim === 'adet' ? 1 : 100);
   const enCok = (id: string, gram: number) => (urunler[id]?.birim === 'adet' ? 4 : gram);
   let [pG, kG] = [0, 0];
   for (let i = 0; i < 6; i++) {
-    const sebzeden = (n: 0 | 1) => (sebze ? deger(sebze, n) * SEBZE_GRAM : 0);
+    const sebzeden = (n: 0 | 1) => (sebze ? birimde(sebze, n) * SEBZE_GRAM : 0);
     if (karb)
       kG = sinirla(
-        (ogun.karb - sebzeden(1) - deger(protein, 1) * pG) / deger(karb, 1),
+        (ogun.karb - sebzeden(1) - birimde(protein, 1) * pG) / Math.max(birimde(karb, 1), 0.001),
         0,
-        enCok(karb, deger(karb, 1) < 0.3 ? 400 : 160),
+        enCok(karb, birimde(karb, 1) < 0.3 ? 400 : 160),
       );
     pG = sinirla(
-      (ogun.protein - sebzeden(0) - (karb ? deger(karb, 0) * kG : 0)) / deger(protein, 0),
+      (ogun.protein - sebzeden(0) - (karb ? birimde(karb, 0) * kG : 0)) /
+        Math.max(birimde(protein, 0), 0.001),
       0,
-      enCok(protein, deger(protein, 1) > 0.3 ? 120 : 300),
+      enCok(protein, birimde(protein, 1) > 0.3 ? 120 : 300),
     );
   }
-  const yagG = sinirla((ogun.yag - deger(protein, 2) * pG) / deger(yag, 2), 0, 40);
+  const yagG = sinirla(
+    (ogun.yag - birimde(protein, 2) * pG) / Math.max(birimde(yag, 2), 0.001),
+    0,
+    40,
+  );
   const malzemeler = (
     [
       [protein, pG],
@@ -242,15 +275,20 @@ export function tabakOner(
       .map((m) => m.ad)
       .join(', '),
     malzemeler,
-    makro: makroHesapla(malzemeler),
+    makro: makroHesapla(malzemeler, ozel),
   };
 }
 
 /** Birbirinden farklı en çok `adet` tabak. */
-export function tabaklar(yalniz: readonly string[], ogun: Makro, adet = 3): TabakOnerisi[] {
+export function tabaklar(
+  yalniz: readonly string[],
+  ogun: Makro,
+  adet = 3,
+  ozel: OzelBesin = {},
+): TabakOnerisi[] {
   const l = new Map<string, TabakOnerisi>();
   for (let i = 0; i < 30 && l.size < adet; i++) {
-    const t = tabakOner(yalniz, ogun, i);
+    const t = tabakOner(yalniz, ogun, i, ozel);
     if (t) l.set(t.id, t);
   }
   return [...l.values()];
