@@ -1,0 +1,36 @@
+{
+  "ad": "Airfryer balık ve patates",
+  "ozet": "Kızartma kokusu yok.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 450
+    },
+    {
+      "urun": "patates",
+      "miktar": 350
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 30
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Patatesi parmak doğra, yağın yarısıyla 195 derecede 14 dakika pişir.",
+    "Çözülmüş balığı kalan yağ, galeta ve baharata bula, hazneye ekle.",
+    "Balık çatalla ayrılana kadar 11 dakika daha tut."
+  ]
+}

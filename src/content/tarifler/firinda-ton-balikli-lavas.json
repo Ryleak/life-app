@@ -1,0 +1,36 @@
+{
+  "ad": "Fırında ton balıklı lavaş",
+  "ozet": "Konserveyle akşam yemeği.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 0,
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 240
+    },
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "kasar",
+      "miktar": 60
+    },
+    {
+      "urun": "misir-konserve",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-sosu",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Lavaşları kâğıt serili tepsiye koy, sosu sür.",
+    "Süzülmüş ton balığı, mısır ve kaşarı yay.",
+    "220 derecede 8 dakika pişir."
+  ]
+}

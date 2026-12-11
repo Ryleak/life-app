@@ -10,12 +10,25 @@ export const OGUN_TURLERI = {
 } as const;
 export type OgunTuru = keyof typeof OGUN_TURLERI;
 
+export const ALETLER = {
+  airfryer: 'Airfryer',
+  firin: 'Fırın',
+  tava: 'Tek tava',
+  ocaksiz: 'Ocaksız',
+} as const;
+export type Alet = keyof typeof ALETLER;
+export const aletSemasi = z.enum(Object.keys(ALETLER) as [Alet, ...Alet[]]);
+
 export const tarifSemasi = z.strictObject({
   ad: z.string().min(1),
   ozet: z.string().min(1),
   sure: z.number().int().positive(),
   porsiyon: z.number().int().positive(),
   ogun: z.enum(Object.keys(OGUN_TURLERI) as [OgunTuru, ...OgunTuru[]]),
+  /** Yalnız bununla pişiyorsa; "Bunu yap" önerisine girer. */
+  alet: aletSemasi.optional(),
+  /** Tabak ve bıçak dışında yıkanacak kap. */
+  bulasik: z.number().int().min(0).max(2).optional(),
   malzemeler: z
     .array(
       z.strictObject({

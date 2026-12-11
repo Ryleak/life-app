@@ -1,0 +1,32 @@
+{
+  "ad": "Fırında lorlu omlet",
+  "ozet": "Karıştır, fırına ver.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 5
+    },
+    {
+      "urun": "lor",
+      "miktar": 200
+    },
+    {
+      "urun": "donuk-ispanak",
+      "miktar": 120
+    },
+    {
+      "urun": "kasar",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Ispanağı çözdür, suyunu iyice sık.",
+    "Yağlanmış fırın kabında hepsini çatalla karıştır.",
+    "180 derecede ortası tamamen katılaşana kadar 24 dakika pişir."
+  ]
+}

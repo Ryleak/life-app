@@ -11,7 +11,7 @@
     },
     {
       "urun": "kiyma",
-      "miktar": 200
+      "miktar": 300
     },
     {
       "urun": "sogan",
@@ -30,5 +30,7 @@
     "Patatesi küçük küp doğra, yağda kapağı kapalı 12 dakika pişir.",
     "Kenara çek, boşalan yerde kıymayı ve soğanı pembeliği kalmayana kadar kavur.",
     "Salçayla karıştır, yarım çay bardağı suyla 4 dakika daha tut."
-  ]
+  ],
+  "alet": "tava",
+  "bulasik": 1
 }

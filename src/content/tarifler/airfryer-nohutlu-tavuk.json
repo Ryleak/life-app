@@ -1,0 +1,40 @@
+{
+  "ad": "Airfryer nohutlu tavuk",
+  "ozet": "Çıtır nohutlu.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Nohudu süz, kuşbaşı tavuk, baharat ve yağla hazneye at.",
+    "195 derecede 12 dakika pişir, yarısında salla.",
+    "Doğranmış domatesi ekle, tavuk tamamen pişene kadar 4 dakika tut."
+  ]
+}

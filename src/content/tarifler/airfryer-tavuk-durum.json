@@ -1,0 +1,44 @@
+{
+  "ad": "Airfryer tavuk dürüm",
+  "ozet": "Dışarıdan söyleme.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "lavas",
+      "miktar": 2
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 100
+    },
+    {
+      "urun": "biber",
+      "miktar": 100
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 3
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Şerit tavuk, biber ve soğanı yağ ve baharatla hazneye at.",
+    "195 derecede içi tamamen pişene kadar 14 dakika tut.",
+    "Yoğurt sürülmüş lavaşa sar."
+  ]
+}

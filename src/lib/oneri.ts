@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { duzle, urunler } from './katalog';
 import { ogunOku } from './program';
 import { kalanGun, stoktanDus, type Ihtiyac, type Parti } from './stok';
-import type { OgunTuru, Tarif } from './tarif';
+import type { Alet, OgunTuru, Tarif } from './tarif';
 
 /** Uygulamada gösterilen tarif: sitedeki ya da kullanıcının kendi tarifi. */
 export interface UygulamaTarifi {
@@ -15,6 +15,8 @@ export interface UygulamaTarifi {
   malzemeler: Ihtiyac[];
   adimlar: string[];
   kendi: boolean;
+  alet?: Alet | undefined;
+  bulasik?: number | undefined;
 }
 
 export const siteTarifi = (id: string, t: Tarif): UygulamaTarifi => ({

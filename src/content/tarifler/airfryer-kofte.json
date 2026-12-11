@@ -26,5 +26,7 @@
     "Malzemeyi yoğur, köfte yap.",
     "Airfryer'da 190 derecede 8 dakika pişir.",
     "Çevir, içi tamamen pişene kadar 6 dakika daha tut."
-  ]
+  ],
+  "alet": "airfryer",
+  "bulasik": 1
 }

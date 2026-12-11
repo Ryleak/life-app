@@ -75,7 +75,7 @@ const ALT_EKRANLAR = {
 type AltEkran = keyof typeof ALT_EKRANLAR;
 const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
   ['mutfak', 'Raflar'],
-  ['tarifler', 'Ne pişirsem?'],
+  ['tarifler', 'Tarifler'],
   ['alisveris', 'Alışveriş'],
 ];
 
@@ -212,7 +212,7 @@ export default function Uygulama() {
         )}
         {ekran === 'diyet' && <Diyet {...ortak} site={site} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
-        {ekran === 'bugun' && <Bugun {...ortak} sec={setSecili} />}
+        {ekran === 'bugun' && <Bugun {...ortak} site={site} sec={setSecili} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}

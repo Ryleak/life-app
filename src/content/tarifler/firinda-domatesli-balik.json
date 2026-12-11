@@ -1,0 +1,36 @@
+{
+  "ad": "Fırında domatesli balık",
+  "ozet": "Donmuş fileto iş görür.",
+  "sure": 30,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 450
+    },
+    {
+      "urun": "domates",
+      "miktar": 250
+    },
+    {
+      "urun": "sogan",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 30
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Çözülmüş balığı fırın kabına koy.",
+    "Dilimlenmiş soğan, domates ve zeytini üstüne yay, yağı gezdir.",
+    "200 derecede balık çatalla ayrılana kadar 22 dakika pişir."
+  ]
+}

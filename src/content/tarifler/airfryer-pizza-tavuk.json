@@ -1,0 +1,32 @@
+{
+  "ad": "Airfryer pizza tavuk",
+  "ozet": "Ekmeksiz pizza.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 0,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "domates-sosu",
+      "miktar": 80
+    },
+    {
+      "urun": "mozzarella",
+      "miktar": 60
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "İnce açılmış göğsü kâğıt serili hazneye koy, 190 derecede 12 dakika pişir.",
+    "Sosu, peyniri ve kekiği üstüne koy.",
+    "Tavuğun içi tamamen pişip peynir kızarana kadar 4 dakika tut."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "ad": "Airfryer soyalı tavuk ve brokoli",
+  "ozet": "Karıştır, at, unut.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 250
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 20
+    },
+    {
+      "urun": "bal",
+      "miktar": 10
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Kuşbaşı tavuğu ve brokoliyi soya, bal, yağ ve sarımsakla kâğıt serili hazneye koy, karıştır.",
+    "190 derecede 14 dakika pişir, yarısında salla.",
+    "Tavuğun içi tamamen beyaz olunca al."
+  ]
+}

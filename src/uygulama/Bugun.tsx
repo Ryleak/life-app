@@ -5,6 +5,8 @@ import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/stok';
 import { sonYedek, yedekGecikti } from '../lib/yedekHatirlat';
+import type { UygulamaTarifi } from '../lib/oneri';
+import BunuYap from './BunuYap';
 import Cizim from './Cizim';
 import { MakroSatiri, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
@@ -13,7 +15,9 @@ import { antrenmanDurumu, Halter } from './Spor';
 import Tabak from './Tabak';
 import { HapGozu } from './Takviye';
 
-export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void }) {
+export default function Bugun(
+  p: EkranOzellik & { sec: (idler: string[]) => void; site: UygulamaTarifi[] | null },
+) {
   const { durum, bugun, sec } = p;
   const stok = durum.stok ?? [];
   const kayit = gunKaydi(durum, bugun);
@@ -55,6 +59,7 @@ export default function Bugun(p: EkranOzellik & { sec: (idler: string[]) => void
 
   return (
     <>
+      <BunuYap durum={durum} bugun={bugun} degistir={p.degistir} site={p.site} />
       <nav class="kisayol" aria-label="Kısayollar">
         <a href="#alisveris">
           <b>Alışveriş</b>

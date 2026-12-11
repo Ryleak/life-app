@@ -1,0 +1,32 @@
+{
+  "ad": "Airfryer lorlu yumurtalı pizza",
+  "ozet": "Tek kişilik, hızlı.",
+  "sure": 12,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "lor",
+      "miktar": 150
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "domates",
+      "miktar": 60
+    }
+  ],
+  "adimlar": [
+    "Lavaşı hazneye çanak gibi yerleştir.",
+    "Loru yay, yumurtaları kır, domatesi diz.",
+    "175 derecede yumurta tamamen katılaşana kadar 9 dakika pişir."
+  ]
+}

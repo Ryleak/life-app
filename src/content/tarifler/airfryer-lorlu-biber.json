@@ -1,0 +1,36 @@
+{
+  "ad": "Airfryer lorlu yumurtalı biber",
+  "ozet": "Etsiz protein.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "kapya-biber",
+      "miktar": 300
+    },
+    {
+      "urun": "lor",
+      "miktar": 300
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "kasar",
+      "miktar": 30
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Biberleri boyuna ikiye böl, çekirdeğini al.",
+    "Lor, yumurta ve kekiği karıştırıp doldur, kaşarı serp.",
+    "180 derecede iç tamamen katılaşana kadar 13 dakika pişir."
+  ]
+}

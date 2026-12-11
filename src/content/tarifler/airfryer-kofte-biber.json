@@ -1,0 +1,40 @@
+{
+  "ad": "Airfryer köfte ve sebze",
+  "ozet": "Tek hazne.",
+  "sure": 22,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yagsiz-kiyma",
+      "miktar": 350
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 25
+    },
+    {
+      "urun": "biber",
+      "miktar": 120
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 2
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kıymayı galeta ve baharatla yoğur, on köfte yap.",
+    "Sebzelerle hazneye diz.",
+    "190 derecede köftelerin içi tamamen pişene kadar 14 dakika tut."
+  ]
+}

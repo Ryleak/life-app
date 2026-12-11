@@ -10,7 +10,7 @@ import {
   type Oneri,
   type UygulamaTarifi,
 } from '../lib/oneri';
-import { stoktanDus } from '../lib/stok';
+import { pisir } from '../lib/bunuYap';
 import { OGUN_TURLERI, type OgunTuru } from '../lib/tarif';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
@@ -299,8 +299,7 @@ function TarifPenceresi({
             type="button"
             class="dugme ikincil"
             onClick={() => {
-              const { stok: yeni } = stoktanDus(stok, malzemeler, bugun);
-              degistir({ ...durum, stok: yeni }, `${t.ad} pişti, stoktan düşüldü.`);
+              degistir(pisir(durum, t.id, malzemeler, bugun), `${t.ad} pişti, stoktan düşüldü.`);
               kapat();
             }}
           >

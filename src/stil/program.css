@@ -437,3 +437,27 @@ details a {
 .ogun-sahne a {
   min-height: 44px;
 }
+.bunu-yap > * {
+  max-width: 100%;
+}
+.bunu-yap .ikili,
+.bunu-yap .dugme {
+  width: 100%;
+}
+.ogun-sahne .dugme.sade {
+  background: #ffffff1f;
+  color: #fff;
+}
+.bunu-yap a.dugme:not(.sade) {
+  color: #2b1d00;
+}
+.bunu-yap .cipler {
+  justify-content: center;
+}
+.bunu-yap {
+  gap: 8px;
+  padding: 18px;
+}
+.bunu-yap .tabak {
+  width: 112px;
+}

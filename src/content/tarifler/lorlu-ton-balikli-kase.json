@@ -1,0 +1,32 @@
+{
+  "ad": "Lorlu ton balıklı kase",
+  "ozet": "Beş dakikada bol protein.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "ocaksiz",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "lor",
+      "miktar": 150
+    },
+    {
+      "urun": "ton-baligi",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": ["Domatesi ve salatalığı doğra.", "Lor, süzülmüş ton balığı ve yağla karıştır."]
+}

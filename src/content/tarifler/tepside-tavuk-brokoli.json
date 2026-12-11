@@ -1,0 +1,41 @@
+{
+  "ad": "Tepside tavuk ve brokoli",
+  "ozet": "Fırına at, duşa gir.",
+  "sure": 40,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 500
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 300
+    },
+    {
+      "urun": "havuc",
+      "miktar": 120
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Her şeyi kâğıt serili tepside yağ ve baharatla karıştır",
+    " brokoliyi ayır.",
+    "200 derecede 18 dakika pişir.",
+    "Brokoliyi ekle, tavuk tamamen pişene kadar 15 dakika daha tut."
+  ]
+}
