@@ -181,11 +181,10 @@ h2 {
 }
 .menu {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 8px 4px max(10px, env(safe-area-inset-bottom));
 }
-.menu a,
-.menu button {
+.menu a {
   min-height: 48px;
   display: grid;
   justify-items: center;
@@ -194,10 +193,6 @@ h2 {
   font-size: var(--y-xs);
   color: var(--soluk);
   text-decoration: none;
-}
-.menu button span {
-  background: var(--hardal);
-  color: #2b1d00;
 }
 .menu span {
   width: min(54px, 100%);
@@ -269,4 +264,84 @@ a.cip {
 .icerik > .cipler .cip,
 .mutfak > .cipler .cip {
   background: var(--yuz);
+}
+
+/* Üst başlık: geri bağlantısı ve sağda küçük düğme. */
+.ust .geri {
+  font-size: var(--y-m);
+  font-weight: 600;
+  color: var(--sahne-soluk);
+  text-decoration: none;
+  min-height: 44px;
+  padding: 10px 0 4px;
+}
+.ust-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ust .ust-dugme {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #ffffff24;
+  color: var(--sahne-yazi);
+  font-size: var(--y-m);
+  font-weight: 600;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+}
+
+/* Dokununca yerinde açılan bölüm ve alt sayfaya giden satır. */
+.bolum {
+  background: var(--yuz);
+  border-radius: var(--kose);
+}
+.bolum > summary,
+a.bolum {
+  min-height: 60px;
+  padding: 10px var(--ic);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none;
+}
+.bolum > summary::-webkit-details-marker {
+  display: none;
+}
+.bolum > summary > span,
+a.bolum > span {
+  flex: 1;
+  min-width: 0;
+}
+.bolum b,
+.bolum small {
+  display: block;
+}
+.bolum > summary small,
+a.bolum small {
+  font-size: var(--y-s);
+  color: var(--soluk);
+}
+.ok {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: var(--soluk);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bolum[open] > summary .ok {
+  transform: rotate(180deg);
+}
+.bolum-ic {
+  padding: 0 var(--ic) var(--ic);
+  display: grid;
+  gap: var(--ara);
 }
