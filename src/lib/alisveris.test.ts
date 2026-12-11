@@ -48,13 +48,13 @@ describe('alışveriş listesi', () => {
         },
       },
     };
-    d = elleEkle(d, ayristir('300 g domates, 2 paket cips, peynir', BUGUN));
+    d = elleEkle(d, ayristir('300 g domates, 2 paket pil, peynir', BUGUN));
     const l = alisverisListesi(d, BUGUN);
     expect(l.map((s) => [s.ad, s.miktar, s.reyon])).toEqual([
       ['Domates', 500, 'Manav'],
-      ['Cips', 2, 'Diğer'],
+      ['Pil', 2, 'Diğer'],
     ]);
-    expect(sepetMetni(l)).toBe('Manav\n- Domates 500 g\n\nDiğer\n- Cips 2 adet');
+    expect(sepetMetni(l)).toBe('Manav\n- Domates 500 g\n\nDiğer\n- Pil 2 adet');
     const sonra = {
       ...d,
       stok: stogaEkle([], mutfagaHazirla(l, BUGUN), () => `s${n++}`),

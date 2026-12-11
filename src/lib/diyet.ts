@@ -53,9 +53,26 @@ const profilSemasi = z.looseObject({
 });
 export type Profil = z.infer<typeof profilSemasi>;
 
-/** İkisi de isteğe bağlıdır. */
+/** Diyetisyenin ya da antrenörün verdiği hedef; hesaplanandan önce gelir. */
+export const ELLE_SINIR = {
+  kcal: [500, 6000],
+  protein: [0, 500],
+  karb: [0, 1000],
+  yag: [0, 400],
+} as const;
+const elleSemasi = z.object({
+  kcal: z.number().min(ELLE_SINIR.kcal[0]).max(ELLE_SINIR.kcal[1]),
+  protein: z.number().min(ELLE_SINIR.protein[0]).max(ELLE_SINIR.protein[1]),
+  karb: z.number().min(ELLE_SINIR.karb[0]).max(ELLE_SINIR.karb[1]),
+  yag: z.number().min(ELLE_SINIR.yag[0]).max(ELLE_SINIR.yag[1]),
+  ogun: z.number().int().min(1).max(8),
+});
+export type ElleHedef = z.infer<typeof elleSemasi>;
+
+/** Hepsi isteğe bağlıdır. */
 export const diyetSemasi = z.looseObject({
   profil: profilSemasi.optional(),
+  elle: elleSemasi.optional(),
   /** Yalnız yenecek ürünler. */
   yalniz: z.array(z.string()).optional(),
 });
@@ -87,6 +104,38 @@ export function gunlukHedef(p: Profil): HedefSonucu {
   const yag = Math.round((kcal * YAG_PAYI) / 9);
   const karb = Math.max(0, Math.round((kcal - protein * 4 - yag * 9) / 4));
   return { makro: { kcal, protein, karb, yag }, sorun: null };
+}
+
+export type ElleAlan = keyof typeof ELLE_SINIR;
+
+/** Yazılan sayıları okur; boş ya da sınır dışı alanların adını döndürür. */
+export function elleOku(
+  yazi: Record<ElleAlan, string>,
+  ogun: number,
+): { hedef: ElleHedef | null; hatali: ElleAlan[] } {
+  const sayi = (t: string) =>
+    t.trim() === '' ? NaN : Number(t.replace(/\./g, '').replace(',', '.'));
+  const anahtarlar = Object.keys(ELLE_SINIR) as ElleAlan[];
+  const hatali = anahtarlar.filter((k) => {
+    const n = sayi(yazi[k]);
+    return !(n >= ELLE_SINIR[k][0] && n <= ELLE_SINIR[k][1]);
+  });
+  if (hatali.length > 0) return { hedef: null, hatali };
+  const tam = (k: ElleAlan) => Math.round(sayi(yazi[k]));
+  const hedef = { kcal: tam('kcal'), protein: tam('protein'), karb: tam('karb'), yag: tam('yag') };
+  return { hedef: { ...hedef, ogun }, hatali: [] };
+}
+
+export type DiyetHedefi = HedefSonucu & { ogun: number; elle: boolean };
+
+/** Elle girilen hedef varsa o, yoksa profilden hesaplanan; ikisi de yoksa null. */
+export function diyetHedefi(d: z.infer<typeof diyetSemasi>): DiyetHedefi | null {
+  if (d.elle) {
+    const { ogun, ...makro } = d.elle;
+    return { makro, sorun: null, ogun, elle: true };
+  }
+  if (d.profil) return { ...gunlukHedef(d.profil), ogun: d.profil.ogun, elle: false };
+  return null;
 }
 
 export const ogunBasina = (m: Makro, ogun: number): Makro => ({

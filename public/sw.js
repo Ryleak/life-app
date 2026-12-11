@@ -26,8 +26,10 @@ self.addEventListener('message', (e) => {
   );
 });
 
-async function agdan(istek) {
-  const yanit = await fetch(istek);
+async function agdan(istek, tazele = false) {
+  // Sayfalar tarayıcının HTTP önbelleğinden değil, sunucuya sorularak gelir; yeni sürüm hemen görünür.
+  // Gezinme isteği ayarla kopyalanamaz; aynı adres yeni istekle sorulur.
+  const yanit = await fetch(tazele ? new Request(istek.url, { cache: 'no-cache' }) : istek);
   if (yanit.ok) {
     const kopya = yanit.clone();
     await (await caches.open(ONBELLEK)).put(istek, kopya);
@@ -44,6 +46,6 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     request.url.includes('/_astro/')
       ? saklanan().then((y) => y ?? agdan(request))
-      : agdan(request).catch(async () => (await saklanan()) ?? Response.error()),
+      : agdan(request, true).catch(async () => (await saklanan()) ?? Response.error()),
   );
 });

@@ -695,3 +695,9 @@ html:has(.pencere[open]) {
 .hatirlatici-liste input[type='time']:disabled {
   opacity: 0.5;
 }
+
+/* Diyet: elle hedef formu sayfanın içinde açılır. */
+.elle-form {
+  display: grid;
+  gap: 12px;
+}
