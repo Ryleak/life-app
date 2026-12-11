@@ -1,0 +1,52 @@
+{
+  "ad": "Tavada acılı karides, domates ve biber, ekmek",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 18,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Yağ, biber salçası, pul biber, kimyon ve bir kaşık suyu ez. Karidesi bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Karidesi tek sıra yay, altı pembeleşince çevir, 4 dakikaya tamamla. Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Biberi ekle 2 dakika çevir, sonra domatesi koy; toplam 6 dakikada suyunu salıp koyulaşsın.",
+    "Karidesi geri koy, birlikte 1 dakika ısıt.",
+    "Ekmeği ısıt, yemeğin suyuna banarak ye."
+  ]
+}

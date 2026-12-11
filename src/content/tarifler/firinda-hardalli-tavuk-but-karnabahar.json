@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında hardallı tavuk but, karnabahar",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 180
+    },
+    {
+      "urun": "karnabahar",
+      "miktar": 200
+    },
+    {
+      "urun": "hardal",
+      "miktar": 12
+    },
+    {
+      "urun": "bal",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 9
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kemiksiz, derisiz tavuk budunu kurula, 4 cm'lik parçalara böl. But, göğüs gibi kurumaz; birkaç dakika fazla kalsa da sulu olur. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Karnabaharı lokma büyüklüğünde çiçeklere ayır, yıka ve iyice kurula.",
+    "Hardal, bal, karabiber, bir tutam tuz ve bir kaşık suyu çırp. Yağı da kat. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Karnabaharı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Tavuğu ve karnabaharı tepsiye tek sıra yay; üst üste gelirse kızarmaz. 28 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın parçayı kes: pembelik kalmamalı, suyu berrak akmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

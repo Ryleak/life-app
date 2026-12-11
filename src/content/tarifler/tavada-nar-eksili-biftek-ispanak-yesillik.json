@@ -1,0 +1,56 @@
+{
+  "ad": "Tavada nar ekşili biftek, ıspanak, yeşillik",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 16,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 160
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 120
+    },
+    {
+      "urun": "nar-eksisi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 60
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 60
+    },
+    {
+      "urun": "limon",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Eti pişirmeden 20 dakika önce dolaptan çıkar, kurula, liflerine dik yönde ince şeritler kes. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Ispanağı bol suda iki kez yıka, süz, iri doğra.",
+    "Nar ekşisi, pul biber, sarımsak tozu ve tuzu karıştır. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt, yağı gezdir; tava kızmazsa et suyunu bırakır. Eti tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 5 dakikaya tamamla. Şeritlerin dışı kahverengi, içi pişmiş olunca hemen al; beklerse sertleşir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Ispanağı ekle, 3 dakikada sönünce kapat; fazla durursa sulanır.",
+    "Eti geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Yeşilliği ve salatalığı doğra, limonu sık. Sıcak yemeği yeşilliğin üstüne koy; suyu sosu olur."
+  ]
+}

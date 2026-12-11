@@ -1,0 +1,36 @@
+{
+  "ad": "Hindi fümeli marul sarma",
+  "ozet": "Ekmeksiz dürüm.",
+  "sure": 7,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 0,
+  "malzemeler": [
+    {
+      "urun": "hindi-fume",
+      "miktar": 120
+    },
+    {
+      "urun": "marul",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 80
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 80
+    },
+    {
+      "urun": "hardal",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Marulun geniş yapraklarını yıka, iyice kurula.",
+    "Domatesi ve salatalığı ince çubuk doğra.",
+    "Her yaprağa incecik hardal sür, füme hindiyi ve sebzeleri paylaştır.",
+    "Yaprağın kenarlarını içe katla, sıkıca sar."
+  ]
+}

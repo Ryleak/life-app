@@ -1,0 +1,49 @@
+{
+  "ad": "Fırında soyalı ballı somon, mantar",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 30,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "mantar",
+      "miktar": 160
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 15
+    },
+    {
+      "urun": "bal",
+      "miktar": 8
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 4
+    },
+    {
+      "urun": "susam",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 9
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Mantarı nemli bezle sil, yıkama; suyu emer. Dörde böl.",
+    "Soya sosu, bal ve rendelenmiş zencefili karıştır; soya tuzlu olduğu için ayrıca tuz koyma. Yağı da kat. Somonu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Mantarı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, tepsiye tek sıra yay, 4 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Somonu ekle, üst üste gelmesin. 14 dakika daha pişir. Balığı çevirme, dağılır.",
+    "Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur.",
+    "Tabağa al, sıcak ye. Susamı üstüne serp."
+  ]
+}

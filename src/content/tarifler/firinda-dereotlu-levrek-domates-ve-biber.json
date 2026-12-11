@@ -1,0 +1,48 @@
+{
+  "ad": "Fırında dereotlu levrek, domates ve biber",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 28,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "levrek",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 6
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Levrek filetoyu kurula, derisine keskin bıçakla iki çizik at; pişerken kıvrılmaz.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "İnce kıyılmış dereotu, ezilmiş sarımsak, yağ, limon suyu ve tuzu karıştır. Levreği bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Levreği ve sebzeyi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 16 dakika pişir. Balığı çevirme, dağılır.",
+    "Çatalla ayrılıyor ve eti mat beyazsa hazırdır.",
+    "Tabağa al, sıcak ye."
+  ]
+}

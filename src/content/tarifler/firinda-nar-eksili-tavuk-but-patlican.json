@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında nar ekşili tavuk but, patlıcan",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-but",
+      "miktar": 180
+    },
+    {
+      "urun": "patlican",
+      "miktar": 180
+    },
+    {
+      "urun": "nar-eksisi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Kemiksiz, derisiz tavuk budunu kurula, 4 cm'lik parçalara böl. But, göğüs gibi kurumaz; birkaç dakika fazla kalsa da sulu olur. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Patlıcanı alacalı soy, 2 cm'lik küpler doğra, tuzlayıp 10 dakika beklet. Yıkayıp sıkarak kurula; acısı gider.",
+    "Nar ekşisi, pul biber, sarımsak tozu ve tuzu karıştır. Yağı da kat. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Patlıcanı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Tavuğu ve patlıcanı tepsiye tek sıra yay; üst üste gelirse kızarmaz. 28 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın parçayı kes: pembelik kalmamalı, suyu berrak akmalı. Termometren varsa 74 derece.",
+    "Tabağa al, sıcak ye."
+  ]
+}

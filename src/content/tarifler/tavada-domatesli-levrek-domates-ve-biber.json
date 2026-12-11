@@ -1,0 +1,48 @@
+{
+  "ad": "Tavada domatesli levrek, domates ve biber",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "levrek",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Levrek filetoyu kurula, derisine keskin bıçakla iki çizik at; pişerken kıvrılmaz.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Levreği bu karışıma bula.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt. Levreği derisi alta gelecek biçimde koy, ilk dakika spatulayla hafifçe bastır. 5 dakika sonra çevirip 8 dakikaya tamamla. Çatalla ayrılıyor ve eti mat beyazsa hazırdır. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Biberi ekle 2 dakika çevir, sonra domatesi koy; toplam 6 dakikada suyunu salıp koyulaşsın.",
+    "Levreği geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

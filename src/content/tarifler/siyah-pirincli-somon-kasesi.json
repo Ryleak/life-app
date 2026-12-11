@@ -1,0 +1,42 @@
+{
+  "ad": "Siyah pirinçli somon kâsesi",
+  "ozet": "Pirinci önceden haşla, gerisi on dakika.",
+  "sure": 40,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 2,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "siyah-pirinc",
+      "miktar": 50
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 80
+    },
+    {
+      "urun": "avokado",
+      "miktar": 50
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 12
+    },
+    {
+      "urun": "susam",
+      "miktar": 4
+    }
+  ],
+  "adimlar": [
+    "Siyah pirinci yıka; vaktin varsa 2 saat suda beklet, süresi kısalır.",
+    "Üç katı suyla 30-35 dakika, yumuşayana kadar haşla, süz.",
+    "Son 10 dakikada somonu kurula, soya sosunun yarısıyla ov.",
+    "Yapışmaz tavada derili yüzünden başlayıp 5 dakika, çevirip 3 dakika pişir; çatalla ayrılmalı.",
+    "Salatalığı ve avokadoyu dilimle.",
+    "Kâseye diz, kalan soyayı gezdir, susam serp."
+  ]
+}

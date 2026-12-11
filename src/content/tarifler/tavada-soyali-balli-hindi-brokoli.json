@@ -1,0 +1,48 @@
+{
+  "ad": "Tavada soyalı ballı hindi, brokoli",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 21,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 180
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 15
+    },
+    {
+      "urun": "bal",
+      "miktar": 8
+    },
+    {
+      "urun": "zencefil",
+      "miktar": 4
+    },
+    {
+      "urun": "susam",
+      "miktar": 4
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    }
+  ],
+  "adimlar": [
+    "Hindi göğsünü kurula, liflerine dik yönde parmak kalınlığında şeritler kes; böyle kesince yumuşak kalır. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Brokoliyi küçük çiçeklere ayır, sapını soyup ince dilimle; sapı da yenir.",
+    "Soya sosu, bal ve rendelenmiş zencefili karıştır; soya tuzlu olduğu için ayrıca tuz koyma. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt, yağı gezdir; tava kızmazsa et suyunu bırakır. Hindiyi tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 8 dakikaya tamamla. En kalın şeridi kes: içi beyaz olmalı, pembelik kalmamalı. Daha uzun tutma, hindi çabuk kurur. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Brokoliyi ve 2 kaşık suyu ekle, kapağı kapat, 5 dakika buharda yumuşat. Diri kalsın.",
+    "Hindiyi geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Tabağa al, sıcak ye. Susamı üstüne serp."
+  ]
+}

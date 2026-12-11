@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada limonlu kekikli tavuk, kuşkonmaz",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 23,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "kuskonmaz",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Tavuk göğsünü kâğıt havluyla kurula, 3 cm'lik küpler doğra. Parçalar aynı boyda olsun ki birlikte pişsin. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Kuşkonmazın dibindeki odunsu kısmı kır, gerisini ikiye böl.",
+    "Yağ, limon suyu, kekik, sarımsak tozu, tuz ve karabiberi çırp. Tavuğu bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Tavuğu tek sıra yay, ilk 3 dakika hiç dokunma ki altı kızarsın. Sonra çevirerek 9 dakikaya tamamla. En kalın parçayı kes: içi bembeyaz, akan su berrak olmalı. Termometren varsa 74 derece. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Kuşkonmazı ekle, 6 dakika, rengi parlak yeşile dönene kadar çevir.",
+    "Tavuğu geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

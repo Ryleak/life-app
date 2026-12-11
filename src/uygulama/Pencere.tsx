@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 /** Alttan açılan pencere; dışına dokununca, Esc ile ya da Kapat ile kapanır. */
 export default function Pencere({
@@ -31,10 +31,10 @@ export default function Pencere({
     const d = ref.current;
     if (d && !d.open) d.showModal();
   }, []);
-  const kapanabilir = () => birakma === undefined || confirm(birakma);
-  const dene = () => {
-    if (kapanabilir()) ref.current?.close();
-  };
+  // Tarayıcının onay kutusu telefonda sessizce engellenebiliyor; soru pencerenin içinde sorulur.
+  const [soru, setSoru] = useState(false);
+  const kapan = () => ref.current?.close();
+  const dene = () => (birakma === undefined ? kapan() : setSoru(true));
   return (
     <dialog
       ref={ref}
@@ -42,14 +42,28 @@ export default function Pencere({
       aria-label={baslik}
       onClose={kapat}
       onCancel={(e) => {
-        if (!kapanabilir()) e.preventDefault();
+        if (birakma === undefined) return;
+        e.preventDefault();
+        setSoru(true);
       }}
       onClick={(e) => {
         if (e.target === ref.current) dene();
       }}
     >
-      <div class="pencere-ic">
-        <div class="pencere-ust">
+      <div class="pencere-ust">
+        {soru ? (
+          <div role="alert">
+            <p>{birakma}</p>
+            <div class="ikili">
+              <button type="button" class="dugme ikincil" onClick={() => setSoru(false)}>
+                Devam et
+              </button>
+              <button type="button" class="dugme" onClick={kapan}>
+                Kaydetmeden çık
+              </button>
+            </div>
+          </div>
+        ) : (
           <div class="pencere-bas">
             {geri && (
               <button type="button" class="kucuk-dugme" onClick={geri}>
@@ -61,8 +75,10 @@ export default function Pencere({
               Kapat
             </button>
           </div>
-          {ust}
-        </div>
+        )}
+        {ust}
+      </div>
+      <div class="pencere-ic">
         {children}
         {alt && <div class="alt-cubuk">{alt}</div>}
       </div>

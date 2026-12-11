@@ -1,0 +1,34 @@
+{
+  "ad": "Tavada karabuğday krep",
+  "ozet": "Buğday unu olmadan.",
+  "sure": 18,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "alet": "tava",
+  "bulasik": 2,
+  "malzemeler": [
+    {
+      "urun": "karabugday",
+      "miktar": 50
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yumurta-beyazi",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Karabuğdayı blenderda toz gibi olana kadar çek.",
+    "Yumurta, yumurta beyazı, 60 ml su ve bir tutam tuzu ekleyip 30 saniye daha çek. 5 dakika beklet, koyulaşsın.",
+    "Yapışmaz tavayı orta ateşte ısıt, kâğıt havluyla yağla.",
+    "Karışımın yarısını dök, tavayı çevirerek yay. Üstü matlaşınca, yaklaşık 2 dakikada çevir, 1-2 dakika daha pişir.",
+    "Kalanını da böyle pişir. İçine dilim domates koyup sar."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "ad": "Airfryer domatesli tavuk, domates ve biber, ekmek",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    },
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Tavuk göğsünü kâğıt havluyla kurula, 3 cm'lik küpler doğra. Parçalar aynı boyda olsun ki birlikte pişsin. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Tavuğu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 200 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Tavuğu sepete tek sıra yay, 3 dakika pişir. Yarısında sepeti bir kez salla.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, yanına ekle, 9 dakika daha pişir.",
+    "En kalın parçayı kes: içi bembeyaz, akan su berrak olmalı. Termometren varsa 74 derece.",
+    "Ekmeği ısıt, yemeğin suyuna banarak ye."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "ad": "Mercimekli tavuk tenceresi",
+  "ozet": "Tek tencere, kaşıkla yenir.",
+  "sure": 32,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 140
+    },
+    {
+      "urun": "kirmizi-mercimek",
+      "miktar": 50
+    },
+    {
+      "urun": "havuc",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 10
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    }
+  ],
+  "adimlar": [
+    "Mercimeği suyu berraklaşana kadar yıka.",
+    "Havucu küçük doğra, tavuğu 2 cm'lik küpler kes. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Tencerede yağı ısıt, tavuğu 4 dakika çevir; salça ve kimyonu ekle, 1 dakika kavur.",
+    "Mercimek, havuç, 350 ml sıcak su ve tuzu koy. Kaynayınca altını kıs.",
+    "Kapağı aralık 18 dakika, ara sıra karıştırarak pişir. Mercimek dağılmalı, tavuğun içi beyaz olmalı.",
+    "Koyuysa sıcak suyla aç."
+  ]
+}

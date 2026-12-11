@@ -18,8 +18,8 @@ import Ekle from './Ekle';
 import Gelisim from './Gelisim';
 import BunuYap from './BunuYap';
 import Mutfak, { MUTFAK_YERLERI, MutfakYeri } from './Mutfak';
-import Ogunler, { OgunSayfasi } from './Ogunler';
-import Pisir from './Pisir';
+import Ogunler, { OgunSayfasi, tarifListesi } from './Ogunler';
+import Pisir, { Yemek } from './Pisir';
 import Spor from './Spor';
 import Takviye from './Takviye';
 import Tarifler from './Tarifler';
@@ -77,6 +77,8 @@ const ALT_EKRANLAR = {
   ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' },
   /** Öğüne yemek seçimi; detay: "Öğle". */
   pisir: { ad: 'Ne pişireyim?', ozet: '', menu: 'bugun' },
+  /** Öğüne seçilecek tek yemek; detay: "tarif-kimliği/Öğle". */
+  yemek: { ad: 'Yemek', ozet: '', menu: 'bugun' },
   yer: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir', menu: 'mutfak' },
   oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' },
   tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
@@ -198,7 +200,9 @@ export default function Uygulama() {
       ? detayAdi
       : ekran === 'yer'
         ? MUTFAK_YERLERI[detay]
-        : '') || bilgi.ad;
+        : ekran === 'yemek'
+          ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
+          : '') || bilgi.ad;
   const ozet =
     ekran === 'bugun' || ekran === 'is'
       ? gunAdi(bugun)
@@ -206,13 +210,17 @@ export default function Uygulama() {
         ? (GUNLER[gun] ?? '')
         : ekran === 'pisir'
           ? detay
-          : bilgi.ozet;
+          : ekran === 'yemek'
+            ? detayAdi
+            : bilgi.ozet;
   const geri =
     ekran === 'ogun'
       ? adresYap('ogunler', tur)
       : ekran === 'pisir'
         ? adresYap('is', `ogun:${detay}`)
-        : `#${menu}`;
+        : ekran === 'yemek'
+          ? adresYap('pisir', detayAdi)
+          : `#${menu}`;
   useEffect(() => {
     document.title = `${baslik} | life-app`;
   }, [baslik]);
@@ -222,7 +230,7 @@ export default function Uygulama() {
       <header class="ust">
         {menu !== ekran && (
           <a class="geri" href={geri}>
-            ‹ {ekran === 'pisir' ? detay : EKRANLAR[menu].ad}
+            ‹ {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Ne pişireyim?' : EKRANLAR[menu].ad}
           </a>
         )}
         <div class="ust-satir">
@@ -252,6 +260,7 @@ export default function Uygulama() {
           <MutfakYeri {...ortak} yer={detay} sec={setSecili} ekle={() => setEkleAcik(true)} />
         )}
         {ekran === 'pisir' && <Pisir key={detay} {...ortak} site={oneri} ad={detay} />}
+        {ekran === 'yemek' && <Yemek {...ortak} site={oneri} id={tur} ad={detayAdi} />}
         {ekran === 'oneri' && <BunuYap {...ortak} site={oneri} hepsi={site} />}
         {ekran === 'tarifler' && <Tarifler {...ortak} site={oneri} acik={tarif} geri={tarifGeri} />}
         {ekran === 'alisveris' && <Alisveris {...ortak} />}

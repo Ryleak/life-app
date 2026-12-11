@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada baharatlı tavuk, lahana",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 24,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "lahana",
+      "miktar": 180
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 3
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Tavuk göğsünü kâğıt havluyla kurula, 3 cm'lik küpler doğra. Parçalar aynı boyda olsun ki birlikte pişsin. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Lahanayı incecik şeritler kes, bir tutam tuzla 1 dakika ovala; çabuk yumuşar.",
+    "Kırmızı toz biber, sarımsak tozu, kimyon, yağ ve tuzu karıştır. Tavuğu bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Tavuğu tek sıra yay, ilk 3 dakika hiç dokunma ki altı kızarsın. Sonra çevirerek 9 dakikaya tamamla. En kalın parçayı kes: içi bembeyaz, akan su berrak olmalı. Termometren varsa 74 derece. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Lahanayı ekle, yüksek ateşte 7 dakika, kenarları kızarana kadar çevir.",
+    "Tavuğu geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

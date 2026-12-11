@@ -1,0 +1,52 @@
+{
+  "ad": "Tavada acılı biftek, domates ve biber, ekmek",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 160
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 50
+    }
+  ],
+  "adimlar": [
+    "Eti pişirmeden 20 dakika önce dolaptan çıkar, kurula, liflerine dik yönde ince şeritler kes. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Yağ, biber salçası, pul biber, kimyon ve bir kaşık suyu ez. Eti bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Eti tek sıra yay, 2 dakika dokunma. Sonra karıştırarak 5 dakikaya tamamla. Şeritlerin dışı kahverengi, içi pişmiş olunca hemen al; beklerse sertleşir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Biberi ekle 2 dakika çevir, sonra domatesi koy; toplam 6 dakikada suyunu salıp koyulaşsın.",
+    "Eti geri koy, birlikte 1 dakika ısıt.",
+    "Ekmeği ısıt, yemeğin suyuna banarak ye."
+  ]
+}

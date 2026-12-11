@@ -1,0 +1,46 @@
+{
+  "ad": "Karabuğdaylı tavuk kâsesi",
+  "ozet": "Klasik kâse, fazlası ertesi güne kalır.",
+  "sure": 28,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 2,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "karabugday",
+      "miktar": 50
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 80
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 60
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 12
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Karabuğdayı tel süzgeçte yıka, kuru tencerede 1 dakika kavur; tane tane olur.",
+    "100 ml sıcak su ve tuz ekle, kapağı kapat, kısık ateşte 12 dakika pişir. Kapağı açmadan 5 dakika dinlendir.",
+    "Bu sırada tavuğu kurula, parmak doğra; yağın yarısı, kekik ve tuzla ov. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Tavayı kızdır, tavuğu tek sıra yay, 3 dakika dokunma. Çevirip 5-6 dakika daha, içi beyazlayana kadar pişir.",
+    "Yeşilliği ve salatalığı doğra, kalan yağ ve limonla harmanla.",
+    "Kâseye karabuğdayı, yeşilliği, en üste tavuğu koy."
+  ]
+}

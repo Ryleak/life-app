@@ -1,0 +1,41 @@
+{
+  "ad": "Kıymalı tam buğday makarna",
+  "ozet": "Antrenman günü makarnası.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "bulasik": 2,
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-makarna",
+      "miktar": 70
+    },
+    {
+      "urun": "yagsiz-kiyma",
+      "miktar": 140
+    },
+    {
+      "urun": "domates-sosu",
+      "miktar": 120
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 4
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 4
+    }
+  ],
+  "adimlar": [
+    "Bir buçuk litre suyu kaynat, tuzla, makarnayı at. Pakette yazandan 1 dakika erken süz; bir çay bardağı suyunu ayır.",
+    "Bu sırada tavayı kızdır, kıymayı ufalayarak 6 dakika, pembelik kalmayana kadar kavur.",
+    "Yağı, ezilmiş sarımsağı ve kekiği ekle, 30 saniye çevir.",
+    "Domates sosunu dök, kısık ateşte 5 dakika koyulaştır.",
+    "Makarnayı ve ayırdığın sudan 3 kaşığı sosa kat, 1 dakika çevir; sos makarnaya yapışır."
+  ]
+}

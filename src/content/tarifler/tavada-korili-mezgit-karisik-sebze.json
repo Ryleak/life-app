@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada körili mezgit, karışık sebze",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 23,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 180
+    },
+    {
+      "urun": "kori",
+      "miktar": 2
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Donmuş sebzeyi çözdürme, paketten doğrudan kullan; çözülünce hamurlaşır.",
+    "Köri, zerdeçal, yağ, limon suyu ve tuzu karıştır. Balığı bu karışıma bula.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt. Balığı koy, 4 dakika oynatma. Geniş spatulayla bir kez çevirip 8 dakikaya tamamla. Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Donmuş sebzeyi at, yüksek ateşte 7 dakika, suyu uçana kadar çevir.",
+    "Balığı geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

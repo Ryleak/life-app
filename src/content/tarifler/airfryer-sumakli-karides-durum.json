@@ -1,0 +1,52 @@
+{
+  "ad": "Airfryer sumaklı karides dürüm",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 19,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "sumak",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 1
+    },
+    {
+      "urun": "lavas",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Sumak, kuru nane, yağ, limon suyu ve tuzu karıştır. Karidesi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 200 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Karidesi ve sebzeyi sepete tek sıra yay; üst üste gelirse kızarmaz. 9 dakika pişir. Yarısında sepeti bir kez salla.",
+    "Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir.",
+    "Lavaşı 20 saniye ısıt ki kırılmasın. Ortasına diz, altını içe katla, sıkıca sar."
+  ]
+}

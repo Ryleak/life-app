@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada limonlu kekikli karides, ıspanak",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 15,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "ispanak",
+      "miktar": 120
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 8
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Ispanağı bol suda iki kez yıka, süz, iri doğra.",
+    "Yağ, limon suyu, kekik, sarımsak tozu, tuz ve karabiberi çırp. Karidesi bu karışıma bula.",
+    "Geniş tavayı yüksek ateşte 2 dakika ısıt; kızmazsa et suyunu bırakır. Karidesi tek sıra yay, altı pembeleşince çevir, 4 dakikaya tamamla. Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Ispanağı ekle, 3 dakikada sönünce kapat; fazla durursa sulanır.",
+    "Karidesi geri koy, birlikte 1 dakika ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

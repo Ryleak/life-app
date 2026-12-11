@@ -4,7 +4,7 @@ import { ayristir } from './ayristir';
 import { stogaEkle } from './stok';
 import { bosDurum } from './depo';
 import { gunKaydi, seciliKalemler } from './gunluk';
-import { ogunYemekleri, pisirilecekler, yemegiBirak, yemegiSec } from './ogunYemek';
+import { ogunYemekleri, pisirilecekler, pisirmeSekli, yemegiBirak, yemegiSec } from './ogunYemek';
 import { ogunOku } from './program';
 
 const tarif = (id: string, urunler: string[], sure = 20): UygulamaTarifi => ({
@@ -57,10 +57,28 @@ describe('pisirilecekler', () => {
   };
   const idler = (x: ReturnType<typeof pisirilecekler>) => x.map((y) => y.tarif.id);
 
-  it('arama boşken yalnız öğüne uyanlar, aranınca bütün tarifler gelir', () => {
-    expect(idler(pisirilecekler(o(), l, [], GUN))).toEqual(['tavuklu']);
-    expect(idler(pisirilecekler(o(), l, [], GUN, 'mezgit'))).toEqual(['balik']);
-    expect(idler(pisirilecekler(o(), l, [], GUN, '', 'omlet'))).toEqual(['tavuklu', 'omlet']);
+  it('programa uyan önce, ardından öğüne yakışan başka yemekler gelir; arama hepsine bakar', () => {
+    const tatli = { ...tarif('tatli', ['lor', 'yumurta']), ogun: 'atistirmalik' as const };
+    const hepsi = [...l, tatli];
+    const ilk = idler(pisirilecekler(o(), hepsi, [], GUN));
+    expect(ilk[0]).toBe('tavuklu');
+    expect(ilk).toContain('omlet');
+    expect(ilk).not.toContain('tatli');
+    expect(idler(pisirilecekler(o(), hepsi, [], GUN, 'mezgit'))).toEqual(['balik']);
+    expect(idler(pisirilecekler(o(), hepsi, [], GUN, '', 'tatli'))).toContain('tatli');
+  });
+
+  it('pişirme şekline ve süreye göre süzer', () => {
+    const iki = [
+      { ...tarif('a', ['tavuk-gogsu'], 10), alet: 'airfryer' as const },
+      { ...tarif('b', ['tavuk-gogsu'], 40), adimlar: ['Fırında 200 derecede pişir.'] },
+    ];
+    const suz = (x: Parameters<typeof pisirilecekler>[6]) =>
+      idler(pisirilecekler(o(), iki, [], GUN, '', undefined, x));
+    expect(suz('airfryer')).toEqual(['a']);
+    expect(suz('firin')).toEqual(['b']);
+    expect(suz('hizli')).toEqual(['a']);
+    expect(pisirmeSekli({ ...tarif('c', []), adimlar: ['Doğra, karıştır.'] })).toBe('ocaksiz');
   });
 
   it('mutfaktakilerle yapılan önce gelir', () => {
@@ -82,7 +100,7 @@ describe('pisirilecekler', () => {
 
   it('uymayan yemek seçilince öğünün yerine geçer, bırakılınca program döner', () => {
     const [balik] = pisirilecekler(o(), l, [], GUN, 'balik');
-    const [tavuk] = pisirilecekler(o(), l, [], GUN);
+    const [tavuk] = pisirilecekler(o(), l, [], GUN, 'tavuklu');
     if (!balik || !tavuk) throw new Error('yemek yok');
     const urunler = (d: ReturnType<typeof bosDurum>) =>
       seciliKalemler(o(), gunKaydi(d, GUN)).map((k) => k.urun);

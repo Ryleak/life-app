@@ -757,16 +757,150 @@ details a {
     width: 46px;
   }
 }
-.pisirme .ikili .dugme:disabled {
-  opacity: 0.5;
-}
 .pisirme h2 {
   margin-top: 4px;
 }
-.sonuclar {
+.alet-simge {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.suzgec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.sonuclar .kart {
+.suzgec button {
+  min-height: 56px;
+  padding: 4px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  border-radius: 16px;
+  background: var(--yuz);
+  border: 1.5px solid var(--cizgi);
+  font-size: var(--y-s);
+  font-weight: 600;
+}
+.suzgec [aria-pressed='true'] {
+  background: var(--ana);
+  border-color: var(--ana);
+  color: var(--ana-ust);
+}
+.secki.airfryer {
+  --sahne: #17415f;
+  --sahne2: #2a6a95;
+}
+.secki.firin {
+  --sahne: #7c3410;
+  --sahne2: #a9511a;
+}
+.secki.tava {
+  --sahne: #5c2340;
+  --sahne2: #8d3a5e;
+}
+.secki.ocaksiz {
+  --sahne: #1c5733;
+  --sahne2: #2f7a48;
+}
+.secki .gelen {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.secki .tabak {
+  width: 104px;
+}
+.bilgiler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.bilgiler span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #0000002e;
+  font-weight: 600;
+}
+.bilgiler .alet-simge {
+  width: 20px;
+  height: 20px;
+}
+.secki .kacinci {
   width: 100%;
-  text-align: left;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.secki .kacinci button {
+  min-height: 44px;
+  justify-self: start;
+  padding: 0 8px;
+  color: #fff;
+}
+.secki .dugme:disabled {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .secki .gelen {
+    animation: gelen 0.3s ease-out;
+  }
+  .secki .tabak {
+    animation: tabak-don 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+@keyframes gelen {
+  from {
+    transform: translateX(28px);
+  }
+}
+@keyframes tabak-don {
+  from {
+    transform: rotate(50deg) scale(0.7);
+  }
+}
+.yemek-karolari {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.yemek-karolari .kart {
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.yemek-karolari .tabak {
+  width: 76px;
+  height: 76px;
+  align-self: center;
+}
+.yemek-karolari b {
+  font-size: var(--y-govde);
+  line-height: 1.25;
+}
+.yemek-karolari small {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: normal;
+}
+.yemek-karolari .alet-simge {
+  width: 18px;
+  height: 18px;
 }

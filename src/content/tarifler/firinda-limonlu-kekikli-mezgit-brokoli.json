@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında limonlu kekikli mezgit, brokoli",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 27,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "brokoli",
+      "miktar": 180
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Brokoliyi küçük çiçeklere ayır, sapını soyup ince dilimle; sapı da yenir.",
+    "Yağ, limon suyu, kekik, sarımsak tozu, tuz ve karabiberi çırp. Balığı bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Brokoliyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Balığı ve brokoliyi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 15 dakika pişir. Balığı çevirme, dağılır.",
+    "Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır.",
+    "Tabağa al, sıcak ye."
+  ]
+}

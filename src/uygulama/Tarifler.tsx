@@ -17,6 +17,7 @@ import type { EkranOzellik } from './ortak';
 import Kart from './Kart';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
+import Yapilis from './Yapilis';
 
 const SUZGECLER = {
   hizli: '20 dakikada',
@@ -282,11 +283,7 @@ function TarifPenceresi({
           </li>
         ))}
       </ul>
-      <ol class="adimlar">
-        {t.adimlar.map((a, i) => (
-          <li key={i}>{a}</li>
-        ))}
-      </ol>
+      <Yapilis t={t} />
       <div class="ikili">
         <button
           type="button"

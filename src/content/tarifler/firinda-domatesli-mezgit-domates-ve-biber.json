@@ -1,0 +1,48 @@
+{
+  "ad": "Fırında domatesli mezgit, domates ve biber",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 28,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "mezgit",
+      "miktar": 180
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Mezgit donmuşsa dolapta çözdür. Kâğıt havluyla iki yüzüne bastırarak kurula; ıslak balık kızarmaz, haşlanır.",
+    "Domatesi iri dilimle, biberi boyuna ikiye böl.",
+    "Domates salçası, yağ, kekik, karabiber, tuz ve bir kaşık suyu ez. Balığı bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Balığı ve sebzeyi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 16 dakika pişir. Balığı çevirme, dağılır.",
+    "Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazırdır.",
+    "Tabağa al, sıcak ye."
+  ]
+}

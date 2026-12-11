@@ -1,0 +1,44 @@
+{
+  "ad": "Tavada hardallı somon, mantar",
+  "ozet": "Tek tavada, kısa sürede.",
+  "sure": 22,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "mantar",
+      "miktar": 160
+    },
+    {
+      "urun": "hardal",
+      "miktar": 12
+    },
+    {
+      "urun": "bal",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Mantarı nemli bezle sil, yıkama; suyu emer. Dörde böl.",
+    "Hardal, bal, karabiber, bir tutam tuz ve bir kaşık suyu çırp. Bu sos en son girecek; erken girerse yanar.",
+    "Geniş, yapışmaz tavayı orta-yüksek ateşte 2 dakika ısıt, yağı gezdir. Somonu derili yüzü alta gelecek biçimde koy, 5 dakika oynatma. Çevirip 8 dakikaya tamamla. Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur. Tabağa al.",
+    "Aynı tavayı yıkamadan kullan, dibindeki tat sebzeye geçsin. Mantarı ekle, yüksek ateşte 6 dakika, suyunu salıp çekene kadar çevir.",
+    "Somonu geri koy, sosu dök, 1-2 dakika, sos parlayıp koyulaşana kadar ısıt.",
+    "Tabağa al, sıcak ye."
+  ]
+}

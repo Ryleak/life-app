@@ -1,0 +1,38 @@
+{
+  "ad": "Fırında domatesli yumurta",
+  "ozet": "Menemen tadında, başında durmadan.",
+  "sure": 25,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "biber",
+      "miktar": 50
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 6
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Fırını 190 derecede ısıt.",
+    "Domatesi rendele, biberi incecik doğra.",
+    "Küçük bir fırın kabında domates, biber, yağ ve tuzu karıştır. 10 dakika fırınla; suyu çekilsin.",
+    "Kabı çıkar, kaşıkla üç çukur aç, yumurtaları kır.",
+    "8 dakika daha pişir; akı tamamen katılaşmalı.",
+    "Pul biberi serp, 2 dakika dinlendir."
+  ]
+}

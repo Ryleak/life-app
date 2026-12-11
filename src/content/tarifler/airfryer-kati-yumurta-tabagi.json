@@ -1,0 +1,33 @@
+{
+  "ad": "Airfryer katı yumurta tabağı",
+  "ozet": "Su kaynatmadan, tencere kirletmeden.",
+  "sure": 20,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "bulasik": 0,
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 3
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytin",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Yumurtaların kabuğunda çatlak olmadığına bak.",
+    "Kabuğuyla sepete diz, 140 derecede 14 dakika tut; sarısı tam katı olur.",
+    "Hemen soğuk suya al, 3 dakika beklet; pişmesi durur, kolay soyulur.",
+    "Bu arada domatesi ve salatalığı doğra.",
+    "Yumurtaları soyup ikiye böl, tuz ve karabiberle ver."
+  ]
+}

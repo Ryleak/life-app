@@ -1,0 +1,52 @@
+{
+  "ad": "Fırında sumaklı hindi, kabak ve biber, karabuğday patlağı",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 32,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "hindi-gogsu",
+      "miktar": 160
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "sumak",
+      "miktar": 2
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 8
+    },
+    {
+      "urun": "kuru-nane",
+      "miktar": 1
+    },
+    {
+      "urun": "karabugday-patlagi",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Hindi göğsünü kurula, liflerine dik yönde parmak kalınlığında şeritler kes; böyle kesince yumuşak kalır. Çiğ etin değdiği tahta ile bıçağı sıcak, köpüklü suyla yıka; sebzeyi aynı tahtada doğrama.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Sumak, kuru nane, yağ, limon suyu ve tuzu karıştır. Hindiyi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Hindiyi ve sebzeyi tepsiye tek sıra yay; üst üste gelirse kızarmaz. 20 dakika pişir. Yarısında parçaları bir kez çevir.",
+    "En kalın şeridi kes: içi beyaz olmalı, pembelik kalmamalı. Daha uzun tutma, hindi çabuk kurur.",
+    "Tabağa al, karabuğday patlağını yanına koy; üstüne koyarsan yumuşar."
+  ]
+}

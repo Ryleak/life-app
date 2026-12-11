@@ -1,0 +1,44 @@
+{
+  "ad": "Fırında dereotlu somon, kuşkonmaz",
+  "ozet": "Tek tepsi, başında durmadan.",
+  "sure": 26,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "somon",
+      "miktar": 150
+    },
+    {
+      "urun": "kuskonmaz",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "dereotu",
+      "miktar": 6
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    }
+  ],
+  "adimlar": [
+    "Somonu kurula, parmağını gezdirip kalan kılçıkları cımbızla çek.",
+    "Kuşkonmazın dibindeki odunsu kısmı kır, gerisini ikiye böl.",
+    "İnce kıyılmış dereotu, ezilmiş sarımsak, yağ, limon suyu ve tuzu karıştır. Somonu bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Fırını 200 derece, alt üst ayarda ısıt. Tepsiye pişirme kâğıdı ser; tepsi kirlenmez.",
+    "Kuşkonmazı kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla. Somonu ve kuşkonmazı tepsiye tek sıra yay; üst üste gelirse kızarmaz. 14 dakika pişir. Balığı çevirme, dağılır.",
+    "Çatalla bastırınca yaprak yaprak ayrılmalı. Fazla tutma, kurur.",
+    "Tabağa al, sıcak ye."
+  ]
+}

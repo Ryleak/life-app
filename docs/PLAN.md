@@ -31,7 +31,7 @@
 - [x] Elle ekleme ve listeyi paylaşma
 
 ## Faz 4: Tarifler ve öneri
-- [x] En az 200 tarif (216)
+- [x] En az 200 tarif (459)
 - [x] "Evdekilerle ne yaparım", "bir iki eksikle ne yaparım", tarihi yaklaşanı değerlendir
 - [x] Süre, öğün ve malzemeye göre süzme; favoriler; kendi tarifini ekleme
 - [x] Haftalık menü önerisi ve tek dokunuşla sepete aktarma

@@ -1,0 +1,49 @@
+{
+  "ad": "Airfryer acılı karides, kabak ve biber",
+  "ozet": "Sepete at, gerisi kendi pişsin.",
+  "sure": 20,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "airfryer",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "karides",
+      "miktar": 180
+    },
+    {
+      "urun": "kabak",
+      "miktar": 130
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 70
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 11
+    },
+    {
+      "urun": "biber-salcasi",
+      "miktar": 12
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Ayıklanmış karidesi çözdür, süz ve iyice kurula; suyu kalırsa kızarmaz.",
+    "Kabağı parmak kalınlığında yarım ay, biberi iri kare doğra.",
+    "Yağ, biber salçası, pul biber, kimyon ve bir kaşık suyu ez. Karidesi bu karışıma bula. Vaktin varsa 15 dakika beklet, yoksa hemen pişir.",
+    "Airfryer'ı 200 derecede 3 dakika boş çalıştırıp ısıt. Sepete delikli pişirme kâğıdı serersen yıkaması kolay olur.",
+    "Sebzeyi kalan bir çay kaşığı yağ ve bir tutam tuzla harmanla, sepete tek sıra yay, 3 dakika pişir. Daha geç yumuşadığı için önce girer.",
+    "Karidesi ekle, üst üste gelmesin. 7 dakika daha pişir. Yarısında sepeti bir kez salla.",
+    "Pembe ve mat olup C biçimi alınca hazırdır; halka gibi büzüştüyse fazla pişmiştir.",
+    "Tabağa al, sıcak ye."
+  ]
+}
