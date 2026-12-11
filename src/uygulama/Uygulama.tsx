@@ -213,7 +213,7 @@ export default function Uygulama() {
         {ekran === 'diyet' && <Diyet {...ortak} site={site} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={site} sec={setSecili} />}
-        {ekran === 'ogunler' && <Ogunler {...ortak} />}
+        {ekran === 'ogunler' && <Ogunler {...ortak} site={site} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {ekran === 'mutfak' && <Mutfak stok={stok} bugun={bugun} sec={setSecili} />}

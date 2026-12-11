@@ -1,0 +1,23 @@
+{
+  "ad": "Kekikli tavuk, karabuğday pilavı",
+  "ozet": "Yağsız tavada tavuk, yanında tane tane karabuğday.",
+  "sure": 25,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    { "urun": "tavuk-gogsu", "miktar": 150 },
+    { "urun": "karabugday", "miktar": 50 },
+    { "urun": "kekik", "miktar": 1 },
+    { "urun": "sarimsak", "miktar": 5 },
+    { "urun": "limon", "miktar": 15 },
+    { "urun": "karabiber", "miktar": 1 }
+  ],
+  "adimlar": [
+    "Karabuğdayı yıka, iki katı suyla kapağı kapalı 15 dakika kısık ateşte pişir.",
+    "Tavuğu inceltip ezilmiş sarımsak, limon, kekik ve karabiberle ov.",
+    "Yapışmaz tavada yağsız, iki yüzünü 6-7'şer dakika içi pişene kadar çevir.",
+    "Dilimleyip pilavın üstüne koy."
+  ],
+  "alet": "tava",
+  "bulasik": 2
+}
