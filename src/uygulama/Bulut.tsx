@@ -9,13 +9,14 @@ import {
   type GistAyari,
 } from '../lib/gist';
 import { sifreCoz, sifrele } from '../lib/sifrele';
+import { yedekAlindi } from '../lib/yedekHatirlat';
 import type { EkranOzellik } from './ortak';
 
 const EN_KISA_PAROLA = 10;
 // Parola hiçbir yere yazılmaz; sayfa kapanana kadar bellekte kalır.
 let sonParola = '';
 
-export default function Bulut({ durum, degistir }: EkranOzellik) {
+export default function Bulut({ durum, bugun, degistir }: EkranOzellik) {
   const [ayar, setAyar] = useState(() => gistAyariOku(localStorage));
   const [anahtar, setAnahtar] = useState('');
   const [parola, setParola] = useState(sonParola);
@@ -51,6 +52,7 @@ export default function Bulut({ durum, degistir }: EkranOzellik) {
         if (!confirm(`${e.message} Üzerine yazılırsa o yedek kaybolur. Yazılsın mı?`)) return null;
         ayarYaz(await bulutaYaz(a, sifreli, true));
       }
+      yedekAlindi(bugun);
       return 'Şifrelenip buluta kaydedildi.';
     });
   const al = () =>
@@ -77,6 +79,7 @@ export default function Bulut({ durum, degistir }: EkranOzellik) {
             href="https://github.com/settings/personal-access-tokens/new"
             target="_blank"
             rel="noopener noreferrer"
+            class="baglanti"
           >
             GitHub’da anahtar oluştur
           </a>

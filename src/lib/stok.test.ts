@@ -8,6 +8,9 @@ import {
   sayacArtir,
   sikAlinanlar,
   stogaEkle,
+  stogaGeriKoy,
+  stokFarki,
+  stoktanDus,
   yerDegistir,
 } from './stok';
 
@@ -75,5 +78,22 @@ describe('yer değiştirme', () => {
       yer: 'dondurucu',
     });
     expect(yerDegistir(p, 'dondurucu', '2026-12-13')).toEqual({ yer: 'dondurucu' });
+  });
+});
+
+describe('yeneni geri alma', () => {
+  it('düşülen miktar aynı partilere döner, biten parti geri gelir', () => {
+    const once = ekle(ekle([], '2 yumurta'), '500 g kıyma');
+    const sonra = stoktanDus(
+      once,
+      [
+        { urun: 'yumurta', ad: 'Yumurta', birim: 'adet', miktar: 2 },
+        { urun: 'kiyma', ad: 'Kıyma', birim: 'g', miktar: 200 },
+      ],
+      BUGUN,
+    ).stok;
+    const geri = stogaGeriKoy(sonra, stokFarki(once, sonra));
+    const oz = (l: typeof once) => l.map((p) => `${p.id}:${p.miktar}`).sort();
+    expect(oz(geri)).toEqual(oz(once));
   });
 });

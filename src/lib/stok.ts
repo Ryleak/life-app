@@ -166,3 +166,19 @@ export function stoktanDus(
   }
   return { stok: yeni, eksik };
 }
+
+/** Düşülen partiler, düşülen miktarla. */
+export const stokFarki = (once: Parti[], sonra: Parti[]): Parti[] =>
+  once.flatMap((p) => {
+    const fark = p.miktar - (sonra.find((x) => x.id === p.id)?.miktar ?? 0);
+    return fark > 0 ? [{ ...p, miktar: fark }] : [];
+  });
+
+export function stogaGeriKoy(stok: Parti[], dusulen: Parti[]): Parti[] {
+  let yeni = stok;
+  for (const d of dusulen) {
+    const p = yeni.find((x) => x.id === d.id);
+    yeni = p ? partiDegistir(yeni, p.id, { miktar: p.miktar + d.miktar }) : [...yeni, d];
+  }
+  return yeni;
+}
