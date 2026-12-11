@@ -1,0 +1,25 @@
+import { disaAktar, type Durum } from '../lib/depo';
+import { bulutaYaz, GIST_ANAHTARI, gistAyariOku, type GistAyari } from '../lib/gist';
+import { otoBulut } from '../lib/otoBulut';
+import { yedekAlindi } from '../lib/yedekHatirlat';
+import { bugunIso } from '../lib/tarih';
+
+export const ayarKaydet = (a: GistAyari | null) => {
+  if (a) localStorage.setItem(GIST_ANAHTARI, JSON.stringify(a));
+  else localStorage.removeItem(GIST_ANAHTARI);
+};
+
+/** Uygulamanın tek otomatik bulut kaydedicisi. */
+export const bulut = otoBulut({
+  ayarOku: () => gistAyariOku(localStorage),
+  ayarYaz: (a) => {
+    ayarKaydet(a);
+    yedekAlindi(bugunIso());
+  },
+  yaz: (a, icerik, zorla) => bulutaYaz(a, icerik, zorla),
+  simdi: () => Date.now(),
+  zamanla: (f, ms) => setTimeout(f, ms),
+  iptal: (t) => clearTimeout(t as ReturnType<typeof setTimeout>),
+});
+
+export const bulutaBildir = (d: Durum) => bulut.degisti(disaAktar(d));
