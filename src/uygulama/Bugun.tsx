@@ -1,12 +1,15 @@
-import { useState } from 'preact/hooks';
+import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
 import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
 import type { UygulamaTarifi } from '../lib/oneri';
-import { OgunIcerik, ogunMakrosu, tarifListesi, yedim, yemeyiGeriAl } from './Ogunler';
+import Kart, { Ok } from './Kart';
+import { disaridaYedim, isaretiKaldir, ogunMakrosu, tarifListesi, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
 import { antrenmanDurumu } from './Spor';
+import Tabak from './Tabak';
+import { Hap } from './Takviye';
 
 function Tik({ bitti }: { bitti: boolean }) {
   return (
@@ -17,17 +20,8 @@ function Tik({ bitti }: { bitti: boolean }) {
   );
 }
 
-function Ok({ acik }: { acik: boolean }) {
-  return (
-    <svg class="ok" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={acik ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
-    </svg>
-  );
-}
-
 export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
   const { durum, bugun, degistir } = p;
-  const [acik, setAcik] = useState<string | null>(null);
   const kayit = gunKaydi(durum, bugun);
   const ogunler = gununOgunleri(durum, haftaninGunu(bugun));
   const zamanlar = takviyeOku(durum.program?.takviye ?? '');
@@ -46,7 +40,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
   const tikla = (x: Is) => {
     const bitti = bittiMi(x);
     if (x.tur === 'ogun') {
-      if (bitti) yemeyiGeriAl(p, x.ogun);
+      if (bitti) isaretiKaldir(p, x.ogun);
       else yedim(p, x.ogun);
     } else if (x.tur === 'takviye') {
       degistir(
@@ -70,7 +64,9 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       const yemek = tarifler.find((t) => t.id === kayit.yemek?.[x.ogun.ad]);
       return {
         ad: x.ogun.ad,
-        alt: [m.kcal > 0 ? `${m.kcal} kcal` : '', yemek?.ad ?? ''].filter(Boolean).join(' · '),
+        alt: kayit.disarida?.includes(x.ogun.ad)
+          ? 'Dışarıda yendi'
+          : [m.kcal > 0 ? `${m.kcal} kcal` : '', yemek?.ad ?? ''].filter(Boolean).join(' · '),
       };
     }
     if (x.tur === 'takviye') return { ad: x.zaman.ad, alt: x.zaman.icerik.join(', ') };
@@ -120,7 +116,6 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
         {isler.map((x) => {
           const bitti = bittiMi(x);
           const { ad, alt } = bilgi(x);
-          const ac = acik === x.anahtar;
           return (
             <li key={x.anahtar} class={`is ${bitti ? 'bitti' : ''} ${x.tur}`}>
               <div class="is-satir">
@@ -133,56 +128,76 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
                 >
                   <Tik bitti={bitti} />
                 </button>
-                <button
-                  type="button"
-                  class="is-ac"
-                  aria-expanded={ac}
-                  onClick={() => setAcik(ac ? null : x.anahtar)}
-                >
+                <a class="is-ac" href={x.tur === 'spor' ? '#spor' : adresYap('is', x.anahtar)}>
+                  {x.tur === 'ogun' && (
+                    <Tabak urunler={seciliKalemler(x.ogun, kayit).map((k) => k.urun)} />
+                  )}
+                  {x.tur === 'takviye' && <Hap yazi={x.zaman.icerik[0] ?? ''} />}
+                  {x.tur === 'spor' && (
+                    <svg class="is-halter" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 12h10M4 9v6M7 7v10M17 7v10M20 9v6" />
+                    </svg>
+                  )}
                   <span>
                     <b>{ad}</b>
                     {alt && <small>{alt}</small>}
                   </span>
-                  <Ok acik={ac} />
-                </button>
+                  <Ok />
+                </a>
+                {x.tur === 'ogun' && !bitti && (
+                  <button
+                    type="button"
+                    class="disarida"
+                    aria-label={`${ad}: dışarıda yedim`}
+                    onClick={() => disaridaYedim(p, x.ogun)}
+                  >
+                    Dışarıda
+                    <br />
+                    yedim
+                  </button>
+                )}
               </div>
-              {ac && (
-                <div class="is-ic">
-                  {x.tur === 'ogun' && (
-                    <OgunIcerik p={p} o={x.ogun} bugunMu tarifler={tarifler} baslik={false} />
-                  )}
-                  {x.tur === 'takviye' && (
-                    <>
-                      <ul class="duz">
-                        {x.zaman.icerik.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                      <a class="dugme ikincil" href="#takviye">
-                        Takviye rafına git
-                      </a>
-                    </>
-                  )}
-                  {x.tur === 'spor' && (
-                    <>
-                      <ul class="duz">
-                        {spor.a.hareketler.map((h) => (
-                          <li key={h.anahtar}>
-                            {h.adlar.map((a) => a.ad).join(' + ')} · {h.set} set
-                          </li>
-                        ))}
-                      </ul>
-                      <a class="dugme ikincil" href="#spor">
-                        Setleri işaretle
-                      </a>
-                    </>
-                  )}
-                </div>
-              )}
             </li>
           );
         })}
       </ol>
+    </>
+  );
+}
+
+/** Bir takviye zamanı; kendi sayfasında açılır. */
+export function TakviyeSayfasi({ durum, bugun, degistir, ad }: EkranOzellik & { ad: string }) {
+  const z = takviyeOku(durum.program?.takviye ?? '').find((x) => x.ad === ad);
+  if (!z) return <Kart href="#bugun" ad="Bu iş programda yok" ozet="Bugüne dön" />;
+  const alindi = gunKaydi(durum, bugun).takviye?.includes(z.ad) ?? false;
+  return (
+    <>
+      <section class="kutu">
+        <button
+          type="button"
+          class={`dugme ${alindi ? 'ikincil' : ''}`}
+          onClick={() => {
+            degistir(
+              takviyeIsaretle(durum, bugun, z.ad, z.icerik),
+              alindi ? `${z.ad}: işaret kalktı.` : `${z.ad}: alındı.`,
+            );
+            if (!alindi) location.hash = '#bugun';
+          }}
+        >
+          {alindi ? 'İşareti kaldır' : 'Aldım'}
+        </button>
+        <ul class="liste">
+          {z.icerik.map((x) => (
+            <li key={x} class="satir">
+              <Hap yazi={x} />
+              <span>
+                <b>{x}</b>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Kart href="#takviye" ad="Takviye rafı" ozet="Kalanlar ve kutular" />
     </>
   );
 }

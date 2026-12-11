@@ -182,24 +182,20 @@ h2 {
 .menu {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 8px 4px max(10px, env(safe-area-inset-bottom));
+  gap: 6px;
+  padding: 8px 10px max(10px, env(safe-area-inset-bottom));
 }
 .menu a {
-  min-height: 48px;
+  min-height: 56px;
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 3px;
+  gap: 2px;
+  border-radius: 16px;
+  background: var(--yuz2);
   font-size: var(--y-xs);
   color: var(--soluk);
   text-decoration: none;
-}
-.menu span {
-  width: min(54px, 100%);
-  height: 30px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
 }
 .menu svg {
   width: 23px;
@@ -211,12 +207,9 @@ h2 {
   stroke-linejoin: round;
 }
 .menu [aria-current] {
-  color: var(--yazi);
-  font-weight: 700;
-}
-.menu [aria-current] span {
   background: var(--ana);
   color: var(--ana-ust);
+  font-weight: 700;
 }
 .tarifler {
   list-style: none;
@@ -294,38 +287,77 @@ a.cip {
   place-items: center;
 }
 
-/* Dokununca yerinde açılan bölüm ve alt sayfaya giden satır. */
-.bolum {
-  background: var(--yuz);
-  border-radius: var(--kose);
-}
-.bolum > summary,
-a.bolum {
-  min-height: 60px;
+/* Dokununca kendi sayfası açılan kart. */
+.kart {
+  min-height: 68px;
   padding: 10px var(--ic);
   display: flex;
   align-items: center;
   gap: 12px;
-  cursor: pointer;
-  list-style: none;
+  background: var(--yuz);
+  border: 1.5px solid var(--cizgi);
+  border-radius: var(--kose);
   text-decoration: none;
 }
-.bolum > summary::-webkit-details-marker {
-  display: none;
-}
-.bolum > summary > span,
-a.bolum > span {
+.kart > span {
   flex: 1;
   min-width: 0;
 }
-.bolum b,
-.bolum small {
+.kart b,
+.kart small {
   display: block;
 }
-.bolum > summary small,
-a.bolum small {
+.kart b {
+  font-size: var(--y-l);
+}
+.kart small {
   font-size: var(--y-s);
   color: var(--soluk);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kart .tabak {
+  width: 48px;
+  height: 48px;
+}
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.kartlar a {
+  min-height: 124px;
+  padding: 10px 4px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  text-align: center;
+  line-height: 1.2;
+  background: var(--yuz);
+  border: 1.5px solid var(--cizgi);
+  border-radius: var(--kose);
+  text-decoration: none;
+}
+.kartlar svg {
+  width: 52px;
+  height: 58px;
+  margin-bottom: 4px;
+}
+.kartlar b {
+  font-size: var(--y-m);
+}
+.kartlar small {
+  font-size: var(--y-xs);
+  color: var(--soluk);
+}
+.kartlar .dikkat {
+  border-color: var(--hardal);
+}
+.kart:active,
+.kartlar a:active {
+  background: var(--yuz2);
 }
 .ok {
   width: 22px;
@@ -336,12 +368,4 @@ a.bolum small {
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.bolum[open] > summary .ok {
-  transform: rotate(180deg);
-}
-.bolum-ic {
-  padding: 0 var(--ic) var(--ic);
-  display: grid;
-  gap: var(--ara);
 }

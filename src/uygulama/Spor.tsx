@@ -6,7 +6,7 @@ import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/pr
 import Beden from './Beden';
 import { GunSec } from './Ogunler';
 import type { EkranOzellik } from './ortak';
-import { Git } from './Mutfak';
+import Kart from './Kart';
 import ProgramDuzenle from './ProgramDuzenle';
 
 const PLAKALAR: [number, string][] = [
@@ -215,7 +215,7 @@ export default function Spor(p: EkranOzellik) {
       >
         {a.hareketler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Antrenman yaz'}
       </button>
-      <Git href="#gelisim" ad="Gelişim" ozet="Haftan, ölçülerin ve ağırlıkların" />
+      <Kart href="#gelisim" ad="Gelişim" ozet="Haftan, ölçülerin ve ağırlıkların" />
       {bitis !== null && (
         <Sayac bitis={bitis} kapat={() => setBitis(null)} uzat={() => setBitis(bitis + 15_000)} />
       )}
