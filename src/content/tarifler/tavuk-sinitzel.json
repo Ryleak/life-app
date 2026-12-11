@@ -1,0 +1,39 @@
+{
+  "ad": "Tavuk şinitzel",
+  "ozet": "Az yağda çıtır.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 1
+    },
+    {
+      "urun": "galeta-unu",
+      "miktar": 60
+    },
+    {
+      "urun": "un",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 20
+    },
+    {
+      "urun": "limon",
+      "miktar": 40
+    }
+  ],
+  "adimlar": [
+    "Göğsü ince aç",
+    " sırayla una, yumurtaya, galetaya bula.",
+    "Yağda orta ateşte içi tamamen pişene kadar her yüzünü 5 dakika kızart.",
+    "Limonla ver."
+  ]
+}

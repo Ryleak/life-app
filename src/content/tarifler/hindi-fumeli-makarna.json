@@ -1,0 +1,34 @@
+{
+  "ad": "Hindi fümeli makarna",
+  "ozet": "Bezelyeli.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "makarna",
+      "miktar": 170
+    },
+    {
+      "urun": "hindi-fume",
+      "miktar": 120
+    },
+    {
+      "urun": "bezelye",
+      "miktar": 100
+    },
+    {
+      "urun": "labne",
+      "miktar": 60
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla, son 4 dakikada bezelyeyi ekle.",
+    "Yarım bardak haşlama suyunu ayırıp süz.",
+    "Labne, ayrılan su ve doğranmış hindiyle karıştır."
+  ]
+}

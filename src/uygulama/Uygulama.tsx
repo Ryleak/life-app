@@ -75,7 +75,7 @@ const ALT_EKRANLAR = {
 type AltEkran = keyof typeof ALT_EKRANLAR;
 const MUTFAK_SEKMELERI: [Ekran | AltEkran, string][] = [
   ['mutfak', 'Raflar'],
-  ['tarifler', 'Ne pişirsem?'],
+  ['tarifler', 'Tarifler'],
   ['alisveris', 'Alışveriş'],
 ];
 
@@ -130,6 +130,11 @@ export default function Uygulama() {
     const z = setTimeout(() => setBildirim(null), 7000);
     return () => clearTimeout(z);
   }, [bildirim]);
+
+  useEffect(() => {
+    // Tarayıcıdan veriyi yer açmak için silmemesi istenir; reddederse uygulama yine çalışır.
+    void navigator.storage?.persist?.().catch(() => false);
+  }, []);
 
   function degistir(yeni: Durum, metin?: string): boolean {
     try {
@@ -207,7 +212,7 @@ export default function Uygulama() {
         )}
         {ekran === 'diyet' && <Diyet {...ortak} site={site} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} />}
-        {ekran === 'bugun' && <Bugun {...ortak} sec={setSecili} />}
+        {ekran === 'bugun' && <Bugun {...ortak} site={site} sec={setSecili} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} />}
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}

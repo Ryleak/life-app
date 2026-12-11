@@ -10,16 +10,16 @@ import {
   type Oneri,
   type UygulamaTarifi,
 } from '../lib/oneri';
-import { stoktanDus } from '../lib/stok';
+import { pisir } from '../lib/bunuYap';
 import { OGUN_TURLERI, type OgunTuru } from '../lib/tarif';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
 import Tabak from './Tabak';
 
 const SUZGECLER = {
+  hizli: '20 dakikada',
   evde: 'Evdekilerle',
   az: '1-2 eksikle',
-  hizli: '20 dakikada',
   favori: 'Favoriler',
   hepsi: 'Hepsi',
 };
@@ -30,7 +30,7 @@ export default function Tarifler(
   p: EkranOzellik & { site: UygulamaTarifi[] | null; acik: string | null },
 ) {
   const { durum, bugun, degistir, site, acik } = p;
-  const [suzgec, setSuzgec] = useState<Suzgec>('az');
+  const [suzgec, setSuzgec] = useState<Suzgec>('hizli');
   const [ogun, setOgun] = useState<OgunTuru | null>(null);
   const [arama, setArama] = useState('');
   const [kac, setKac] = useState(SAYFA);
@@ -299,8 +299,7 @@ function TarifPenceresi({
             type="button"
             class="dugme ikincil"
             onClick={() => {
-              const { stok: yeni } = stoktanDus(stok, malzemeler, bugun);
-              degistir({ ...durum, stok: yeni }, `${t.ad} pişti, stoktan düşüldü.`);
+              degistir(pisir(durum, t.id, malzemeler, bugun), `${t.ad} pişti, stoktan düşüldü.`);
               kapat();
             }}
           >

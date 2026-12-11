@@ -1,0 +1,38 @@
+{
+  "ad": "Tavuklu papara",
+  "ozet": "Yoğurtlu, doyurucu.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 250
+    },
+    {
+      "urun": "ekmek",
+      "miktar": 120
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "pul-biber",
+      "miktar": 1
+    }
+  ],
+  "adimlar": [
+    "Tavuğu ince doğra, tavada içi tamamen pişene kadar 10 dakika çevir.",
+    "Kızarmış ekmek parçalarını tabağa diz, sarımsaklı yoğurdu yay.",
+    "Tavuğu koy, pul biberli tereyağını gezdir."
+  ]
+}

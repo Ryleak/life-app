@@ -1,0 +1,37 @@
+{
+  "ad": "Fırında tek kap tavuklu pilav",
+  "ozet": "Pilav da tavuk da aynı kapta.",
+  "sure": 45,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "pirinc",
+      "miktar": 150
+    },
+    {
+      "urun": "bezelye",
+      "miktar": 100
+    },
+    {
+      "urun": "domates-salcasi",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Pirinci yıka",
+    " bezelye, salça, yağ ve 320 ml kaynar suyla fırın kabında karıştır.",
+    "Doğranmış tavuğu üstüne diz, kabı sıkıca kapat.",
+    "200 derecede pirinç suyunu çekip tavuk tamamen pişene kadar 35 dakika tut."
+  ]
+}

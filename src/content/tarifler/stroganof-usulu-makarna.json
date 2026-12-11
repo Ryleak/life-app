@@ -1,0 +1,43 @@
+{
+  "ad": "Stroganof usulü makarna",
+  "ozet": "Etli, mantarlı, kremalı.",
+  "sure": 25,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "biftek",
+      "miktar": 250
+    },
+    {
+      "urun": "makarna",
+      "miktar": 160
+    },
+    {
+      "urun": "mantar",
+      "miktar": 150
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "krema",
+      "miktar": 100
+    },
+    {
+      "urun": "hardal",
+      "miktar": 10
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Makarnayı haşla.",
+    "Eti şerit doğra, kızgın tavada 4 dakika mühürleyip al.",
+    "Aynı tavada soğanı ve mantarı kavur, krema ve hardalı ekle.",
+    "Eti geri koy, 2 dakika pişir, makarnayla karıştır."
+  ]
+}

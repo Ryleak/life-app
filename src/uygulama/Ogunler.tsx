@@ -9,7 +9,7 @@ import {
 } from '../lib/gunluk';
 import { miktarYaz } from '../lib/katalog';
 import { GUN_KISA, HAFTA, haftaninGunu, type Makro, type Ogun } from '../lib/program';
-import { stoktanDus } from '../lib/stok';
+import { stogaGeriKoy, stokFarki, stoktanDus } from '../lib/stok';
 import Cizim from './Cizim';
 import type { EkranOzellik } from './ortak';
 import ProgramDuzenle from './ProgramDuzenle';
@@ -44,7 +44,10 @@ export function yedim({ durum, bugun, degistir }: EkranOzellik, o: Ogun) {
   );
   const { stok, eksik } = stoktanDus(durum.stok ?? [], yenen, bugun);
   degistir(
-    gunYaz({ ...durum, stok }, bugun, { yenen: [...(kayit.yenen ?? []), o.ad] }),
+    gunYaz({ ...durum, stok }, bugun, {
+      yenen: [...(kayit.yenen ?? []), o.ad],
+      dusulen: { ...kayit.dusulen, [o.ad]: stokFarki(durum.stok ?? [], stok) },
+    }),
     eksik.length > 0
       ? `${o.ad} yendi. Mutfakta yetmeyen: ${eksik.map((k) => k.ad).join(', ')}.`
       : `${o.ad} yendi, stoktan düşüldü.`,
@@ -156,8 +159,18 @@ export default function Ogunler(p: EkranOzellik) {
                   class="dugme ikincil"
                   onClick={() =>
                     degistir(
-                      gunYaz(durum, bugun, { yenen: kayit.yenen?.filter((a) => a !== o.ad) ?? [] }),
-                      'İşaret kalktı. Stok değişmedi.',
+                      gunYaz(
+                        {
+                          ...durum,
+                          stok: stogaGeriKoy(durum.stok ?? [], kayit.dusulen?.[o.ad] ?? []),
+                        },
+                        bugun,
+                        {
+                          yenen: kayit.yenen?.filter((a) => a !== o.ad) ?? [],
+                          dusulen: { ...kayit.dusulen, [o.ad]: [] },
+                        },
+                      ),
+                      'İşaret kalktı, malzemeler mutfağa geri kondu.',
                     )
                   }
                 >

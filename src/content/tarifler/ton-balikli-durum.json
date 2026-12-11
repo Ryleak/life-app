@@ -1,0 +1,35 @@
+{
+  "ad": "Ton balıklı dürüm",
+  "ozet": "Ocak yok, bulaşık yok.",
+  "sure": 6,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "alet": "ocaksiz",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 130
+    },
+    {
+      "urun": "lavas",
+      "miktar": 1
+    },
+    {
+      "urun": "suzme-yogurt",
+      "miktar": 50
+    },
+    {
+      "urun": "misir-konserve",
+      "miktar": 30
+    },
+    {
+      "urun": "yesillik",
+      "miktar": 30
+    }
+  ],
+  "adimlar": [
+    "Süzülmüş ton balığını yoğurt ve mısırla karıştır.",
+    "Yeşillikle lavaşa koy, sıkıca sar."
+  ]
+}

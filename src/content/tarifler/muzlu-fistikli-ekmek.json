@@ -1,0 +1,26 @@
+{
+  "ad": "Muzlu fıstık ezmeli ekmek",
+  "ozet": "Antrenman öncesi.",
+  "sure": 4,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 70
+    },
+    {
+      "urun": "fistik-ezmesi",
+      "miktar": 20
+    },
+    {
+      "urun": "muz",
+      "miktar": 100
+    },
+    {
+      "urun": "tarcin",
+      "miktar": 1
+    }
+  ],
+  "adimlar": ["Ekmeği kızart, fıstık ezmesini sür.", "Muzu dilimle, tarçını serp."]
+}

@@ -1,0 +1,42 @@
+{
+  "ad": "Ev burgeri",
+  "ozet": "Dışarıdan söyleme.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 300
+    },
+    {
+      "urun": "ekmek",
+      "miktar": 160
+    },
+    {
+      "urun": "kasar",
+      "miktar": 40
+    },
+    {
+      "urun": "domates",
+      "miktar": 80
+    },
+    {
+      "urun": "marul",
+      "miktar": 30
+    },
+    {
+      "urun": "sogan",
+      "miktar": 30
+    },
+    {
+      "urun": "hardal",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kıymayı yoğurmadan iki yassı köfte yap.",
+    "Kızgın tavada içi tamamen pişene kadar her yüzünü 5 dakika tut, son dakikada kaşarı koy.",
+    "Kızarmış ekmeğin arasına sebzeler ve hardalla yerleştir."
+  ]
+}

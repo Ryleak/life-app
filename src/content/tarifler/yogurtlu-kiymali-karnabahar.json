@@ -1,0 +1,38 @@
+{
+  "ad": "Yoğurtlu kıymalı karnabahar",
+  "ozet": "Hafif, doyurucu.",
+  "sure": 22,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karnabahar",
+      "miktar": 400
+    },
+    {
+      "urun": "kiyma",
+      "miktar": 200
+    },
+    {
+      "urun": "sogan",
+      "miktar": 60
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 200
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 3
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 2
+    }
+  ],
+  "adimlar": [
+    "Karnabaharı küçük ayır, 8 dakika haşla.",
+    "Kıymayı soğanla iyice kavur, karnabaharı ekleyip kızart.",
+    "Sarımsaklı yoğurt ve toz biberle ver."
+  ]
+}

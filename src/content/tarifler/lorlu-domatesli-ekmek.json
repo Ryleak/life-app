@@ -1,0 +1,30 @@
+{
+  "ad": "Lorlu domatesli ekmek",
+  "ozet": "Beş dakikada.",
+  "sure": 5,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "tam-bugday-ekmegi",
+      "miktar": 70
+    },
+    {
+      "urun": "lor",
+      "miktar": 80
+    },
+    {
+      "urun": "domates",
+      "miktar": 80
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    }
+  ],
+  "adimlar": ["Ekmeği kızart, loru sür.", "Domates dilimlerini diz", " kekik ve yağla bitir."]
+}

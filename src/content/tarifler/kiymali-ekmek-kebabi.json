@@ -1,0 +1,34 @@
+{
+  "ad": "Kıymalı ekmek kebabı",
+  "ozet": "Bayat ekmek değerlensin.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "kiyma",
+      "miktar": 250
+    },
+    {
+      "urun": "ekmek",
+      "miktar": 150
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "biber",
+      "miktar": 60
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 150
+    }
+  ],
+  "adimlar": [
+    "Küp doğranmış ekmeği kuru tavada çıtırlat, tabağa al.",
+    "Kıymayı iyice kavur, biberi ve domatesi ekleyip 8 dakika pişir.",
+    "Ekmeğin üstüne sosu, sonra yoğurdu dök."
+  ]
+}

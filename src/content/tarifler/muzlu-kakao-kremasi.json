@@ -1,0 +1,26 @@
+{
+  "ad": "Muzlu kakao kreması",
+  "ozet": "Şekersiz.",
+  "sure": 5,
+  "porsiyon": 2,
+  "ogun": "atistirmalik",
+  "malzemeler": [
+    {
+      "urun": "muz",
+      "miktar": 200
+    },
+    {
+      "urun": "avokado",
+      "miktar": 100
+    },
+    {
+      "urun": "kakao",
+      "miktar": 12
+    },
+    {
+      "urun": "sut",
+      "miktar": 60
+    }
+  ],
+  "adimlar": ["Hepsini pürüzsüz olana kadar çek.", "Soğuk ver."]
+}

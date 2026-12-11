@@ -1,0 +1,34 @@
+{
+  "ad": "Şehriye çorbası",
+  "ozet": "Üşütünce.",
+  "sure": 15,
+  "porsiyon": 3,
+  "ogun": "corba",
+  "malzemeler": [
+    {
+      "urun": "sehriye",
+      "miktar": 70
+    },
+    {
+      "urun": "domates",
+      "miktar": 200
+    },
+    {
+      "urun": "tereyagi",
+      "miktar": 10
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "maydanoz",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Rendelenmiş domatesi tereyağında 3 dakika çevir.",
+    "Bir litre sıcak suyu ve şehriyeyi koy, 9 dakika kaynat.",
+    "Limon ve maydanozla ver."
+  ]
+}

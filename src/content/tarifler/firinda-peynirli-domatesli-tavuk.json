@@ -1,0 +1,41 @@
+{
+  "ad": "Fırında peynirli domatesli tavuk",
+  "ozet": "Sosu kendiliğinden olur.",
+  "sure": 35,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "firin",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 400
+    },
+    {
+      "urun": "domates",
+      "miktar": 300
+    },
+    {
+      "urun": "beyaz-peynir",
+      "miktar": 80
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Tavuğu iri doğra",
+    " domates, sarımsak, kekik ve yağla fırın kabına koy.",
+    "200 derecede 20 dakika pişir.",
+    "Peyniri ufala, tavuk tamamen pişene kadar 8 dakika daha tut."
+  ]
+}

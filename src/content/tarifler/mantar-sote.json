@@ -1,0 +1,34 @@
+{
+  "ad": "Mantar sote",
+  "ozet": "Tek tava, biberli.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "mantar",
+      "miktar": 400
+    },
+    {
+      "urun": "sogan",
+      "miktar": 100
+    },
+    {
+      "urun": "kapya-biber",
+      "miktar": 100
+    },
+    {
+      "urun": "domates",
+      "miktar": 150
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 15
+    }
+  ],
+  "adimlar": [
+    "Soğanı ve biberi yağda 3 dakika kavur.",
+    "Dilimlenmiş mantarı ekle, yüksek ateşte suyunu çekene kadar çevir.",
+    "Doğranmış domatesi kat, 4 dakika daha pişir."
+  ]
+}

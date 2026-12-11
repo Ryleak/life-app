@@ -1,0 +1,30 @@
+{
+  "ad": "Kupada omlet",
+  "ozet": "Mikrodalgada, bulaşıksız.",
+  "sure": 4,
+  "porsiyon": 1,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "sut",
+      "miktar": 20
+    },
+    {
+      "urun": "kasar",
+      "miktar": 15
+    },
+    {
+      "urun": "biber",
+      "miktar": 20
+    }
+  ],
+  "adimlar": [
+    "Hepsini büyük kupada çırp.",
+    "Mikrodalgada bir dakika pişir, karıştır.",
+    "Yumurta tamamen katılaşana kadar 45 saniye daha tut."
+  ]
+}

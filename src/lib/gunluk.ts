@@ -2,17 +2,21 @@ import { z } from 'zod';
 import type { Durum } from './depo';
 import { haftaninGunu, ogunOku, takviyeAdi, type Kalem, type Ogun } from './program';
 import { duzle } from './katalog';
-import { yeterMi, type Parti } from './stok';
+import { partiSemasi, yeterMi, type Parti } from './stok';
 
 /** Bir günde yapılanlar. */
 export const gunKaydiSemasi = z.looseObject({
   yenen: z.array(z.string()).optional(),
+  /** Öğün → stoktan düşülenler; işaret kalkınca geri konur. */
+  dusulen: z.record(z.string(), z.array(partiSemasi)).optional(),
   /** "öğün adı|satır" → seçilen seçenek. */
   secim: z.record(z.string(), z.number()).optional(),
   /** Hareket → tamamlanan set sayısı. */
   setler: z.record(z.string(), z.number()).optional(),
   kg: z.record(z.string(), z.number()).optional(),
   takviye: z.array(z.string()).optional(),
+  /** "Başka öner" denen yemekler. */
+  gecilen: z.array(z.string()).optional(),
 });
 export type GunKaydi = z.infer<typeof gunKaydiSemasi>;
 

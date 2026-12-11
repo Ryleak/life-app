@@ -1,0 +1,29 @@
+{
+  "ad": "Yoğurtlu tava ekmeği",
+  "ozet": "Mayasız, bekletmeden.",
+  "sure": 20,
+  "porsiyon": 3,
+  "ogun": "kahvalti",
+  "malzemeler": [
+    {
+      "urun": "un",
+      "miktar": 220
+    },
+    {
+      "urun": "yogurt",
+      "miktar": 180
+    },
+    {
+      "urun": "kabartma-tozu",
+      "miktar": 6
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Hepsini yumuşak hamur olana kadar yoğur, üçe böl.",
+    "Elle aç, kapaklı tavada her yüzünü 3 dakika pişir."
+  ]
+}

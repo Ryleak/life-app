@@ -1,0 +1,30 @@
+{
+  "ad": "Yumurtalı sebze kavurması",
+  "ozet": "Dondurucudaki sebzeyle.",
+  "sure": 15,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "karisik-sebze",
+      "miktar": 350
+    },
+    {
+      "urun": "yumurta",
+      "miktar": 4
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 15
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Sebzeyi yağda yüksek ateşte 8 dakika kavur.",
+    "Kenara çek, yumurtaları kırıp tamamen pişene kadar karıştır.",
+    "Soya sosuyla birleştir."
+  ]
+}

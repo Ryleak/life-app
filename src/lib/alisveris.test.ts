@@ -89,6 +89,15 @@ describe('öneri', () => {
     ]);
   });
 
+  it('uzun süren tarif geriye düşer', () => {
+    const l = oneriler(
+      [t('uzun', 'pirinc', 45), t('hizli', 'somon', 15)],
+      stok('1 kg pirinç'),
+      BUGUN,
+    );
+    expect(l.map((o) => o.tarif.id)).toEqual(['hizli', 'uzun']);
+  });
+
   it('malzemeyle arar', () => {
     expect(tarifAra(t('Pilav', 'pirinc'), 'PİRİNÇ')).toBe(true);
     expect(tarifAra(t('Pilav', 'pirinc'), 'somon')).toBe(false);

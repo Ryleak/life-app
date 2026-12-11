@@ -1,0 +1,32 @@
+{
+  "ad": "Tavada tavuklu donuk sebze",
+  "ozet": "Doğrama yok denecek kadar az.",
+  "sure": 20,
+  "porsiyon": 2,
+  "ogun": "ana",
+  "alet": "tava",
+  "bulasik": 1,
+  "malzemeler": [
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 350
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 350
+    },
+    {
+      "urun": "soya-sosu",
+      "miktar": 20
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 10
+    }
+  ],
+  "adimlar": [
+    "Kuşbaşı tavuğu yağda içi tamamen pişene kadar 9 dakika kızart.",
+    "Donmuş sebzeyi at, yüksek ateşte 7 dakika çevir.",
+    "Soyayı dök, kapat."
+  ]
+}

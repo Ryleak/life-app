@@ -1,0 +1,44 @@
+{
+  "ad": "Ton balıklı nohut kasesi",
+  "ozet": "Ocak açmadan.",
+  "sure": 8,
+  "porsiyon": 1,
+  "ogun": "ana",
+  "malzemeler": [
+    {
+      "urun": "ton-baligi",
+      "miktar": 120
+    },
+    {
+      "urun": "haslanmis-nohut",
+      "miktar": 120
+    },
+    {
+      "urun": "domates",
+      "miktar": 80
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 80
+    },
+    {
+      "urun": "kirmizi-sogan",
+      "miktar": 20
+    },
+    {
+      "urun": "limon-suyu",
+      "miktar": 10
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    }
+  ],
+  "adimlar": [
+    "Nohudu ve ton balığını süz.",
+    "Sebzeleri küçük doğra.",
+    "Hepsini limon ve yağla karıştır."
+  ],
+  "alet": "ocaksiz",
+  "bulasik": 1
+}
