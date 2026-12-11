@@ -710,27 +710,6 @@ details a {
   font-size: var(--y-s);
   color: var(--soluk);
 }
-/* Öğün kartında açılan yemek listesi. */
-.yemekler {
-  display: grid;
-  gap: 10px;
-  border-top: 1.5px dashed var(--cizgi);
-  padding-top: 10px;
-}
-.yemek {
-  display: grid;
-  gap: 8px;
-  background: var(--yuz2);
-  border-radius: 16px;
-  padding: 12px;
-}
-.yemek b,
-.yemek small {
-  display: block;
-}
-.yemek .dugme.ikincil {
-  background: var(--yuz);
-}
 .is {
   border-width: 1.5px 1.5px 1.5px 5px;
   border-style: solid;
@@ -777,4 +756,17 @@ details a {
   .tik {
     width: 46px;
   }
+}
+.pisirme .ikili .dugme:disabled {
+  opacity: 0.5;
+}
+.pisirme h2 {
+  margin-top: 4px;
+}
+.sonuclar {
+  gap: 8px;
+}
+.sonuclar .kart {
+  width: 100%;
+  text-align: left;
 }

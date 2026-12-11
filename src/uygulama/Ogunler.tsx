@@ -10,10 +10,9 @@ import {
   yemeyiGeriAl,
 } from '../lib/gunluk';
 import { adresYap } from '../lib/adres';
-import { makroHesapla } from '../lib/diyet';
 import { miktarYaz } from '../lib/katalog';
 import { kendiTarifi, type UygulamaTarifi } from '../lib/oneri';
-import { ogunYemekleri } from '../lib/ogunYemek';
+import { ogunBesini } from '../lib/ogunYemek';
 import { GUN_KISA, HAFTA, haftaninGunu, type Makro, type Ogun } from '../lib/program';
 import { stokFarki, stoktanDus } from '../lib/stok';
 import Cizim from './Cizim';
@@ -93,87 +92,6 @@ export function MakroSatiri({ makro }: { makro: Makro }) {
   );
 }
 
-/** Öğünün malzemeleriyle yapılan tarifler; kartın içinde açılır, miktar programdan gelir. */
-function YemekListesi({
-  p,
-  o,
-  tarifler,
-  kapat,
-}: {
-  p: EkranOzellik;
-  o: Ogun;
-  tarifler: UygulamaTarifi[];
-  kapat: () => void;
-}) {
-  const { durum, bugun, degistir } = p;
-  const kayit = gunKaydi(durum, bugun);
-  const l = ogunYemekleri(o, tarifler);
-  return (
-    <div class="yemekler">
-      <p class="soluk">Tarif yapılışı verir; miktar ve kalori programındaki gibi kalır.</p>
-      {l.length === 0 && (
-        <p class="soluk">Bu öğünün malzemeleriyle yapılan bir tarif bulunamadı.</p>
-      )}
-      {l.map(({ tarif, yok, secim }) => {
-        const kullanilan = Object.entries(secim).flatMap(
-          ([i, j]) => o.satirlar[Number(i)]?.[j]?.ad ?? [],
-        );
-        return (
-          <div key={tarif.id} class="yemek">
-            <span>
-              <b>{tarif.ad}</b>
-              <small class="soluk">
-                {tarif.sure} dk · {kullanilan.join(', ')}
-              </small>
-              {yok.length > 0 && (
-                <small class="kotu">Programda yok: {yok.map((m) => m.ad).join(', ')}</small>
-              )}
-            </span>
-            <div class="ikili">
-              <button
-                type="button"
-                class="dugme"
-                onClick={() => {
-                  const yeniSecim = { ...kayit.secim };
-                  for (const [i, j] of Object.entries(secim))
-                    yeniSecim[secimAnahtari(o.ad, Number(i))] = j;
-                  degistir(
-                    gunYaz(durum, bugun, {
-                      secim: yeniSecim,
-                      yemek: { ...kayit.yemek, [o.ad]: tarif.id },
-                    }),
-                    `${o.ad}: ${tarif.ad} seçildi.`,
-                  );
-                  kapat();
-                }}
-              >
-                Bunu seç
-              </button>
-              <a class="dugme ikincil" href={`#tarif-${tarif.id}`}>
-                Tarifi aç
-              </a>
-            </div>
-          </div>
-        );
-      })}
-      <button type="button" class="dugme ikincil" onClick={kapat}>
-        Vazgeç
-      </button>
-    </div>
-  );
-}
-
-export const ogunMakrosu = (
-  p: EkranOzellik,
-  o: Ogun,
-  kalemler: ReturnType<typeof seciliKalemler>,
-) =>
-  o.makro ??
-  makroHesapla(
-    kalemler.flatMap((k) => (k.miktar === null ? [] : [{ urun: k.urun, miktar: k.miktar }])),
-    p.durum.besin ?? {},
-  );
-
 export function isaretiKaldir({ durum, bugun, degistir }: EkranOzellik, o: Ogun) {
   const disarida = gunKaydi(durum, bugun).disarida?.includes(o.ad) ?? false;
   degistir(
@@ -202,13 +120,13 @@ export function OgunIcerik({
   bitince: () => void;
 }) {
   const { durum, bugun, degistir } = p;
-  const [sec, setSec] = useState(false);
   const kayit = bugunMu ? gunKaydi(durum, bugun) : {};
   const yendi = kayit.yenen?.includes(o.ad) ?? false;
   const disarida = kayit.disarida?.includes(o.ad) ?? false;
   const kalemler = seciliKalemler(o, kayit);
   const yok = eksikler(durum.stok ?? [], kalemler, bugun);
-  const makro = ogunMakrosu(p, o, kalemler);
+  const makro = ogunBesini(o, durum, bugunMu ? bugun : null);
+  const yerine = kayit.yerine?.[o.ad] !== undefined;
   const yemekId = bugunMu ? kayit.yemek?.[o.ad] : undefined;
   const yemek = yemekId ? tarifler.find((t) => t.id === yemekId) : undefined;
   return (
@@ -242,6 +160,11 @@ export function OgunIcerik({
             </button>
           </div>
           <p class="soluk">Dışarıda yersen mutfaktan düşmez.</p>
+          <Kart
+            href={adresYap('pisir', o.ad)}
+            ad={yemek ? yemek.ad : 'Ne pişireyim?'}
+            ozet={yemek ? 'Seçtiğin yemek: tarife bak ya da değiştir' : 'Önerilere bak, yemek ara'}
+          />
         </>
       )}
       {bugunMu && yendi && (
@@ -258,9 +181,8 @@ export function OgunIcerik({
           )}
         </div>
       )}
-      {o.satirlar.map((s, i) => {
-        const k = kalemler[i];
-        if (!k) return null;
+      {kalemler.map((k, i) => {
+        const s = yerine ? [] : (o.satirlar[i] ?? []);
         return (
           <div key={i} class="kalem">
             <div class="satir">
@@ -304,30 +226,6 @@ export function OgunIcerik({
           </div>
         );
       })}
-      {bugunMu && !yendi && !sec && (
-        <div class="satir">
-          <span>
-            {yemek ? (
-              <a href={`#tarif-${yemek.id}`}>
-                <b>Bugün: {yemek.ad}</b>
-              </a>
-            ) : (
-              <span class="soluk">Bu malzemelerle ne pişireceğini seç.</span>
-            )}
-          </span>
-          <button
-            type="button"
-            class="kucuk-dugme"
-            aria-expanded={sec}
-            onClick={() => setSec(true)}
-          >
-            {yemek ? 'Değiştir' : 'Ne pişireyim?'}
-          </button>
-        </div>
-      )}
-      {bugunMu && !yendi && sec && (
-        <YemekListesi p={p} o={o} tarifler={tarifler} kapat={() => setSec(false)} />
-      )}
     </>
   );
 }
@@ -392,7 +290,7 @@ export default function Ogunler(
       )}
       {ogunler.map((o) => {
         const kalemler = seciliKalemler(o, kayit);
-        const { kcal } = ogunMakrosu(p, o, kalemler);
+        const { kcal } = ogunBesini(o, durum, gun === bugunku ? bugun : null);
         const yendi = kayit.yenen?.includes(o.ad);
         return (
           <Kart

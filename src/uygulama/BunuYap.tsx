@@ -22,7 +22,7 @@ import Yemediklerim from './Yemediklerim';
 
 const PLAN_GUN = 3;
 
-const bilgi = (t: UygulamaTarifi) =>
+export const tarifBilgisi = (t: UygulamaTarifi) =>
   [
     `${t.sure} dk`,
     t.alet && ALETLER[t.alet],
@@ -56,7 +56,7 @@ export default function BunuYap(
             <Tabak urunler={t.malzemeler.map((m) => m.urun)} />
             <p>{secilen ? 'Yapacağın yemek' : 'Bunu yap'}</p>
             <h2>{t.ad}</h2>
-            <p>{bilgi(t)}</p>
+            <p>{tarifBilgisi(t)}</p>
             <MakroSatiri makro={tarifMakro(t, durum.besin)} />
             {eksik.length === 0 ? (
               <p>
@@ -213,7 +213,7 @@ function PlanPenceresi({
             <span>
               <b>{t.ad}</b>
               <small class="soluk">
-                {protein} g protein, {bilgi(t)}
+                {protein} g protein, {tarifBilgisi(t)}
               </small>
               <small class={eksik.length > 0 ? 'uyari' : 'iyi'}>
                 {eksik.length > 0 ? `${eksik.length} malzeme alınacak` : 'Hepsi mutfakta var'}
