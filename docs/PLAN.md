@@ -52,3 +52,8 @@
 - [x] Bugün yalnız günün akışına dizilmiş, tik atılan yapılacaklar listesi; satır yerinde açılır
 - [x] "Ne pişireyim?" ve takviye ayarı pencere yerine yerinde açılır
 - [x] Mutfak bölümleri tek tek açılır; Alışveriş, Tarifler, Diyet, Gelişim ve Ayarlar geri bağlantılı alt sayfa
+
+## Faz 8: Günlük takip
+- [x] Bugün'de yenen kalori ve protein; diyet hedefi varsa hedefle birlikte
+- [x] Su: tek dokunuşla bardak, hedef kiloya göre ya da elle; Gelişim'de haftalık ortalama
+- [x] Spor'da her hareketin geçen seferki ağırlığı ve seti
