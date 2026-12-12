@@ -34,6 +34,8 @@ export const gunKaydiSemasi = z.looseObject({
       ),
     )
     .optional(),
+  /** İçilen su, ml. */
+  su: z.number().min(0).optional(),
   /** "Başka öner" denen yemekler. */
   gecilen: z.array(z.string()).optional(),
 });

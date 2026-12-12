@@ -9,6 +9,7 @@ import { hatirlaticiSemasi } from './hatirlatici';
 import { kendiTarifSemasi } from './oneri';
 import { programSemasi } from './program';
 import { partiSemasi } from './stok';
+import { suAyariSemasi } from './takip';
 import { takviyeBirimSemasi } from './takviye';
 
 // ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
@@ -48,6 +49,8 @@ const durumSemasi = z.looseObject({
   tarifler: z.array(kendiTarifSemasi).optional(),
   /** Takvim hatırlatıcılarının saatleri. */
   hatirlatici: hatirlaticiSemasi.optional(),
+  /** Bardak boyu ve günlük su hedefi. */
+  su: suAyariSemasi.optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;

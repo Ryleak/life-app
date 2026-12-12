@@ -3,6 +3,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Durum } from '../lib/depo';
 import { gunKaydi, gunYaz, sonKg } from '../lib/gunluk';
 import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/program';
+import { oncekiKayit } from '../lib/takip';
+import { gunFarki } from '../lib/tarih';
 import Beden from './Beden';
 import { GunSec } from './Ogunler';
 import type { EkranOzellik } from './ortak';
@@ -85,6 +87,10 @@ function Sayac({ bitis, kapat, uzat }: { bitis: number; kapat: () => void; uzat:
   );
 }
 
+/** "dün", "3 gün önce", "2 hafta önce". */
+const neZaman = (gun: number): string =>
+  gun <= 1 ? 'dün' : gun < 14 ? `${gun} gün önce` : `${Math.round(gun / 7)} hafta önce`;
+
 export default function Spor(p: EkranOzellik) {
   const { durum, bugun, degistir } = p;
   const bugunku = haftaninGunu(bugun);
@@ -139,6 +145,7 @@ export default function Spor(p: EkranOzellik) {
         const n = yapilan(h);
         const kg = kayit.kg?.[h.anahtar] ?? sonKg(durum, h.anahtar, bugun) ?? h.kg ?? 0;
         const agirlikli = h.adlar.length === 1 && /tekrar|kadar/.test(h.adlar[0]?.hedef ?? '');
+        const onceki = agirlikli ? oncekiKayit(durum, h.anahtar, bugun) : null;
         return (
           <section key={h.anahtar} class={`kutu hareket ${n === h.set ? 'bitti' : ''}`}>
             <p class="soluk">
@@ -159,6 +166,12 @@ export default function Spor(p: EkranOzellik) {
                 .filter(Boolean)
                 .join(', ')}
             </p>
+            {onceki && (
+              <p class="onceki">
+                Geçen sefer: <b>{onceki.kg.toLocaleString('tr-TR')} kg</b>
+                {onceki.set > 0 && `, ${onceki.set} set`} · {neZaman(gunFarki(onceki.tarih, bugun))}
+              </p>
+            )}
             {buGun && (
               <div class="setler">
                 {Array.from({ length: h.set }, (_, i) => (
