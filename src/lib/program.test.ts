@@ -4,6 +4,7 @@ import { eksikler, gunYaz, seciliKalemler, sonKg, takviyeIsaretle } from './gunl
 import {
   gunlerOku,
   ogunOku,
+  programMetni,
   programYapistir,
   sporOku,
   takviyeAdi,
@@ -163,5 +164,19 @@ describe('bütün programı yapıştırma', () => {
     const s = programYapistir(m, eski);
     expect(s.sorun).not.toBeNull();
     expect(s.program).toBe(eski);
+  });
+});
+
+describe('program metni', () => {
+  it('kayıtlı programı yapıştırılabilir metne geri çevirir', () => {
+    const yazi =
+      '# Öğün pazartesi-cumartesi\nKahvaltı: 2 yumurta\n\n# Öğün pazar\nKahvaltı: menemen\n\n# Spor salı, cuma\nBacak:\nLunge 3x10\n\n# Takviye\nSabah: D3';
+    const { program } = programYapistir(yazi, {});
+    const metin = programMetni(program);
+    expect(metin).toBe(yazi);
+    expect(programYapistir(metin, {}).program).toEqual(program);
+  });
+  it('boş programda boş metin verir', () => {
+    expect(programMetni({})).toBe('');
   });
 });

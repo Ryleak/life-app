@@ -394,3 +394,38 @@ export function programYapistir(
   }
   return { program, ozet, sorun: null };
 }
+
+/** "pazartesi-cuma, pazar": art arda gelen günler aralık olarak yazılır. */
+function gunlerYaz(gunler: number[]): string {
+  const ad = (i: number) => kucuk(GUNLER[HAFTA[i] ?? 0] ?? '');
+  const sira = HAFTA.flatMap((g, i) => (gunler.includes(g) ? [i] : []));
+  const parcalar: string[] = [];
+  let bas = -1;
+  sira.forEach((i, k) => {
+    if (bas < 0) bas = i;
+    if (sira[k + 1] !== i + 1) {
+      parcalar.push(i > bas ? `${ad(bas)}-${ad(i)}` : ad(i));
+      bas = -1;
+    }
+  });
+  return parcalar.join(', ');
+}
+
+/** Kayıtlı programı, programYapistir'in okuyacağı metne geri çevirir. */
+export function programMetni(program: Program): string {
+  const bolumler: string[] = [];
+  for (const [tur, baslik] of [
+    ['ogun', 'Öğün'],
+    ['spor', 'Spor'],
+  ] as const) {
+    const gruplar = new Map<string, number[]>();
+    for (const g of HAFTA) {
+      const m = program[tur]?.[g]?.trim();
+      if (m) gruplar.set(m, [...(gruplar.get(m) ?? []), g]);
+    }
+    for (const [m, gunler] of gruplar) bolumler.push(`# ${baslik} ${gunlerYaz(gunler)}\n${m}`);
+  }
+  const t = program.takviye?.trim();
+  if (t) bolumler.push(`# Takviye\n${t}`);
+  return bolumler.join('\n\n');
+}
