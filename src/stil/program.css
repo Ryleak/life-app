@@ -624,6 +624,62 @@ details a {
   font-size: var(--y-xl);
   color: var(--yazi);
 }
+/* Yenen kalori, protein ve içilen su; su kutusu tek dokunuşla bardak ekler. */
+.takip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 8px;
+}
+.takip-kutu {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--kose);
+  background: var(--yuz2);
+  color: var(--yazi);
+  font: inherit;
+  text-align: left;
+}
+.takip-kutu dt,
+.takip-kutu span {
+  font-size: var(--y-s);
+  color: var(--soluk);
+}
+.takip-kutu dd,
+.takip-kutu b {
+  margin: 0;
+  font-size: var(--y-l);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.takip-kutu small {
+  display: block;
+  font-size: var(--y-xs);
+  font-weight: 400;
+  color: var(--soluk);
+}
+.takip-kutu.su {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--ana);
+}
+.takip-kutu.su span {
+  color: var(--ana);
+  font-weight: 700;
+}
+.takip-kutu.su.tamam {
+  background: var(--ana);
+  color: var(--ana-ust);
+}
+.takip-kutu.su.tamam span,
+.takip-kutu.su.tamam small {
+  color: var(--ana-ust);
+}
 .cubuk {
   width: 100%;
   height: 8px;
@@ -906,4 +962,12 @@ details a {
 .yemek-karolari .alet-simge {
   width: 18px;
   height: 18px;
+}
+/* Hareketin önceki ağırlığı; bugün ne kaldıracağını gösterir. */
+.onceki {
+  font-size: var(--y-m);
+  color: var(--soluk);
+}
+.onceki b {
+  color: var(--yazi);
 }

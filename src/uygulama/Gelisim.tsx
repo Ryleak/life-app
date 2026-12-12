@@ -13,6 +13,7 @@ import {
 } from '../lib/gelisim';
 import { GUN_KISA, HAFTA } from '../lib/program';
 import type { EkranOzellik } from './ortak';
+import { suYaz } from '../lib/takip';
 import Pencere from './Pencere';
 
 const OLCU = Object.entries(OLCULER) as [Olcu, readonly [string, string]][];
@@ -129,7 +130,7 @@ export default function Gelisim(p: EkranOzellik) {
             </li>
           ))}
         </ul>
-        <dl class="makrolar uclu">
+        <dl class="makrolar">
           <div>
             <dt>Antrenman</dt>
             <dd>{hafta.antrenman} gün</dd>
@@ -141,6 +142,10 @@ export default function Gelisim(p: EkranOzellik) {
           <div>
             <dt>Yenen öğün</dt>
             <dd>{hafta.ogun}</dd>
+          </div>
+          <div>
+            <dt>Su, günlük ort.</dt>
+            <dd>{hafta.su > 0 ? suYaz(hafta.su) : '-'}</dd>
           </div>
         </dl>
         {(hafta.set > 0 || onceki.set > 0) && (

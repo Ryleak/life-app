@@ -63,14 +63,21 @@ export function haftaOzeti(d: Durum, bas: string) {
       tarih,
       set: Object.values(g?.setler ?? {}).reduce((t, n) => t + n, 0),
       ogun: g?.yenen?.length ?? 0,
+      su: g?.su ?? 0,
     };
   });
+  const suGunleri = gunler.filter((g) => g.su > 0);
   const topla = (k: 'set' | 'ogun') => gunler.reduce((t, g) => t + g[k], 0);
   return {
     gunler,
     antrenman: gunler.filter((g) => g.set > 0).length,
     set: topla('set'),
     ogun: topla('ogun'),
+    /** Su yazılan günlerin ortalaması, ml; hiç yoksa 0. */
+    su:
+      suGunleri.length === 0
+        ? 0
+        : Math.round(suGunleri.reduce((t, g) => t + g.su, 0) / suGunleri.length),
   };
 }
 

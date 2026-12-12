@@ -4,6 +4,15 @@ import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from
 import { ogunBesini } from '../lib/ogunYemek';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku } from '../lib/program';
+import {
+  bardak,
+  gunlukMakroHedefi,
+  icilenSu,
+  suEkle,
+  suHedefi,
+  suYaz,
+  yenenToplam,
+} from '../lib/takip';
 import type { UygulamaTarifi } from '../lib/oneri';
 import Kart, { Ok } from './Kart';
 import { disaridaYedim, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
@@ -37,6 +46,10 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
         ? (kayit.takviye?.includes(x.zaman.ad) ?? false)
         : spor.biten >= spor.toplam;
   const biten = isler.filter(bittiMi).length;
+  const yenen = yenenToplam(durum, bugun);
+  const hedef = gunlukMakroHedefi(durum);
+  const su = icilenSu(durum, bugun);
+  const suHedef = suHedefi(durum);
 
   const tikla = (x: Is) => {
     const bitti = bittiMi(x);
@@ -112,6 +125,41 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           <rect width="100" height="6" rx="3" />
           <rect width={(100 * biten) / isler.length} height="6" rx="3" />
         </svg>
+      </section>
+      <section class="takip" aria-label="Bugün yenen ve içilen">
+        {ogunler.length > 0 && (
+          <dl class="takip-kutu">
+            <dt>Kalori</dt>
+            <dd>
+              {yenen.kcal}
+              {hedef && <small>/ {hedef.kcal}</small>}
+            </dd>
+          </dl>
+        )}
+        {ogunler.length > 0 && (
+          <dl class="takip-kutu">
+            <dt>Protein, g</dt>
+            <dd>
+              {yenen.protein}
+              {hedef && <small>/ {hedef.protein}</small>}
+            </dd>
+          </dl>
+        )}
+        <button
+          type="button"
+          class={`takip-kutu su ${su >= suHedef ? 'tamam' : ''}`}
+          aria-label={`Su: ${suYaz(su)} / ${suYaz(suHedef)}. Bir bardak ekle.`}
+          onClick={() => {
+            const yeni = suEkle(durum, bugun, bardak(durum));
+            degistir(yeni, `Su: ${suYaz(icilenSu(yeni, bugun))}`);
+          }}
+        >
+          <span>Su +</span>
+          <b>
+            {suYaz(su)}
+            <small>/ {suYaz(suHedef)}</small>
+          </b>
+        </button>
       </section>
       <ol class="isler">
         {isler.map((x) => {
