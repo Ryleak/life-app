@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  diyetHedefi,
+  diyetSemasi,
+  elleOku,
   gunlukHedef,
   hedefeUygun,
   listeDisi,
@@ -57,6 +60,37 @@ describe('günlük hedef', () => {
   it('riskli durumda hesap yapmaz', () => {
     expect(gunlukHedef(profil({ yas: 16 })).sorun).toContain('18');
     expect(gunlukHedef(profil({ kilo: 50, hedef: 'ver' })).sorun).toContain('düşük');
+  });
+});
+
+describe('elle girilen hedef', () => {
+  const yazi = { kcal: '1.589', protein: '155', karb: '139', yag: '45,5' };
+
+  it('yazılanı okur, binlik noktasını ve virgülü tanır', () => {
+    expect(elleOku(yazi, 4)).toEqual({
+      hedef: { kcal: 1589, protein: 155, karb: 139, yag: 46, ogun: 4 },
+      hatali: [],
+    });
+  });
+
+  it('boş ya da sınır dışı alanları gösterir', () => {
+    expect(elleOku({ ...yazi, kcal: '90', yag: '' }, 4).hatali).toEqual(['kcal', 'yag']);
+  });
+
+  it('hesaplanandan önce gelir, silinince hesaplanana döner', () => {
+    const elle = { kcal: 1589, protein: 155, karb: 139, yag: 45, ogun: 4 };
+    expect(diyetHedefi({ profil: profil(), elle })).toEqual({
+      makro: { kcal: 1589, protein: 155, karb: 139, yag: 45 },
+      sorun: null,
+      ogun: 4,
+      elle: true,
+    });
+    expect(diyetHedefi({ profil: profil() })).toMatchObject({ elle: false, ogun: 3, sorun: null });
+    expect(diyetHedefi({})).toBeNull();
+  });
+
+  it('bozuk kayıt şemadan geçmez', () => {
+    expect(diyetSemasi.safeParse({ elle: { kcal: 10 } }).success).toBe(false);
   });
 });
 

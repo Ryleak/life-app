@@ -3,21 +3,10 @@ import { ayristir } from './ayristir';
 import { bosDurum } from './depo';
 import { bulutaYaz, buluttanOku, BulutYeniHatasi } from './gist';
 import { bosMu, ornekDurum } from './ornek';
-import { sifreCoz, sifrele } from './sifrele';
 import { stogaEkle } from './stok';
 import { sktTakvimi } from './takvim';
 
 const BUGUN = '2026-12-10';
-
-describe('şifreleme', () => {
-  it('parolayla geri açılır, yanlış parolayla açılmaz', async () => {
-    const zarf = await sifrele('gizli ğüşıöç', 'uzun bir parola');
-    expect(zarf).not.toContain('gizli');
-    expect(await sifreCoz(zarf, 'uzun bir parola')).toBe('gizli ğüşıöç');
-    await expect(sifreCoz(zarf, 'baska')).rejects.toThrow('Parola yanlış');
-    await expect(sifreCoz('{}', 'x')).rejects.toThrow('okunamadı');
-  });
-});
 
 /** Bellekte duran sahte Gist sunucusu. */
 function sahteGithub() {
@@ -44,11 +33,11 @@ describe('bulut yedeği', () => {
 
     await expect(bulutaYaz({ anahtar: 'a' }, 'x2', false, getir)).rejects.toThrow(BulutYeniHatasi);
     const iki = await buluttanOku({ anahtar: 'a' }, getir);
-    expect(iki.sifreli).toBe('x1');
+    expect(iki.icerik).toBe('x1');
     await bulutaYaz(iki.ayar, 'x2', false, getir);
     await expect(bulutaYaz(bir, 'x3', false, getir)).rejects.toThrow(BulutYeniHatasi);
     await bulutaYaz(bir, 'x3', true, getir);
-    expect((await buluttanOku(bir, getir)).sifreli).toBe('x3');
+    expect((await buluttanOku(bir, getir)).icerik).toBe('x3');
   });
 
   it('geçersiz anahtarı söyler', async () => {

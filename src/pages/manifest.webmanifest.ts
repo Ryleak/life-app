@@ -11,7 +11,7 @@ export const GET = () =>
       scope: yol(),
       display: 'standalone',
       background_color: '#dfebef',
-      theme_color: '#0b6673',
+      theme_color: '#dfebef',
       icons: [192, 512].map((n) => ({
         src: yol(`ikon-${n}.png`),
         sizes: `${n}x${n}`,

@@ -312,19 +312,22 @@ export default function Ogunler(
           />
         );
       })}
-      <button
-        type="button"
-        class={`dugme ${ogunler.length > 0 ? 'ikincil' : ''}`}
-        onClick={() => setDuzenle(true)}
-      >
-        {ogunler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Öğünleri yaz'}
-      </button>
+      {duzenle ? (
+        <ProgramDuzenle {...p} tur="ogun" gun={gun} kapat={() => setDuzenle(false)} />
+      ) : (
+        <button
+          type="button"
+          class={`dugme ${ogunler.length > 0 ? 'ikincil' : ''}`}
+          onClick={() => setDuzenle(true)}
+        >
+          {ogunler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Öğünleri yaz'}
+        </button>
+      )}
       <Kart
         href="#diyet"
         ad="Diyet ve hedef"
         ozet="Kalori hedefin, yemediklerin, tabak önerileri"
       />
-      {duzenle && <ProgramDuzenle {...p} tur="ogun" gun={gun} kapat={() => setDuzenle(false)} />}
     </>
   );
 }

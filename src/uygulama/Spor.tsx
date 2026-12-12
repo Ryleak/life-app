@@ -208,18 +208,21 @@ export default function Spor(p: EkranOzellik) {
           </section>
         );
       })}
-      <button
-        type="button"
-        class={`dugme ${a.hareketler.length > 0 ? 'ikincil' : ''}`}
-        onClick={() => setDuzenle(true)}
-      >
-        {a.hareketler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Antrenman yaz'}
-      </button>
+      {duzenle ? (
+        <ProgramDuzenle {...p} tur="spor" gun={gun} kapat={() => setDuzenle(false)} />
+      ) : (
+        <button
+          type="button"
+          class={`dugme ${a.hareketler.length > 0 ? 'ikincil' : ''}`}
+          onClick={() => setDuzenle(true)}
+        >
+          {a.hareketler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Antrenman yaz'}
+        </button>
+      )}
       <Kart href="#gelisim" ad="Gelişim" ozet="Haftan, ölçülerin ve ağırlıkların" />
       {bitis !== null && (
         <Sayac bitis={bitis} kapat={() => setBitis(null)} uzat={() => setBitis(bitis + 15_000)} />
       )}
-      {duzenle && <ProgramDuzenle {...p} tur="spor" gun={gun} kapat={() => setDuzenle(false)} />}
     </>
   );
 }

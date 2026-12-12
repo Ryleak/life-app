@@ -1,6 +1,6 @@
 # ADR-0005: Cihazlar arası yedek şifreli Gist ile
 
-- Durum: Kabul edildi · 2026-12-10
+- Durum: Yerini ADR-0006 aldı · 2026-12-11
 - İlgili değişmezler: CLAUDE.md §3 madde 1, 2, 9
 
 ## Bağlam

@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import {
-  gunlukHedef,
+  diyetHedefi,
+  ELLE_SINIR,
+  elleOku,
   HAREKET,
   HEDEF,
   hedefeUygun,
@@ -38,13 +40,14 @@ const REYONLAR = [...new Set(YIYECEK.map(([, u]) => u.reyon))];
 export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
   const { durum, degistir, site } = p;
   const [pencere, setPencere] = useState<'profil' | 'yiyecek' | null>(null);
+  const [elleAcik, setElleAcik] = useState(false);
   const [besin, setBesin] = useState<string | null>(null);
   const diyet = durum.diyet ?? {};
-  const { profil } = diyet;
+  const { profil, elle } = diyet;
   const yalniz = diyet.yalniz ?? [];
   const ozel = durum.besin ?? {};
-  const hedef = profil ? gunlukHedef(profil) : null;
-  const ogun = profil && hedef?.makro ? ogunBasina(hedef.makro, profil.ogun) : null;
+  const hedef = diyetHedefi(diyet);
+  const ogun = hedef?.makro ? ogunBasina(hedef.makro, hedef.ogun) : null;
 
   const yasak = yasakli(durum.istemem);
   const yenenler = yalniz.filter((id) => !yasak.has(id));
@@ -63,12 +66,13 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
     <>
       <section class="kutu">
         <h2>Günlük hedefim</h2>
-        {!profil && (
+        {!hedef && (
           <p class="soluk">
-            İsteğe bağlı. Boy, kilo ve hedefini gir; günde ne kadar protein, karbonhidrat ve yağ
-            alman gerektiği hesaplansın.
+            İsteğe bağlı. Diyetisyeninin ya da hocanın verdiği değerleri kendin yaz ya da boy, kilo
+            ve hedefini gir, hesaplansın.
           </p>
         )}
+        {elle && <p class="soluk">Kendi girdiğin hedef.</p>}
         {hedef?.sorun && <p class="kotu">{hedef.sorun}</p>}
         {hedef?.makro && (
           <>
@@ -95,44 +99,67 @@ export default function Diyet(p: EkranOzellik & { site: UygulamaTarifi[] | null 
                 Öğün başına yaklaşık {ogun.kcal} kcal, {ogun.protein} g protein.
               </p>
             )}
-            <p class="soluk">
-              Tahmindir, sende %10 kadar sapabilir. Böbrek hastalığı, şeker, ilaç, hamilelik ya da
-              emzirme varsa uygulamadan önce doktoruna danış.
-            </p>
-            <details>
-              <summary>Nasıl hesaplandı?</summary>
-              <ul>
-                {KAYNAKLAR.map(([ad, adres]) => (
-                  <li key={adres}>
-                    <a href={adres} target="_blank" rel="noreferrer">
-                      {ad}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            {!elle && (
+              <p class="soluk">
+                Tahmindir, sende %10 kadar sapabilir. Böbrek hastalığı, şeker, ilaç, hamilelik ya da
+                emzirme varsa uygulamadan önce doktoruna danış.
+              </p>
+            )}
+            {!elle && (
+              <details>
+                <summary>Nasıl hesaplandı?</summary>
+                <ul>
+                  {KAYNAKLAR.map(([ad, adres]) => (
+                    <li key={adres}>
+                      <a href={adres} target="_blank" rel="noreferrer">
+                        {ad}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </>
         )}
-        <div class={profil ? 'ikili' : ''}>
-          <button
-            type="button"
-            class={profil ? 'dugme ikincil' : 'dugme'}
-            onClick={() => setPencere('profil')}
-          >
-            {profil ? 'Değiştir' : 'Hedefimi hesapla'}
-          </button>
-          {profil && (
+        {elleAcik ? (
+          <ElleForm {...p} kapat={() => setElleAcik(false)} />
+        ) : (
+          <div class="ikili">
             <button
               type="button"
-              class="dugme ikincil"
-              onClick={() =>
-                degistir({ ...durum, diyet: { ...diyet, profil: undefined } }, 'Hedef kaldırıldı.')
-              }
+              class={hedef ? 'dugme ikincil' : 'dugme'}
+              onClick={() => setElleAcik(true)}
             >
-              Kaldır
+              {elle ? 'Değiştir' : 'Elle gir'}
             </button>
-          )}
-        </div>
+            {elle ? (
+              <button
+                type="button"
+                class="dugme ikincil"
+                onClick={() =>
+                  degistir({ ...durum, diyet: { ...diyet, elle: undefined } }, 'Hedef kaldırıldı.')
+                }
+              >
+                Kaldır
+              </button>
+            ) : (
+              <button type="button" class="dugme ikincil" onClick={() => setPencere('profil')}>
+                {profil ? 'Yeniden hesapla' : 'Hesapla'}
+              </button>
+            )}
+          </div>
+        )}
+        {profil && !elle && !elleAcik && (
+          <button
+            type="button"
+            class="dugme ikincil"
+            onClick={() =>
+              degistir({ ...durum, diyet: { ...diyet, profil: undefined } }, 'Hedef kaldırıldı.')
+            }
+          >
+            Hesaplananı kaldır
+          </button>
+        )}
       </section>
 
       <section class="kutu">
@@ -415,6 +442,86 @@ function ProfilPenceresi({ durum, degistir, kapat }: EkranOzellik & { kapat: () 
         </select>
       </label>
     </Pencere>
+  );
+}
+
+const ELLE_ALANLAR = [
+  ['kcal', 'Kalori (kcal)'],
+  ['protein', 'Protein (g)'],
+  ['karb', 'Karbonhidrat (g)'],
+  ['yag', 'Yağ (g)'],
+] as const;
+
+/** Sayfanın içinde açılır; açılır pencere yok. */
+function ElleForm({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void }) {
+  const eski = durum.diyet?.elle;
+  const [yazi, setYazi] = useState({
+    kcal: eski ? String(eski.kcal) : '',
+    protein: eski ? String(eski.protein) : '',
+    karb: eski ? String(eski.karb) : '',
+    yag: eski ? String(eski.yag) : '',
+  });
+  const [ogun, setOgun] = useState(eski?.ogun ?? durum.diyet?.profil?.ogun ?? 4);
+  const [denendi, setDenendi] = useState(false);
+  const sonuc = elleOku(yazi, ogun);
+  return (
+    <form
+      class="elle-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setDenendi(true);
+        if (!sonuc.hedef) return;
+        if (
+          degistir({ ...durum, diyet: { ...durum.diyet, elle: sonuc.hedef } }, 'Hedef kaydedildi.')
+        )
+          kapat();
+      }}
+    >
+      <div class="ikili">
+        {ELLE_ALANLAR.map(([k, ad]) => {
+          const yanlis = (denendi || yazi[k] !== '') && sonuc.hatali.includes(k);
+          return (
+            <label key={k} class="alan">
+              {ad}
+              <input
+                type="text"
+                inputMode="decimal"
+                autocomplete="off"
+                value={yazi[k]}
+                aria-invalid={yanlis}
+                onInput={(e) => {
+                  const v = e.currentTarget.value;
+                  setYazi((y) => ({ ...y, [k]: v }));
+                }}
+              />
+              {yanlis && (
+                <small class="kotu">
+                  {ELLE_SINIR[k][0]} ile {ELLE_SINIR[k][1].toLocaleString('tr')} arası yaz
+                </small>
+              )}
+            </label>
+          );
+        })}
+      </div>
+      <label class="alan">
+        Günde kaç öğün
+        <select value={ogun} onChange={(e) => setOgun(Number(e.currentTarget.value))}>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div class="ikili">
+        <button type="submit" class="dugme">
+          Kaydet
+        </button>
+        <button type="button" class="dugme ikincil" onClick={kapat}>
+          Vazgeç
+        </button>
+      </div>
+    </form>
   );
 }
 

@@ -21,14 +21,17 @@
   font-size: var(--y-s);
   font-weight: 600;
 }
-.pencere .gunler {
+.pencere .gunler,
+.sayfa-ici .gunler {
   margin-top: 6px;
 }
-.pencere .gunler button {
+.pencere .gunler button,
+.sayfa-ici .gunler button {
   background: var(--yuz2);
 }
 .gunler button[aria-pressed='true'],
 .pencere .gunler button[aria-pressed='true'],
+.sayfa-ici .gunler button[aria-pressed='true'],
 .icerik .cip[aria-pressed='true'] {
   background: var(--ana);
   color: var(--ana-ust);

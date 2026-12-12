@@ -1,3 +1,4 @@
+import { bulut, bulutaBildir } from './otoKayit';
 import { useEffect, useState } from 'preact/hooks';
 import { yenebilir } from '../lib/istemem';
 import { adresCoz, adresYap } from '../lib/adres';
@@ -7,6 +8,7 @@ import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
 import { siteTarifi, type UygulamaTarifi } from '../lib/oneri';
 import type { Tarif } from '../lib/tarif';
+import { surumBul, yeniSurumVar } from '../lib/surum';
 import { bugunIso } from '../lib/tarih';
 import '../stil/mutfak.css';
 import '../stil/program.css';
@@ -30,6 +32,8 @@ interface Bildirim {
   /** Geri al bu duruma döner. */
   onceki?: Durum;
 }
+
+const YENILENDI = 'life-app:yenilendi';
 
 function ilkDurum(): Durum {
   try {
@@ -120,15 +124,46 @@ export default function Uygulama() {
   useEffect(() => {
     // Başka sekmede yapılan değişiklik ezilmesin.
     const tazele = () => setDurum(ilkDurum());
+    let sonBakis = 0;
+    // Telefonda açık kalan sekme eski sürümle çalışmasın: uygulamaya dönünce yayındakine bakılır.
+    const surumBak = async () => {
+      if (document.visibilityState !== 'visible' || Date.now() - sonBakis < 60_000) return;
+      sonBakis = Date.now();
+      try {
+        const html = await (await fetch(yol(), { cache: 'no-store' })).text();
+        const acik = document.querySelector('astro-island')?.getAttribute('component-url') ?? null;
+        const yayinda = surumBul(html);
+        // Tarayıcı önbelleği eski sayfayı verse de aynı sürüm için bir kez yenilenir, döngüye girmez.
+        if (yeniSurumVar(acik, yayinda) && sessionStorage.getItem(YENILENDI) !== yayinda) {
+          sessionStorage.setItem(YENILENDI, yayinda ?? '');
+          location.reload();
+        }
+      } catch {
+        // İnternet yoksa açık sürümle devam edilir.
+      }
+    };
     const gunTazele = () => setBugun(bugunIso());
+    // Kullanırken yenilenmez; yalnız uygulamaya geri dönülünce.
+    const donus = () => {
+      gunTazele();
+      void surumBak();
+    };
+    // Uygulamadan çıkarken bekleyen bulut kaydı hemen gönderilir.
+    const cikis = () => {
+      if (document.visibilityState === 'hidden') void bulut.simdiGonder();
+    };
     window.addEventListener('storage', tazele);
-    document.addEventListener('visibilitychange', gunTazele);
+    document.addEventListener('visibilitychange', donus);
+    document.addEventListener('visibilitychange', cikis);
+    window.addEventListener('pageshow', donus);
     // Açık duran ekran da gece yarısı yeni güne geçsin.
     const saat = setInterval(gunTazele, 60_000);
     return () => {
       clearInterval(saat);
       window.removeEventListener('storage', tazele);
-      document.removeEventListener('visibilitychange', gunTazele);
+      window.removeEventListener('pageshow', donus);
+      document.removeEventListener('visibilitychange', donus);
+      document.removeEventListener('visibilitychange', cikis);
     };
   }, []);
 
@@ -152,6 +187,7 @@ export default function Uygulama() {
     }
     setBildirim(metin ? { metin, onceki: durum } : null);
     setDurum(yeni);
+    bulutaBildir(yeni);
     return true;
   }
 
@@ -203,16 +239,13 @@ export default function Uygulama() {
         : ekran === 'yemek'
           ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
           : '') || bilgi.ad;
+  // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
       ? gunAdi(bugun)
       : ekran === 'ogun'
         ? (GUNLER[gun] ?? '')
-        : ekran === 'pisir'
-          ? detay
-          : ekran === 'yemek'
-            ? detayAdi
-            : bilgi.ozet;
+        : '';
   const geri =
     ekran === 'ogun'
       ? adresYap('ogunler', tur)
@@ -228,12 +261,21 @@ export default function Uygulama() {
   return (
     <div class="sayfa">
       <header class="ust">
-        {menu !== ekran && (
-          <a class="geri" href={geri}>
-            ‹ {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Ne pişireyim?' : EKRANLAR[menu].ad}
-          </a>
-        )}
         <div class="ust-satir">
+          {menu !== ekran && (
+            <a class="geri" href={geri}>
+              <span class="ok" aria-hidden="true">
+                ‹
+              </span>
+              <span class="geri-ad">
+                {ekran === 'pisir'
+                  ? detay
+                  : ekran === 'yemek'
+                    ? 'Ne pişireyim?'
+                    : EKRANLAR[menu].ad}
+              </span>
+            </a>
+          )}
           <h1>{baslik}</h1>
           {ekran === 'bugun' && (
             <a class="ust-dugme" href="#ayarlar">
@@ -241,7 +283,7 @@ export default function Uygulama() {
             </a>
           )}
         </div>
-        <p class="soluk">{ozet}</p>
+        {ozet && <p class="soluk">{ozet}</p>}
       </header>
       <main class="icerik">
         {ekran === 'gelisim' && <Gelisim {...ortak} />}

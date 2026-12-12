@@ -13,7 +13,7 @@ import {
   type Kalem,
 } from '../lib/program';
 import type { EkranOzellik } from './ortak';
-import Pencere from './Pencere';
+import SayfaIci from './SayfaIci';
 
 const ORNEK = {
   ogun: 'Kahvaltı: 2 yumurta, 50 g lor, 1 dilim ekmek\nÖğle:\n150 g tavuk / hindi\n50 g pirinç\nyeşillik',
@@ -24,6 +24,18 @@ const YARDIM = {
   ogun: 'Öğün adından sonra iki nokta koy. Seçenekleri / ile ayır.',
   spor: 'Her satıra bir hareket. Süperset için araya + koy.',
   takviye: 'Önce zaman, iki nokta, sonra takviyeler. Miktarı yanına yaz: 2 kapsül, 10 g, 5 ml.',
+};
+/**
+ * iPhone "Kişiyi Otomatik Doldur" önermesin: Safari autocomplete="off"u yok sayar,
+ * adında "search" geçen alanı doldurmaz. Program metninde otomatik düzeltme de istenmez.
+ */
+const YAZI_ALANI = {
+  name: 'search-program',
+  autocomplete: 'off' as const,
+  // Preact "off" yazısını özelliğe true diye geçirir; öznitelik doğrudan yazılır.
+  ref: (t: HTMLTextAreaElement | null) => t?.setAttribute('autocorrect', 'off'),
+  autocapitalize: 'sentences' as const,
+  spellcheck: false,
 };
 const BIRAK = 'Değişiklik kaydedilmedi. Yine de kapatılsın mı?';
 
@@ -57,7 +69,7 @@ export default function ProgramDuzenle({
   };
 
   return (
-    <Pencere
+    <SayfaIci
       baslik={tur === 'takviye' ? 'Takviye programı' : `${GUNLER[gun] ?? ''} programı`}
       kapat={kapat}
       birakma={degisti ? BIRAK : undefined}
@@ -68,7 +80,7 @@ export default function ProgramDuzenle({
           rows={8}
           value={metin}
           placeholder={ORNEK[tur]}
-          autocomplete="off"
+          {...YAZI_ALANI}
           onInput={(e) => setMetin(e.currentTarget.value)}
         />
       </label>
@@ -103,12 +115,10 @@ export default function ProgramDuzenle({
           </div>
         </div>
       )}
-      <div class="alt-cubuk">
-        <button type="button" class="dugme" onClick={kaydet}>
-          {gunler.length > 1 ? `${gunler.length} güne kaydet` : 'Kaydet'}
-        </button>
-      </div>
-    </Pencere>
+      <button type="button" class="dugme" onClick={kaydet}>
+        {gunler.length > 1 ? `${gunler.length} güne kaydet` : 'Kaydet'}
+      </button>
+    </SayfaIci>
   );
 }
 
@@ -185,16 +195,16 @@ export function ProgramYapistir({ durum, degistir, kapat }: EkranOzellik & { kap
   const [metin, setMetin] = useState(ilk);
   const s = programYapistir(metin, durum.program ?? {});
   return (
-    <Pencere baslik="Programı yapıştır" kapat={kapat} birakma={metin !== ilk ? BIRAK : undefined}>
+    <SayfaIci baslik="Programı yapıştır" kapat={kapat} birakma={metin !== ilk ? BIRAK : undefined}>
       <label class="alan">
         Bölümleri # ile başlat. Yalnız yazdığın günler değişir.
         <textarea
-          rows={9}
+          rows={12}
           value={metin}
           placeholder={
             '# Öğün pazartesi-cumartesi\nKahvaltı: 2 yumurta, 50 g lor\n\n# Spor salı, cuma\nBacak:\nLunge 3x10\n\n# Takviye\nSabah: D3'
           }
-          autocomplete="off"
+          {...YAZI_ALANI}
           onInput={(e) => setMetin(e.currentTarget.value)}
         />
       </label>
@@ -204,18 +214,16 @@ export function ProgramYapistir({ durum, degistir, kapat }: EkranOzellik & { kap
           <li key={i}>{x}</li>
         ))}
       </ul>
-      <div class="alt-cubuk">
-        <button
-          type="button"
-          class="dugme"
-          disabled={s.ozet.length === 0}
-          onClick={() => {
-            if (degistir({ ...durum, program: s.program }, 'Program kaydedildi.')) kapat();
-          }}
-        >
-          Kaydet
-        </button>
-      </div>
-    </Pencere>
+      <button
+        type="button"
+        class="dugme"
+        disabled={s.ozet.length === 0}
+        onClick={() => {
+          if (degistir({ ...durum, program: s.program }, 'Program kaydedildi.')) kapat();
+        }}
+      >
+        Kaydet
+      </button>
+    </SayfaIci>
   );
 }

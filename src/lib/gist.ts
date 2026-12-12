@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 const ADRES = 'https://api.github.com/gists';
-const DOSYA = 'life-app.sifreli.json';
+// Şifresiz; kullanıcının kendi hesabında gizli Gist olarak durur (ADR-0006).
+const DOSYA = 'life-app.json';
 
 /** Yalnız bu cihazda durur; yedeğe ve dışa aktarıma girmez. */
 export const GIST_ANAHTARI = 'life-app:gist';
@@ -88,7 +89,7 @@ const sonAyar = (ayar: GistAyari, g: Gist): GistAyari => ({
 
 export async function bulutaYaz(
   ayar: GistAyari,
-  sifreli: string,
+  icerik: string,
   zorla = false,
   getir: Getir = fetch,
 ): Promise<GistAyari> {
@@ -100,8 +101,8 @@ export async function bulutaYaz(
     {
       method: var_ ? 'PATCH' : 'POST',
       body: JSON.stringify({
-        description: 'life-app yedeği (şifreli)',
-        files: { [DOSYA]: { content: sifreli } },
+        description: 'life-app yedeği',
+        files: { [DOSYA]: { content: icerik } },
         ...(var_ ? {} : { public: false }),
       }),
     },
@@ -113,11 +114,11 @@ export async function bulutaYaz(
 export async function buluttanOku(
   ayar: GistAyari,
   getir: Getir = fetch,
-): Promise<{ ayar: GistAyari; sifreli: string }> {
+): Promise<{ ayar: GistAyari; icerik: string }> {
   const g = await bul(ayar, getir);
   const dosya = g?.files[DOSYA];
   if (!g || !dosya) throw new Error('Bulutta yedek bulunamadı.');
   if (dosya.truncated || dosya.content === undefined)
     throw new Error('Buluttaki yedek çok büyük, okunamadı.');
-  return { ayar: sonAyar(ayar, g), sifreli: dosya.content };
+  return { ayar: sonAyar(ayar, g), icerik: dosya.content };
 }

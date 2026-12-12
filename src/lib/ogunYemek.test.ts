@@ -57,15 +57,27 @@ describe('pisirilecekler', () => {
   };
   const idler = (x: ReturnType<typeof pisirilecekler>) => x.map((y) => y.tarif.id);
 
-  it('programa uyan önce, ardından öğüne yakışan başka yemekler gelir; arama hepsine bakar', () => {
+  it('yalnız öğünün ana proteinini kullananları önerir; arama hepsine bakar', () => {
     const tatli = { ...tarif('tatli', ['lor', 'yumurta']), ogun: 'atistirmalik' as const };
-    const hepsi = [...l, tatli];
-    const ilk = idler(pisirilecekler(o(), hepsi, [], GUN));
-    expect(ilk[0]).toBe('tavuklu');
-    expect(ilk).toContain('omlet');
-    expect(ilk).not.toContain('tatli');
+    const somon = tarif('somon', ['somon', 'kuskonmaz', 'limon']);
+    const hepsi = [...l, tatli, somon];
+    expect(idler(pisirilecekler(o(), hepsi, [], GUN))).toEqual(['tavuklu']);
+    const ekli = [
+      tarif('kremali', ['tavuk-gogsu', 'krema']),
+      tarif('brokolili', ['tavuk-gogsu', 'brokoli']),
+      ...l,
+    ];
+    // Fazla malzeme yalnız sebzeyse kabul; birebir uyan önce gelir.
+    expect(idler(pisirilecekler(o(), ekli, [], GUN))).toEqual(['tavuklu', 'brokolili']);
+    expect(idler(pisirilecekler(o(), hepsi, [], GUN, 'somon'))).toEqual(['somon']);
     expect(idler(pisirilecekler(o(), hepsi, [], GUN, 'mezgit'))).toEqual(['balik']);
     expect(idler(pisirilecekler(o(), hepsi, [], GUN, '', 'tatli'))).toContain('tatli');
+  });
+
+  it('öğünde katalogdan ürün yoksa öğüne yakışan proteinli yemekleri önerir', () => {
+    const [serbest] = ogunOku('Öğle: sevdiğin bir şey');
+    if (!serbest) throw new Error('öğün okunamadı');
+    expect(idler(pisirilecekler(serbest, l, [], GUN))).toContain('tavuklu');
   });
 
   it('pişirme şekline ve süreye göre süzer', () => {

@@ -9,4 +9,5 @@ Varlık: cihazdaki sağlıkla ilgili kişisel veri. Sunucu yoktur. Güven sını
 | Bozuk ya da yabancı yedek dosyası | Şema denetimi, üzerine yazmadan onay | Var |
 | Aynı alan adındaki başka projenin veriyi okuması | Yalnız ad öneki; gerçek ayrım için ayrı alan adı gerekir | Açık risk |
 | Tarayıcı verisinin silinmesi | Yedek indirme | Var |
-| Gist anahtarının ele geçmesi | Dar yetkili anahtar, verinin şifrelenmesi | Var; anahtar ortak alan adında durduğundan kalan risk açık (ADR-0005) |
+| Gist anahtarının ele geçmesi | Yalnız `gist` yetkili anahtar | Açık risk: veri şifresiz, anahtar ortak alan adında durur (ADR-0006) |
+| Gist bağlantısının başkasına geçmesi | Gizli Gist, arayüzde uyarı | Açık risk: bağlantıyı bilen okur (ADR-0006) |

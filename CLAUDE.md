@@ -17,7 +17,7 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 
 **Veri (ADR-0002)**
 1. Kullanıcının verisi kendi cihazında durur. Repoya kişisel program, ölçü, takviye ya da stok girmez; yalnız genel katalog ve tarifler girer.
-2. Cihazdan dışarı çıkan her yedek ya dosya olarak indirilir ya da şifrelenmiş olur.
+2. Cihazdan dışarı çıkan yedek ya dosya olarak indirilir ya da kullanıcının kendi GitHub hesabındaki gizli Gist’e gider; başka yere gitmez. → ADR-0006
 3. Okunamayan kayıt silinmez; kurtarma anahtarına taşınır.
 4. Bütün depolama ve önbellek adları `life-app` önekini taşır; alan adı diğer projelerle ortaktır.
 
