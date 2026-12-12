@@ -19,6 +19,8 @@ import Cizim from './Cizim';
 import type { EkranOzellik } from './ortak';
 import Kart from './Kart';
 import ProgramDuzenle from './ProgramDuzenle';
+import { DISARIDA_ORAN, disaridaElle, disaridaTahmini, type DisaridaBoy } from '../lib/takip';
+import Pencere from './Pencere';
 import Tabak from './Tabak';
 
 /** Haftanın günleri; her kartta o gün ne olduğu yazar. */
@@ -100,8 +102,103 @@ export function isaretiKaldir({ durum, bugun, degistir }: EkranOzellik, o: Ogun)
   );
 }
 
-export function disaridaYedim({ durum, bugun, degistir }: EkranOzellik, o: Ogun) {
-  degistir(disaridaYe(durum, bugun, o.ad), `${o.ad}: dışarıda yendi, mutfaktan düşmedi.`);
+/**
+ * "Dışarıda yedim": programdakine göre hafif, benzer ya da ağır diye tek dokunuşla tahmin;
+ * kalorisi biliniyorsa elle yazılır. Mutfaktan düşmez.
+ */
+export function DisaridaPencere({
+  p,
+  o,
+  kapat,
+}: {
+  p: EkranOzellik;
+  o: Ogun;
+  /** Kaydedince de çağrılır. */
+  kapat: (kaydedildi: boolean) => void;
+}) {
+  const { durum, bugun, degistir } = p;
+  const program = ogunBesini(o, durum, bugun);
+  const [kcal, setKcal] = useState('');
+  const [protein, setProtein] = useState('');
+  const sayi = (s: string) => Number(s.replace(',', '.'));
+  const kcalSayi = sayi(kcal);
+  const proteinSayi = protein.trim() === '' ? 0 : sayi(protein);
+  const elleTamam =
+    kcalSayi > 0 &&
+    kcalSayi <= 5000 &&
+    Number.isFinite(proteinSayi) &&
+    proteinSayi >= 0 &&
+    proteinSayi <= 400;
+  const kaydet = (makro?: Parameters<typeof disaridaYe>[3]) => {
+    const tamam = degistir(
+      disaridaYe(durum, bugun, o.ad, makro),
+      `${o.ad}: dışarıda yendi, mutfaktan düşmedi.`,
+    );
+    if (tamam) kapat(true);
+  };
+  return (
+    <Pencere
+      baslik={`${o.ad}: dışarıda yedim`}
+      kapat={() => kapat(false)}
+      alt={
+        <button
+          type="button"
+          class="dugme"
+          disabled={!elleTamam}
+          onClick={() => kaydet(disaridaElle(kcalSayi, proteinSayi))}
+        >
+          Yazdığımı kaydet
+        </button>
+      }
+    >
+      {program.kcal > 0 ? (
+        <>
+          <p class="soluk">
+            Programdaki öğüne göre nasıldı? Kalori buna göre tahmin edilir; mutfaktan düşmez.
+          </p>
+          <div class="boylar">
+            {(Object.keys(DISARIDA_ORAN) as DisaridaBoy[]).map((b) => {
+              const m = disaridaTahmini(program, b);
+              return (
+                <button key={b} type="button" class="dugme ikincil" onClick={() => kaydet(m)}>
+                  {DISARIDA_ORAN[b][0]}
+                  <small>~{m.kcal} kcal</small>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      ) : (
+        <button type="button" class="dugme ikincil" onClick={() => kaydet()}>
+          Kalorisini bilmiyorum, yalnız işaretle
+        </button>
+      )}
+      <h3>Kalorisini biliyorsan</h3>
+      <div class="ikili">
+        <label class="alan">
+          Kalori
+          <input
+            type="text"
+            inputMode="numeric"
+            autocomplete="off"
+            value={kcal}
+            onInput={(e) => setKcal(e.currentTarget.value)}
+          />
+        </label>
+        <label class="alan">
+          Protein, g
+          <input
+            type="text"
+            inputMode="numeric"
+            autocomplete="off"
+            placeholder="bilmiyorsan boş"
+            value={protein}
+            onInput={(e) => setProtein(e.currentTarget.value)}
+          />
+        </label>
+      </div>
+    </Pencere>
+  );
 }
 
 /** Bir öğünün malzemeleri, seçenekleri, yemek seçimi ve "Yedim"; kendi sayfasında açılır. */
@@ -120,6 +217,7 @@ export function OgunIcerik({
   bitince: () => void;
 }) {
   const { durum, bugun, degistir } = p;
+  const [disariPencere, setDisariPencere] = useState(false);
   const kayit = bugunMu ? gunKaydi(durum, bugun) : {};
   const yendi = kayit.yenen?.includes(o.ad) ?? false;
   const disarida = kayit.disarida?.includes(o.ad) ?? false;
@@ -148,14 +246,7 @@ export function OgunIcerik({
             >
               Yedim
             </button>
-            <button
-              type="button"
-              class="dugme ikincil"
-              onClick={() => {
-                disaridaYedim(p, o);
-                bitince();
-              }}
-            >
+            <button type="button" class="dugme ikincil" onClick={() => setDisariPencere(true)}>
               Dışarıda yedim
             </button>
           </div>
@@ -171,6 +262,16 @@ export function OgunIcerik({
           />
         </>
       )}
+      {disariPencere && (
+        <DisaridaPencere
+          p={p}
+          o={o}
+          kapat={(kaydedildi) => {
+            setDisariPencere(false);
+            if (kaydedildi && !yendi) bitince();
+          }}
+        />
+      )}
       {bugunMu && yendi && (
         <div class="ikili">
           <button type="button" class="dugme ikincil" onClick={() => isaretiKaldir(p, o)}>
@@ -179,7 +280,7 @@ export function OgunIcerik({
           {disarida ? (
             <p class="soluk">Dışarıda yendi, mutfaktan düşmedi.</p>
           ) : (
-            <button type="button" class="dugme ikincil" onClick={() => disaridaYedim(p, o)}>
+            <button type="button" class="dugme ikincil" onClick={() => setDisariPencere(true)}>
               Dışarıda yemiştim
             </button>
           )}

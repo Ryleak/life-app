@@ -1,9 +1,10 @@
+import { useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
 import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { ogunBesini } from '../lib/ogunYemek';
 import { bosMu, ornekDurum } from '../lib/ornek';
-import { haftaninGunu, takviyeOku } from '../lib/program';
+import { haftaninGunu, takviyeOku, type Ogun } from '../lib/program';
 import {
   bardak,
   gunlukMakroHedefi,
@@ -15,7 +16,7 @@ import {
 } from '../lib/takip';
 import type { UygulamaTarifi } from '../lib/oneri';
 import Kart, { Ok } from './Kart';
-import { disaridaYedim, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
+import { DisaridaPencere, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
 import { antrenmanDurumu } from './Spor';
 import Tabak from './Tabak';
@@ -32,6 +33,7 @@ function Tik({ bitti }: { bitti: boolean }) {
 
 export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null }) {
   const { durum, bugun, degistir } = p;
+  const [disari, setDisari] = useState<Ogun | null>(null);
   const kayit = gunKaydi(durum, bugun);
   const ogunler = gununOgunleri(durum, haftaninGunu(bugun));
   const zamanlar = takviyeOku(durum.program?.takviye ?? '');
@@ -129,7 +131,9 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       <section class="takip" aria-label="Bugün yenen ve içilen">
         {ogunler.length > 0 && (
           <dl class="takip-kutu">
-            <dt>Kalori</dt>
+            <dt>
+              Kalori{yenen.yaklasik && <span title="Dışarıda yenen tahminle sayıldı"> ~</span>}
+            </dt>
             <dd>
               {yenen.kcal}
               {hedef && <small>/ {hedef.kcal}</small>}
@@ -198,7 +202,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
                     type="button"
                     class="disarida"
                     aria-label={`${ad}: dışarıda yedim`}
-                    onClick={() => disaridaYedim(p, x.ogun)}
+                    onClick={() => setDisari(x.ogun)}
                   >
                     Dışarıda
                     <br />
@@ -210,6 +214,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           );
         })}
       </ol>
+      {disari && <DisaridaPencere p={p} o={disari} kapat={() => setDisari(null)} />}
     </>
   );
 }
