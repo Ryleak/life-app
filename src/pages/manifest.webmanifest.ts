@@ -3,8 +3,8 @@ import { yol } from '../lib/yol';
 export const GET = () =>
   new Response(
     JSON.stringify({
-      name: 'life-app',
-      short_name: 'life-app',
+      name: 'Edendia',
+      short_name: 'Edendia',
       description: 'Mutfak, öğün, alışveriş, spor ve takviye takibi',
       lang: 'tr',
       start_url: yol(),

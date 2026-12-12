@@ -81,6 +81,6 @@ export const disaAktar = (durum: Durum): string => JSON.stringify(durum, null, 2
 
 export function iceAktar(metin: string): Durum {
   const durum = coz(metin);
-  if (!durum) throw new Error('Bu dosya bir life-app yedeği değil. Verine dokunulmadı.');
+  if (!durum) throw new Error('Bu dosya bir Edendia yedeği değil. Verine dokunulmadı.');
   return durum;
 }
