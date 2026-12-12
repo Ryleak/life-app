@@ -319,10 +319,15 @@ html:has(.pencere[open]) {
   position: sticky;
   z-index: 1;
   bottom: 0;
-  margin: 0 calc(-1 * var(--kenar)) calc(-24px - env(safe-area-inset-bottom));
+  margin: 0 calc(-1 * var(--kenar));
   padding: 10px var(--kenar) calc(14px + env(safe-area-inset-bottom));
   background: var(--yuz);
   border-top: 1px solid var(--cizgi);
+}
+/* Alt çubuk varsa kaydırma alanının alt boşluğu sıfırlanır; yoksa yapışkan çubuk bu boşluk
+   kadar yukarı kayıp son satırın üstüne biner. */
+.pencere-ic:has(> .alt-cubuk) {
+  padding-bottom: 0;
 }
 .alt-cubuk .dugme {
   width: 100%;
