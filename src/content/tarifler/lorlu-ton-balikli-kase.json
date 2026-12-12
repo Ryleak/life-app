@@ -28,5 +28,10 @@
       "miktar": 5
     }
   ],
-  "adimlar": ["Domatesi ve salatalığı doğra.", "Lor, süzülmüş ton balığı ve yağla karıştır."]
+  "adimlar": [
+    "Ton balığının yağını ya da suyunu iyice süz.",
+    "Domatesi ve salatalığı küçük küp doğra.",
+    "Loru kaseye al, ton balığını çatalla ufalayarak ekle.",
+    "Sebzeyi, yağı, tuz ve karabiberi ekle, karıştır. İstersen limon ve maydanoz ekle."
+  ]
 }

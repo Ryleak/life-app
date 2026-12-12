@@ -22,5 +22,10 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Yoğurdu kâseye al.", "Granola ve çileği ekle.", "Bal gezdir."]
+  "adimlar": [
+    "Yoğurdu kaseye al, kaşıkla 10 saniye çırp.",
+    "Çileği yıka, sapını ayıkla, dörde böl.",
+    "Granolayı ve çileği yoğurdun üstüne koy; granolayı en son koy ki yumuşamasın.",
+    "Balı gezdir, hemen ye."
+  ]
 }

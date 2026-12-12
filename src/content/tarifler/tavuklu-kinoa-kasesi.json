@@ -30,5 +30,12 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Kinoayı haşla.", "Tavuğu tamamen pişir.", "Sebzelerle kâseye diz, yoğurtla sun."]
+  "adimlar": [
+    "Kinoayı ince süzgeçte iyice yıka. İki katı tuzlu suyla kaynat, kapağı kapalı kısık ateşte 15 dakika pişir, 5 dakika demlendir.",
+    "Tavuğu streç arasında 1,5 cm kalınlığa döv, tuz ve karabiberle ov. Tahtayı ve bıçağı sıcak, köpüklü suyla yıka.",
+    "Tavada yağı orta ateşte ısıt, tavuğun iki yüzünü 6'şar dakika pişir. Kes: içi bembeyaz olmalı. Dinlendir, dilimle.",
+    "Salatalığı ve domatesi küp doğra.",
+    "Yoğurdu tuz ve istersen sarımsakla çırp.",
+    "Kaseye kinoa, sebze ve tavuğu diz, yoğurdu üstüne koy."
+  ]
 }

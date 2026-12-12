@@ -30,5 +30,12 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Kinoayı haşla, soğut.", "Her şeyi ince kıy.", "Limon ve yağla karıştır."]
+  "adimlar": [
+    "Kinoayı ince süzgeçte iyice yıka; yıkanmazsa acı olur.",
+    "Kinoayı 1,5 katı tuzlu suyla kaynat, kapağı kapalı kısık ateşte 12 dakika pişir. Ocağı kapat, 5 dakika demlendir, tepsiye yayıp soğut.",
+    "Maydanozu çok ince kıy; tabulenin yıldızı odur.",
+    "Domatesi ve salatalığı çok küçük küp doğra.",
+    "Kinoa, sebze, maydanoz, limon suyu, yağ ve tuzu karıştır.",
+    "10 dakika beklet, sonra ye. Dolapta 2 gün durur."
+  ]
 }

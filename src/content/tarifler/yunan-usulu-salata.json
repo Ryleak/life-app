@@ -30,5 +30,11 @@
       "miktar": 15
     }
   ],
-  "adimlar": ["Sebzeleri iri doğra.", "Peynir ve zeytini ekle.", "Yağ ve kekikle sun."]
+  "adimlar": [
+    "Domatesi ve salatalığı iri doğra.",
+    "Kırmızı soğanı ince halka doğra.",
+    "Sebzeleri tabağa al, zeytinleri ekle.",
+    "Beyaz peyniri bütün bir dilim olarak ya da iri ufalayarak üstüne koy.",
+    "Yağı gezdir, kekik ve karabiber serp. Peynir tuzlu olduğu için tuzu tadarak ekle."
+  ]
 }

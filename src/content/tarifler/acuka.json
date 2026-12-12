@@ -30,5 +30,11 @@
       "miktar": 1
     }
   ],
-  "adimlar": ["Cevizi ve ekmeği robotta çek.", "Kalanlarla ezme kıvamına gelene kadar karıştır."]
+  "adimlar": [
+    "Ekmeğin kabuğunu ayır, içini 2 kaşık suyla ıslatıp sık.",
+    "Cevizi robotta 10 saniye çek.",
+    "Ekmeği, biber salçasını, ezilmiş sarımsağı, kimyonu ve yağın çoğunu ekle, 15 saniye daha çek.",
+    "Tadına bak, gerekirse tuz ekle. Kaba al, kalan yağı üstüne gezdir.",
+    "Dolapta kapalı kapta 4 gün durur; bir gece bekleyince tadı oturur."
+  ]
 }

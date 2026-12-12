@@ -26,5 +26,11 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Kinoayı yıka, iki katı suda 15 dakika pişir.", "Sebzeleri yağda çevir.", "Karıştır."]
+  "adimlar": [
+    "Kinoayı ince süzgeçte iyice yıka; yıkanmazsa acı olur.",
+    "İki katı tuzlu suyla kaynat, kapağı kapalı kısık ateşte 15 dakika pişir, 5 dakika demlendir.",
+    "Bu arada kabağı ve havucu küçük küp doğra.",
+    "Tavada yağı ısıt, havucu 3 dakika çevir. Kabak ve bezelyeyi ekle, 4 dakika diri kalacak kadar çevir, tuzla.",
+    "Kinoayı çatalla havalandırıp sebzeyle karıştır."
+  ]
 }

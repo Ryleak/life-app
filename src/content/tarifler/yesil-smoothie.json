@@ -22,5 +22,11 @@
       "miktar": 150
     }
   ],
-  "adimlar": ["Ispanağı iyi yıka.", "Hepsini blenderdan geçir."]
+  "adimlar": [
+    "Ispanağı yaprak yaprak iki su yıka; toprak kalırsa ağızda kumlanır.",
+    "Muzu soy, elmanın çekirdeğini çıkar, ikisini parçala.",
+    "Blendere önce sütü, sonra ıspanak, muz ve elmayı koy.",
+    "40 saniye, yaprak parçası kalmayana kadar çek.",
+    "Hemen iç; beklerse rengi kararır."
+  ]
 }

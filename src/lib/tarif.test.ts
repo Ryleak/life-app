@@ -26,3 +26,16 @@ describe('tarif', () => {
     expect(miktarYaz('tavuk-gogsu', 1500)).toBe('1,5 kg');
   });
 });
+
+// Yapılış "şunu yap" diye geçilmez: hazırlık, ısı, süre ve pişme belirtisi yazılır.
+const tarifler = import.meta.glob<{ adimlar: string[] }>('../content/tarifler/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+describe('tarif yapılışı', () => {
+  it.each(Object.entries(tarifler))('%s adım adım yazılmış', (_, t) => {
+    expect(t.adimlar.length).toBeGreaterThanOrEqual(4);
+    expect(t.adimlar.join(' ').length).toBeGreaterThanOrEqual(150);
+  });
+});

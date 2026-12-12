@@ -14,5 +14,11 @@
       "miktar": 8
     }
   ],
-  "adimlar": ["Muzları dilimle, gece dondur.", "Kakaoyla blenderdan geçir.", "Hemen ye."]
+  "adimlar": [
+    "Olgun, kabuğu benekli muz kullan; daha tatlı olur.",
+    "Muzları soy, 2 cm'lik halkalar kes, kaba tek sıra dizip dondurucuda en az 6 saat ya da bir gece dondur.",
+    "Dondurucudan çıkar, 3 dakika beklet.",
+    "Robota muz ve kakaoyu koy. Önce ufalanır, sonra 2-3 dakikada krema gibi olur; arada kenarları sıyır.",
+    "Hemen yumuşak dondurma olarak ye ya da kaba alıp 1 saat dondur."
+  ]
 }

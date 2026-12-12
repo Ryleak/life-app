@@ -22,5 +22,11 @@
       "miktar": 60
     }
   ],
-  "adimlar": ["Hepsini blenderdan geçir.", "Yapışmaz tavada iki yüzünü tamamen pişir."]
+  "adimlar": [
+    "Protein tozu, yumurta, yulaf ve muzu blenderda 30 saniye pürüzsüz olana kadar çek.",
+    "5 dakika dinlendir; yulaf şişer. Çok koyuysa bir kaşık su ekle.",
+    "Yapışmaz tavayı kısık ateşte ısıt, birkaç damla yağla sil; protein tozu çabuk yanar, ateşi açma.",
+    "Kaşıkla küçük yuvarlaklar dök.",
+    "Kenarları matlaşınca, 2 dakika, çevir; öbür yüzünü 1-2 dakika pişir."
+  ]
 }

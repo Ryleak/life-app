@@ -5,17 +5,38 @@
   "porsiyon": 1,
   "ogun": "ana",
   "malzemeler": [
-    { "urun": "mezgit", "miktar": 150 },
-    { "urun": "tatli-patates", "miktar": 150 },
-    { "urun": "karisik-sebze", "miktar": 100 },
-    { "urun": "zeytinyagi", "miktar": 5 },
-    { "urun": "kirmizi-toz-biber", "miktar": 1 },
-    { "urun": "sarimsak-tozu", "miktar": 1 }
+    {
+      "urun": "mezgit",
+      "miktar": 150
+    },
+    {
+      "urun": "tatli-patates",
+      "miktar": 150
+    },
+    {
+      "urun": "karisik-sebze",
+      "miktar": 100
+    },
+    {
+      "urun": "zeytinyagi",
+      "miktar": 5
+    },
+    {
+      "urun": "kirmizi-toz-biber",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak-tozu",
+      "miktar": 1
+    }
   ],
   "adimlar": [
-    "Tatlı patatesi parmak doğra, yağın yarısı ve tuzla karıştır; 190 derecede 10 dakika pişir.",
-    "Sebzeyi ve mezgiti kalan yağ, toz biber ve sarımsak tozuyla ovup sepete ekle.",
-    "Balık kolayca ayrılana kadar 10-12 dakika daha pişir; limonla ye."
+    "Mezgit donmuşsa dolapta çözdür, kâğıt havluyla iki yüzüne bastırarak kurula.",
+    "Tatlı patatesi soy, serçe parmağı kalınlığında çubuklar kes. Yağın yarısı ve bir tutam tuzla harmanla.",
+    "Airfryer'ı 190 derecede 3 dakika ısıt. Patatesi sepete tek sıra yay, 10 dakika pişir.",
+    "Mezgiti ve sebzeyi kalan yağ, toz biber, sarımsak tozu ve tuzla ov. Patatesin yanına ekle, üst üste gelmesin.",
+    "10-12 dakika daha pişir, yarısında sepeti salla. Balığı çevirme, dağılır.",
+    "Çatalı batır: eti yaprak yaprak ayrılıyor ve mat beyazsa hazır. Limon sıkıp sıcak ye."
   ],
   "alet": "airfryer",
   "bulasik": 0

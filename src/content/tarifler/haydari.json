@@ -26,5 +26,11 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Yoğurdu sarımsakla çırp.", "Dereotu ve naneyi ekle.", "Yağ gezdir."]
+  "adimlar": [
+    "Süzme yoğurdu bir kasede kaşıkla pürüzsüz olana kadar çırp.",
+    "Sarımsağı ez, tuzla birlikte yoğurda kat.",
+    "Dereotunu ince kıy, naneyle ekle, karıştır.",
+    "Servis tabağına yay, kaşığın arkasıyla dalga yap, yağı gezdir.",
+    "Dolapta 15 dakika beklerse tatlar oturur."
+  ]
 }

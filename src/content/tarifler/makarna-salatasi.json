@@ -26,5 +26,12 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Makarnayı haşla, soğut.", "Turşuyu doğra.", "Yoğurtla karıştır."]
+  "adimlar": [
+    "Bol tuzlu suda makarnayı paketteki süreye göre haşla; yumuşak değil diri kalsın.",
+    "Süz, soğuk sudan geçir, tamamen soğut; sıcak makarna yoğurdu sulandırır.",
+    "Mısırı süz, turşuyu küçük doğra, dereotunu kıy.",
+    "Yoğurdu tuzla çırp.",
+    "Makarna, mısır, turşu, dereotu ve yoğurdu karıştır.",
+    "Dolapta 15 dakika beklet. Ertesi gün daha lezzetli olur, 2 gün durur."
+  ]
 }

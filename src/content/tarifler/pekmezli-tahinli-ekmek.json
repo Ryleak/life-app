@@ -18,5 +18,10 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Ekmeği kızart.", "Tahin ve pekmezi karıştırıp sür."]
+  "adimlar": [
+    "Ekmeği tost makinesinde ya da kuru tavada iki yüzü 2'şer dakika kızart.",
+    "Tahin şişesini çalkala; yağı üstte toplanır.",
+    "Tahin ve pekmezi küçük kasede kaşıkla karıştır; koyulaşıp parlak bir krema olur.",
+    "Sıcak ekmeğe sür, hemen ye."
+  ]
 }

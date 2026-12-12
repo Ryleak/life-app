@@ -26,5 +26,10 @@
       "miktar": 1
     }
   ],
-  "adimlar": ["Ekmeği kızart, loru sür.", "Domates dilimlerini diz", " kekik ve yağla bitir."]
+  "adimlar": [
+    "Ekmeği tost makinesinde ya da kuru tavada iki yüzü 2'şer dakika kızart.",
+    "Loru çatalla ezip bir tutam tuzla karıştır, ekmeğe kalın sür.",
+    "Domatesi ince dilimle, üstüne diz.",
+    "Yağı gezdir, kekiği serp, hemen ye."
+  ]
 }

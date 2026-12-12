@@ -5,18 +5,41 @@
   "porsiyon": 1,
   "ogun": "salata",
   "malzemeler": [
-    { "urun": "tavuk-gogsu", "miktar": 150 },
-    { "urun": "karabugday-patlagi", "miktar": 50 },
-    { "urun": "marul", "miktar": 35 },
-    { "urun": "salatalik", "miktar": 35 },
-    { "urun": "domates", "miktar": 30 },
-    { "urun": "sumak", "miktar": 1 },
-    { "urun": "limon", "miktar": 15 }
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "karabugday-patlagi",
+      "miktar": 50
+    },
+    {
+      "urun": "marul",
+      "miktar": 35
+    },
+    {
+      "urun": "salatalik",
+      "miktar": 35
+    },
+    {
+      "urun": "domates",
+      "miktar": 30
+    },
+    {
+      "urun": "sumak",
+      "miktar": 1
+    },
+    {
+      "urun": "limon",
+      "miktar": 15
+    }
   ],
   "adimlar": [
-    "Tavuğu tuz ve karabiberle yağsız tavada pişirip dilimle.",
-    "Marul, salatalık ve domatesi doğra; limon ve sumakla harmanla.",
-    "Kâseye salatayı, tavuğu koy; karabuğday patlağını en son serp ki yumuşamasın."
+    "Tavuğu streç arasında 1,5 cm kalınlığa döv, tuz ve karabiberle ov. Tahtayı ve bıçağı sıcak, köpüklü suyla yıka.",
+    "Yapışmaz tavayı orta ateşte ısıt, tavuğu yağsız koy, iki yüzünü 6'şar dakika pişir.",
+    "En kalın yerini kes: içi bembeyaz olmalı. 3 dakika dinlendir, dilimle.",
+    "Marul, salatalık ve domatesi doğra; limon, sumak ve tuzla harmanla.",
+    "Kaseye salatayı, üstüne tavuğu koy. Karabuğday patlağını en son serp ki yumuşamasın."
   ],
   "alet": "tava",
   "bulasik": 1

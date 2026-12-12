@@ -22,5 +22,12 @@
       "miktar": 2
     }
   ],
-  "adimlar": ["Muzu ez, hepsini karıştır.", "Kaşıkla tepsiye dök.", "180 derecede 15 dakika pişir."]
+  "adimlar": [
+    "Fırını 180 dereceye ısıt, tepsiye pişirme kâğıdı ser.",
+    "Muzları çatalla püre olana kadar ez; ne kadar olgun, o kadar tatlı.",
+    "Yulaf, kırılmış ceviz ve tarçını ekle, karıştır. 5 dakika beklet; yulaf nemi çeker.",
+    "Kaşıkla tepsiye 12 eşit yığın koy, ıslak kaşıkla yassılt; pişerken yayılmaz.",
+    "15 dakika, kenarları kızarana kadar pişir.",
+    "Tepside 10 dakika soğut; sıcakken kırılır. Kapalı kapta 3 gün durur."
+  ]
 }

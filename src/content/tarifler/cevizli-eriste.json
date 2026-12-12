@@ -22,5 +22,12 @@
       "miktar": 60
     }
   ],
-  "adimlar": ["Erişteyi haşla.", "Cevizi tereyağında iki dakika çevir.", "Karıştır, peyniri ufala."]
+  "adimlar": [
+    "Bol suyu kaynat, tuzla. Erişteyi at, paketteki süre kadar, genelde 8-10 dakika, ara ara karıştırarak haşla.",
+    "Bir çay bardağı haşlama suyu ayırıp süz.",
+    "Cevizi elinle iri parçala.",
+    "Tavada tereyağını kısık ateşte erit, cevizi ekle, 2 dakika kokusu çıkana kadar çevir.",
+    "Erişteyi ve 3 kaşık haşlama suyunu ekle, 1 dakika karıştır; su yağı bağlar, parlar.",
+    "Tabağa al, beyaz peyniri üstüne ufala."
+  ]
 }
