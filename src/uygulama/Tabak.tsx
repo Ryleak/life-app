@@ -15,8 +15,10 @@ const ESLE: [RegExp, Yiyecek][] = [
   [/patlagi/, 'patlak'],
   [/karabugday|bulgur|makarna|kinoa|yulaf/, 'karabugday'],
   [/pirinc/, 'pirinc'],
-  [/sebze|brokoli|karnabahar|bezelye/, 'sebze'],
+  [/sebze|brokoli|karnabahar|bezelye|mantar|edamame/, 'sebze'],
   [/yesillik|marul|roka|ispanak|maydanoz/, 'salata'],
+  [/muz|elma|cilek|kivi|hurma|meyve|portakal|armut|uzum|nar$/, 'meyve'],
+  [/^sut$|kakao|irmik|chia|whey|cikolata|kahve|puding/, 'krema'],
 ];
 const yiyecek = (id: string) => ESLE.find(([d]) => d.test(id))?.[1];
 

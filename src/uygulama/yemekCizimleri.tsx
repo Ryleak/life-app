@@ -666,4 +666,26 @@ export const TABAKTA = {
       <circle r="7" fill="#d8432f" />
     </>
   ),
+  meyve: (
+    <>
+      <path d="M-30 4q0-14 14-14 14 0 14 14 0 16-14 18-14-2-14-18z" fill="#e2483d" />
+      <path d="M-16-10q2-6 7-8" stroke="#5a3b22" stroke-width="3" fill="none" />
+      <path
+        d="M-4 10q8 18 30 8 6-4 2-8-18 6-26-6z"
+        fill="#f4d34c"
+        stroke="#d6a92a"
+        stroke-width="2"
+      />
+      <circle cx="14" cy="-12" r="11" fill="#8bc34a" />
+      <circle cx="14" cy="-12" r="7" fill="#d7ef9f" />
+    </>
+  ),
+  krema: (
+    <>
+      <circle r="27" fill="#8a5a3b" />
+      <path d="M-20-4q8-12 20-6 12-8 20 6-10 8-20 2-10 6-20-2z" fill="#a8744f" />
+      <circle cx="-8" cy="-14" r="4" fill="#f3e6d3" />
+      <circle cx="9" cy="10" r="3" fill="#f3e6d3" />
+    </>
+  ),
 };

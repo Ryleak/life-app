@@ -80,12 +80,12 @@ const ALT_EKRANLAR = {
   /** Bir günün tek öğünü; detay: "5/Öğle". */
   ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' },
   /** Öğüne yemek seçimi; detay: "Öğle". */
-  pisir: { ad: 'Ne pişireyim?', ozet: '', menu: 'bugun' },
+  pisir: { ad: 'Yemek seç', ozet: '', menu: 'bugun' },
   /** Öğüne seçilecek tek yemek; detay: "tarif-kimliği/Öğle". */
   yemek: { ad: 'Yemek', ozet: '', menu: 'bugun' },
   yer: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir', menu: 'mutfak' },
   oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' },
-  tarifler: { ad: 'Ne pişirsem?', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
+  tarifler: { ad: 'Tarifler', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
   alisveris: {
     ad: 'Alışveriş',
     ozet: 'Programından ve tariflerden çıkan eksikler',
@@ -268,11 +268,7 @@ export default function Uygulama() {
                 ‹
               </span>
               <span class="geri-ad">
-                {ekran === 'pisir'
-                  ? detay
-                  : ekran === 'yemek'
-                    ? 'Ne pişireyim?'
-                    : EKRANLAR[menu].ad}
+                {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Yemek seç' : EKRANLAR[menu].ad}
               </span>
             </a>
           )}
