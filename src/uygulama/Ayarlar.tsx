@@ -99,7 +99,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
             type="button"
             class="dugme"
             onClick={() =>
-              void yedekVer(disaAktar(durum), `life-app-yedek-${bugun}.json`).then((t) => {
+              void yedekVer(disaAktar(durum), `edendia-yedek-${bugun}.json`).then((t) => {
                 if (!t) return;
                 yedekAlindi(bugun);
                 setMesaj({ metin: 'Yedek hazırlandı.', hata: false });

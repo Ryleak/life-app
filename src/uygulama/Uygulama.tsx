@@ -255,7 +255,7 @@ export default function Uygulama() {
           ? adresYap('pisir', detayAdi)
           : `#${menu}`;
   useEffect(() => {
-    document.title = `${baslik} | life-app`;
+    document.title = `${baslik} | Edendia`;
   }, [baslik]);
 
   return (
