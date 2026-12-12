@@ -5,6 +5,7 @@ import {
   GUN_KISA,
   HAFTA,
   ogunOku,
+  programMetni,
   programYapistir,
   sporOku,
   takviyeOku,
@@ -190,10 +191,11 @@ function SporOnizleme({ metin, yaz }: { metin: string; yaz: (m: string) => void 
 
 /** Bütün haftayı tek seferde yapıştırma. */
 export function ProgramYapistir({ durum, degistir, kapat }: EkranOzellik & { kapat: () => void }) {
-  const [metin, setMetin] = useState('');
+  const [ilk] = useState(() => programMetni(durum.program ?? {}));
+  const [metin, setMetin] = useState(ilk);
   const s = programYapistir(metin, durum.program ?? {});
   return (
-    <SayfaIci baslik="Programı yapıştır" kapat={kapat} birakma={metin.trim() ? BIRAK : undefined}>
+    <SayfaIci baslik="Programı yapıştır" kapat={kapat} birakma={metin !== ilk ? BIRAK : undefined}>
       <label class="alan">
         Bölümleri # ile başlat. Yalnız yazdığın günler değişir.
         <textarea
