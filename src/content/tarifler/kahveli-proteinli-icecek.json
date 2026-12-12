@@ -18,5 +18,10 @@
       "miktar": 25
     }
   ],
-  "adimlar": ["Kahveyi demle, soğut.", "Süt ve protein tozuyla çalkala."]
+  "adimlar": [
+    "Kahveyi 100 ml sıcak suyla demle ya da çöz.",
+    "Buzdolabında ya da birkaç buz küpüyle 5 dakika soğut; sıcak kahve protein tozunu topaklar.",
+    "Shakere ya da kapaklı kavanoza süt, kahve ve protein tozunu koy.",
+    "Kapağı kapatıp 20 saniye kuvvetlice çalkala. Buzla iç."
+  ]
 }

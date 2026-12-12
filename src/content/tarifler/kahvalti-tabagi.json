@@ -30,5 +30,11 @@
       "miktar": 60
     }
   ],
-  "adimlar": ["Yumurtayı 10 dakika haşla.", "Sebzeleri doğra.", "Hepsini tabağa diz."]
+  "adimlar": [
+    "Yumurtayı kaynayan suya koy, 10 dakika haşla, soğuk suya al.",
+    "Bu arada domatesi ve salatalığı dilimle.",
+    "Ekmeği tost makinesinde ya da kuru tavada 2 dakika kızart.",
+    "Yumurtayı soy, ikiye böl, tuz ve karabiber serp.",
+    "Peynir, zeytin, sebze, yumurta ve ekmeği tabağa diz."
+  ]
 }

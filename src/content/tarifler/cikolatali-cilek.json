@@ -14,5 +14,11 @@
       "miktar": 80
     }
   ],
-  "adimlar": ["Çikolatayı sıcak su üstünde erit.", "Kurulanmış çilekleri batır.", "Dolapta dondur."]
+  "adimlar": [
+    "Çilekleri yıka, yeşil sapını bırak, kâğıt havluyla iyice kurula; ıslak çileğe çikolata tutmaz.",
+    "Çikolatayı parçala, ısıya dayanıklı kaseye koy.",
+    "Kaseyi hafif kaynayan su dolu tencerenin üstüne koy; kase suya değmesin. Karıştırarak erit.",
+    "Tepsiye pişirme kâğıdı ser. Çilekleri sapından tutup çikolataya yarısına kadar batır, kâğıda diz.",
+    "Dolapta 15 dakika, çikolata sertleşene kadar beklet. Aynı gün ye."
+  ]
 }

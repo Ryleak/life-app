@@ -22,5 +22,10 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Hepsini blenderdan geçir.", "Bekletmeden iç."]
+  "adimlar": [
+    "Muzu soy, parçala. Donuk muz kullanırsan daha kremamsı ve soğuk olur.",
+    "Blendere önce sütü, sonra yulafı, muzu ve protein tozunu koy.",
+    "30-40 saniye, pürüzsüz olana kadar çek.",
+    "Bekletmeden iç; yulaf beklerse koyulaşır."
+  ]
 }

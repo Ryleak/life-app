@@ -30,5 +30,11 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Hepsini ince kıy.", "Ceviz ve nar ekşisiyle karıştır.", "On dakika beklet."]
+  "adimlar": [
+    "Domatesi çekirdeklerini ayırarak çok küçük küp doğra; çekirdek salatayı sulandırır.",
+    "Kırmızı soğanı ince kıy, tuzla ovup 2 dakika beklet, suyunu sık.",
+    "Maydanozu ince kıy, cevizi bıçakla iri doğra.",
+    "Hepsini kaseye al. Nar ekşisi, yağ ve tuzu ekle, karıştır.",
+    "10 dakika beklet; tatlar birbirine geçer."
+  ]
 }

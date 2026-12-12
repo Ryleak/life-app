@@ -21,8 +21,8 @@ describe('hatırlatıcılar', () => {
     expect(l.map((h) => [h.baslik, h.gunler.length])).toEqual([
       ['Takviye: Sabah', 7],
       ['Öğün 1', 3],
-      ['Takviye: Akşam yemeğinden sonra', 7],
       ['Öğün 2', 3],
+      ['Takviye: Akşam yemeğinden sonra', 7],
     ]);
     expect(l[0]?.aciklama).toBe('D vitamini, Omega 3');
   });

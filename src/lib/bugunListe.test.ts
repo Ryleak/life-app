@@ -21,6 +21,26 @@ describe('bugununIsleri', () => {
     ]);
   });
 
+  it('adı vakit söyleyen öğün o vakte oturur, tek öğün olsa bile', () => {
+    const tek = bugununIsleri(ogunOku('Kahvaltı: yumurta'), takviyeOku('Sabah: D3'), false);
+    expect(tek.map((x) => [x.anahtar, x.sira])).toEqual([
+      ['takviye:Sabah', 8],
+      ['ogun:Kahvaltı', 10],
+    ]);
+    const ad = bugununIsleri(ogunOku('Akşam: tavuk\nÖğle: pilav'), [], false);
+    expect(ad.map((x) => x.anahtar)).toEqual(['ogun:Öğle', 'ogun:Akşam']);
+    const aksam = bugununIsleri(
+      ogunOku('Akşam: tavuk'),
+      takviyeOku('Akşam: Omega 3\nAkşam yemeğinden sonra: Magnezyum'),
+      false,
+    );
+    expect(aksam.map((x) => x.anahtar)).toEqual([
+      'takviye:Akşam',
+      'ogun:Akşam',
+      'takviye:Akşam yemeğinden sonra',
+    ]);
+  });
+
   it('boş programda boş liste verir', () => {
     expect(bugununIsleri([], [], false)).toEqual([]);
   });

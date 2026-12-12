@@ -30,5 +30,11 @@
       "miktar": 15
     }
   ],
-  "adimlar": ["Nohudu yıka.", "Hepsini az suyla pürüzsüz olana kadar çek.", "Yağ gezdir."]
+  "adimlar": [
+    "Nohudu süz, yıka. Vaktin varsa kabuklarını parmaklarınla sıyır; humus daha pürüzsüz olur.",
+    "Robota nohut, tahin, limon suyu, sarımsak, kimyon ve tuzu koy.",
+    "Çekerken 3-4 kaşık buzlu suyu azar azar ekle; 2-3 dakika, krema gibi olana kadar çek.",
+    "Tadına bak, gerekirse limon ya da tuz ekle.",
+    "Tabağa yay, kaşıkla ortasına çukur aç, yağı gezdir. Dolapta 4 gün durur."
+  ]
 }

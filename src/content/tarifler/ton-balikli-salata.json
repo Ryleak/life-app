@@ -30,5 +30,11 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Sebzeleri doğra.", "Tonu süz, ekle.", "Limon ve yağla karıştır."]
+  "adimlar": [
+    "Marulu yıka, iyice kurula, ince doğra.",
+    "Domatesi küp doğra, mısırı süz.",
+    "Ton balığını süzgeçte iyice süz.",
+    "Yağ, limon ve tuzu çırp, sebzeyi harmanla.",
+    "Ton balığını iri parçalar halinde üstüne koy, karabiber çek."
+  ]
 }

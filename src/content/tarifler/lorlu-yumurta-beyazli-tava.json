@@ -5,16 +5,33 @@
   "porsiyon": 1,
   "ogun": "kahvalti",
   "malzemeler": [
-    { "urun": "yumurta", "miktar": 2 },
-    { "urun": "yumurta-beyazi", "miktar": 60 },
-    { "urun": "lor", "miktar": 50 },
-    { "urun": "domates", "miktar": 100 },
-    { "urun": "karabiber", "miktar": 1 }
+    {
+      "urun": "yumurta",
+      "miktar": 2
+    },
+    {
+      "urun": "yumurta-beyazi",
+      "miktar": 60
+    },
+    {
+      "urun": "lor",
+      "miktar": 50
+    },
+    {
+      "urun": "domates",
+      "miktar": 100
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
   ],
   "adimlar": [
-    "Domatesi küp doğrayıp yapışmaz tavada suyunu çekene kadar 3 dakika çevir.",
-    "Yumurta ve yumurta beyazını çırpıp tavaya dök, kısık ateşte karıştırarak pişir.",
-    "Ocaktan almadan lorı ve karabiberi ekleyip bir kez karıştır."
+    "Domatesi küçük küp doğra.",
+    "Yapışmaz tavada orta ateşte 3 dakika, suyunu çekene kadar çevir.",
+    "Yumurta ve yumurta beyazını bir tutam tuzla çırp, tavaya dök.",
+    "Ateşi kıs, spatulayla yavaşça karıştırarak 3-4 dakika, tamamen katılaşana kadar pişir.",
+    "Ocaktan almadan loru ve karabiberi ekle, bir kez karıştır."
   ],
   "alet": "tava",
   "bulasik": 1

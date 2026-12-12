@@ -5,17 +5,34 @@
   "porsiyon": 1,
   "ogun": "ana",
   "malzemeler": [
-    { "urun": "tavuk-gogsu", "miktar": 150 },
-    { "urun": "siyah-pirinc", "miktar": 50 },
-    { "urun": "zerdecal", "miktar": 1 },
-    { "urun": "kimyon", "miktar": 1 },
-    { "urun": "limon", "miktar": 15 }
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "siyah-pirinc",
+      "miktar": 50
+    },
+    {
+      "urun": "zerdecal",
+      "miktar": 1
+    },
+    {
+      "urun": "kimyon",
+      "miktar": 1
+    },
+    {
+      "urun": "limon",
+      "miktar": 15
+    }
   ],
   "adimlar": [
     "Siyah pirinci yıka, üç katı suyla 30-35 dakika yumuşayana kadar haşla, suyunu süz.",
-    "Tavuğu kuşbaşı doğra; zerdeçal, kimyon, limon ve tuzla karıştır.",
-    "Yağlı kâğıt serili tepside 200 derecede 18-20 dakika pişir.",
-    "Pirinçle bir kâseye al."
+    "Fırını 200 dereceye ısıt.",
+    "Tavuğu 3 cm'lik küpler doğra; zerdeçal, kimyon, limon suyu ve tuzla karıştır. Tahtayı ve bıçağı sıcak, köpüklü suyla yıka.",
+    "Pişirme kâğıdı serili tepsiye tek sıra yay, 18-20 dakika pişir.",
+    "En kalın parçayı kes: içi bembeyaz olmalı.",
+    "Pirinçle kaseye al; yeşillik eklersen tam öğün olur."
   ],
   "alet": "firin",
   "bulasik": 2

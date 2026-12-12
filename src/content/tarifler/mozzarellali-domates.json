@@ -22,5 +22,10 @@
       "miktar": 10
     }
   ],
-  "adimlar": ["Domatesi ve peyniri dilimle, sırayla diz.", "Rokayı ve yağı ekle."]
+  "adimlar": [
+    "Domatesi ve mozzarellayı 1 cm kalınlığında dilimle.",
+    "Tabağa domates ve peyniri sırayla, birbirinin üstüne hafif binecek şekilde diz.",
+    "Tuz ve karabiber serp.",
+    "Rokayı ortaya koy, yağı gezdir. İstersen birkaç damla nar ekşisi ya da balzamik ekle."
+  ]
 }

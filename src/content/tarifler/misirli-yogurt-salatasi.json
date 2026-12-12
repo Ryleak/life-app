@@ -22,5 +22,10 @@
       "miktar": 100
     }
   ],
-  "adimlar": ["Mısırı süz, salatalığı küçük doğra.", "Yoğurt ve dereotuyla karıştır."]
+  "adimlar": [
+    "Mısırı süz, salatalığı küçük küp doğra, dereotunu kıy.",
+    "Yoğurdu bir tutam tuzla çırp.",
+    "Mısır, salatalık ve dereotunu yoğurda kat.",
+    "Dolapta 10 dakika serinlet, ye."
+  ]
 }

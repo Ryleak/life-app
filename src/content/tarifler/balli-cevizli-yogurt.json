@@ -18,5 +18,10 @@
       "miktar": 15
     }
   ],
-  "adimlar": ["Yoğurdu kâseye al.", "Ceviz ve balı ekle."]
+  "adimlar": [
+    "Yoğurdu kaseye al, bir kaşıkla 10 saniye çırp; pürüzsüz olur.",
+    "Cevizi elinle iri parçala. Vaktin varsa kuru tavada 2 dakika kavur; kokusu çıkar.",
+    "Cevizi serp, balı ince ince gezdir.",
+    "İstersen bir tutam tarçın ekle, hemen ye."
+  ]
 }

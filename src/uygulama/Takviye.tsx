@@ -25,7 +25,6 @@ import MiktarGirdi from './MiktarGirdi';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
 import ProgramDuzenle from './ProgramDuzenle';
-import Hatirlaticilar from './Hatirlaticilar';
 
 const RENKLER = ['#7a5bb8', '#d58f12', '#d9702f', '#3f6fb5', '#4b9154', '#b93a2a', '#0b6673'];
 const renk = (ad: string) =>
@@ -180,7 +179,6 @@ export default function Takviye(p: EkranOzellik) {
           {zamanlar.length > 0 ? 'Takviye programını düzenle' : 'Takviyeleri yaz'}
         </button>
       )}
-      {zamanlar.length > 0 && <Hatirlaticilar {...p} />}
     </>
   );
 }

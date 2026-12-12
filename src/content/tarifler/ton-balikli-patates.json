@@ -26,5 +26,11 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Patatesi haşla, ez.", "Ton, yoğurt ve dereotuyla karıştır.", "Limonla sun."]
+  "adimlar": [
+    "Patatesi kabuğuyla yıka, üstünü geçecek kadar soğuk suda kaynat. Kısık ateşte 20 dakika, bıçak kolayca girene kadar haşla.",
+    "Süz, sıcakken soy, çatalla iri iri ez.",
+    "Ton balığını süz, ufala. Dereotunu ince kıy.",
+    "Patates ılıyınca ton balığı, yoğurt, dereotu, tuz ve karabiberle karıştır.",
+    "Limonu sık. Ilık ya da soğuk ye; dolapta 2 gün durur."
+  ]
 }

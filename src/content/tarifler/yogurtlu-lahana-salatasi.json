@@ -22,5 +22,11 @@
       "miktar": 20
     }
   ],
-  "adimlar": ["Lahana ve havucu ince doğra.", "Yoğurt ve limonla karıştır.", "On dakika beklet."]
+  "adimlar": [
+    "Lahananın sert sapını çıkar, bıçakla incecik doğra.",
+    "Bir tutam tuzla avucunla 2 dakika ov; yumuşar, suyunu salar. Suyunu sık.",
+    "Havucu rendele.",
+    "Yoğurdu limon suyu ve tuzla çırp, lahana ve havuçla karıştır.",
+    "10 dakika beklet. Dolapta 2 gün durur."
+  ]
 }

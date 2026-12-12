@@ -18,5 +18,11 @@
       "miktar": 3
     }
   ],
-  "adimlar": ["Edamameyi beş dakika haşla.", "Soya ve susamla karıştır."]
+  "adimlar": [
+    "Bir tencere suyu kaynat, tuzla.",
+    "Edamameyi donuk haliyle at, kaynamaya devam ederek 5 dakika haşla.",
+    "Süz, 1 dakika soğuk sudan geçir; rengi parlak kalır.",
+    "Soya sosu ve susamla harmanla.",
+    "Kabuğu yenmez: dişlerinle sıyırıp içindeki taneleri ye."
+  ]
 }

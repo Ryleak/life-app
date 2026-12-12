@@ -5,17 +5,36 @@
   "porsiyon": 1,
   "ogun": "ana",
   "malzemeler": [
-    { "urun": "tavuk-gogsu", "miktar": 150 },
-    { "urun": "karabugday", "miktar": 50 },
-    { "urun": "kekik", "miktar": 1 },
-    { "urun": "sarimsak", "miktar": 5 },
-    { "urun": "limon", "miktar": 15 },
-    { "urun": "karabiber", "miktar": 1 }
+    {
+      "urun": "tavuk-gogsu",
+      "miktar": 150
+    },
+    {
+      "urun": "karabugday",
+      "miktar": 50
+    },
+    {
+      "urun": "kekik",
+      "miktar": 1
+    },
+    {
+      "urun": "sarimsak",
+      "miktar": 5
+    },
+    {
+      "urun": "limon",
+      "miktar": 15
+    },
+    {
+      "urun": "karabiber",
+      "miktar": 1
+    }
   ],
   "adimlar": [
-    "Karabuğdayı yıka, iki katı suyla kapağı kapalı 15 dakika kısık ateşte pişir.",
-    "Tavuğu inceltip ezilmiş sarımsak, limon, kekik ve karabiberle ov.",
-    "Yapışmaz tavada yağsız, iki yüzünü 6-7'şer dakika içi pişene kadar çevir.",
+    "Karabuğdayı yıka. İki katı su ve bir tutam tuzla kaynat, kapağı kapalı kısık ateşte 15 dakika pişir.",
+    "Tavuğu streç arasında 1,5 cm kalınlığa döv. Ezilmiş sarımsak, limon suyu, kekik, karabiber ve tuzla ov. Tahtayı ve elini sıcak, köpüklü suyla yıka.",
+    "Yapışmaz tavayı orta ateşte ısıt, tavuğu yağsız koy, iki yüzünü 6-7'şer dakika pişir.",
+    "En kalın yerini kes: içi bembeyaz olmalı. 3 dakika dinlendir.",
     "Dilimleyip pilavın üstüne koy."
   ],
   "alet": "tava",

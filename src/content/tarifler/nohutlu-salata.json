@@ -34,5 +34,11 @@
       "miktar": 25
     }
   ],
-  "adimlar": ["Nohudu yıka, süz.", "Sebzeleri doğra.", "Hepsini karıştır."]
+  "adimlar": [
+    "Nohudu süz, yıka, iyice süzdür.",
+    "Domatesi ve salatalığı küçük küp doğra.",
+    "Kırmızı soğanı ince doğra, tuzla ovup 2 dakika beklet, suyunu sık. Maydanozu kıy.",
+    "Hepsini kaseye al, limon, yağ, tuz ve istersen kimyonla karıştır.",
+    "10 dakika beklet; nohut sosu çeker. Dolapta 2 gün durur."
+  ]
 }

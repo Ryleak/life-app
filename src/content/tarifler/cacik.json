@@ -13,6 +13,12 @@
       "miktar": 150
     }
   ],
-  "adimlar": ["Salatalığı rendele.", "Yoğurt ve biraz suyla karıştır, tuzla."],
+  "adimlar": [
+    "Salatalığı yıka, uçlarını kes, rendenin iri yüzüyle rendele.",
+    "Rendeyi avucunla hafifçe sık; fazla suyu cacığı sulandırır.",
+    "Yoğurdu bir kasede çırp, 3-4 kaşık soğuk su ekle; içilecek kıvam istiyorsan biraz daha.",
+    "Salatalığı ekle, tuzla. İstersen kuru nane ve birkaç damla zeytinyağı gezdir.",
+    "Dolapta 10 dakika beklerse daha serin olur."
+  ],
   "ogun": "salata"
 }

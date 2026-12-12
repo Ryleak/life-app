@@ -27,9 +27,12 @@
     }
   ],
   "adimlar": [
-    "Balığı yıka, kurula, limon ve defneyi içine koy.",
-    "Yağla, tepsiye diz.",
-    "200 derecede eti kılçıktan ayrılana kadar 22-25 dakika pişir."
+    "Fırını 200 dereceye ısıt.",
+    "Levrek temizlenmiş değilse balıkçıya temizlet. Soğuk suda yıka, içini ve dışını kâğıt havluyla kurula.",
+    "Sırtına iki yandan 3'er çizik at; ısı eşit girer. İçini ve dışını tuzla.",
+    "Limonun yarısını dilimle, defneyle balığın içine koy.",
+    "Soğanı halka doğra, tepsiye yay, balığı üstüne koy, yağı her yerine sür.",
+    "22-25 dakika pişir. Sırttaki çizikten bak: et kılçıktan kolay ayrılıyor ve mat beyazsa hazır. Kalan limonu sık."
   ],
   "alet": "firin",
   "bulasik": 1
