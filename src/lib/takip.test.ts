@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { bosDurum, type Durum } from './depo';
 import { haftaOzeti } from './gelisim';
+import { disaridaYe, gunKaydi, yemeyiGeriAl } from './gunluk';
 import {
+  disaridaElle,
+  disaridaTahmini,
   icilenSu,
   oncekiKayit,
   suEkle,
@@ -74,5 +77,33 @@ describe('önceki kayıt', () => {
     };
     expect(oncekiKayit(d, 'squat', BUGUN)).toEqual({ tarih: '2026-12-05', kg: 45, set: 2 });
     expect(oncekiKayit(d, 'bench', BUGUN)).toBeNull();
+  });
+});
+
+describe('dışarıda yenen', () => {
+  const program = {
+    ogun: { '6': 'Öğle (600 kcal, 50 g protein):\n200 g tavuk göğsü' },
+  };
+  const temel = (): Durum => ({ ...bosDurum(), program });
+
+  it('tahmin programdakinden oranlanır ve toplamı yaklaşık yapar', () => {
+    const m = disaridaTahmini({ kcal: 600, protein: 50, karb: 40, yag: 20 }, 'agir');
+    expect(m).toMatchObject({ kcal: 840, protein: 70, tahmin: true });
+    const d = disaridaYe(temel(), BUGUN, 'Öğle', m);
+    expect(yenenToplam(d, BUGUN)).toMatchObject({ kcal: 840, protein: 70, yaklasik: true });
+  });
+
+  it('elle yazılan aynen sayılır, yaklaşık değildir', () => {
+    const d = disaridaYe(temel(), BUGUN, 'Öğle', disaridaElle(950, 42));
+    expect(yenenToplam(d, BUGUN)).toMatchObject({ kcal: 950, protein: 42, yaklasik: false });
+  });
+
+  it('değer yazılmamışsa programdaki sayılır, yaklaşıktır; geri alınca silinir', () => {
+    const d = disaridaYe(temel(), BUGUN, 'Öğle');
+    expect(yenenToplam(d, BUGUN)).toMatchObject({ kcal: 600, yaklasik: true });
+    const e = disaridaYe(temel(), BUGUN, 'Öğle', disaridaElle(950, 42));
+    const geri = yemeyiGeriAl(e, BUGUN, 'Öğle');
+    expect(gunKaydi(geri, BUGUN).disaridaMakro).toEqual({});
+    expect(yenenToplam(geri, BUGUN)).toMatchObject({ kcal: 0, yaklasik: false });
   });
 });

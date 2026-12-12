@@ -971,3 +971,18 @@ details a {
 .onceki b {
   color: var(--yazi);
 }
+/* Dışarıda yenen öğünün büyüklüğü: üç düğme yan yana. */
+.boylar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.boylar .dugme {
+  padding: 8px 4px;
+  gap: 2px;
+  align-content: center;
+}
+.boylar small {
+  font-size: var(--y-xs);
+  font-weight: 400;
+}

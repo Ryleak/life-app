@@ -10,6 +10,19 @@ export const gunKaydiSemasi = z.looseObject({
   yenen: z.array(z.string()).optional(),
   /** Yenenlerden dışarıda yenenler; stoktan düşmez. */
   disarida: z.array(z.string()).optional(),
+  /** Dışarıda yenen öğün → sayılan besin; tahmin ise programdakinden oranlanmıştır. */
+  disaridaMakro: z
+    .record(
+      z.string(),
+      z.looseObject({
+        kcal: z.number().min(0),
+        protein: z.number().min(0),
+        karb: z.number().min(0),
+        yag: z.number().min(0),
+        tahmin: z.boolean(),
+      }),
+    )
+    .optional(),
   /** Öğün → stoktan düşülenler; işaret kalkınca geri konur. */
   dusulen: z.record(z.string(), z.array(partiSemasi)).optional(),
   /** "öğün adı|satır" → seçilen seçenek. */
@@ -55,17 +68,23 @@ export function yemeyiGeriAl(d: Durum, tarih: string, ogun: string): Durum {
   return gunYaz({ ...d, stok }, tarih, {
     yenen: (k.yenen ?? []).filter((x) => x !== ogun),
     disarida: (k.disarida ?? []).filter((x) => x !== ogun),
+    disaridaMakro: Object.fromEntries(
+      Object.entries(k.disaridaMakro ?? {}).filter(([x]) => x !== ogun),
+    ),
     dusulen: { ...k.dusulen, [ogun]: [] },
   });
 }
 
-/** Öğünü stoktan düşmeden yenmiş sayar. */
-export function disaridaYe(d: Durum, tarih: string, ogun: string): Durum {
+export type DisaridaMakro = NonNullable<GunKaydi['disaridaMakro']>[string];
+
+/** Öğünü stoktan düşmeden yenmiş sayar; verilirse sayılacak besini de yazar. */
+export function disaridaYe(d: Durum, tarih: string, ogun: string, makro?: DisaridaMakro): Durum {
   const geri = yemeyiGeriAl(d, tarih, ogun);
   const k = gunKaydi(geri, tarih);
   return gunYaz(geri, tarih, {
     yenen: [...(k.yenen ?? []), ogun],
     disarida: [...(k.disarida ?? []), ogun],
+    ...(makro && { disaridaMakro: { ...k.disaridaMakro, [ogun]: makro } }),
   });
 }
 

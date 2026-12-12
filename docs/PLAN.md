@@ -57,3 +57,4 @@
 - [x] Bugün'de yenen kalori ve protein; diyet hedefi varsa hedefle birlikte
 - [x] Su: tek dokunuşla bardak, hedef kiloya göre ya da elle; Gelişim'de haftalık ortalama
 - [x] Spor'da her hareketin geçen seferki ağırlığı ve seti
+- [x] Dışarıda yenen: daha hafif / benzer / daha ağır tahmini ya da elle kalori; tahminli toplam "~" ile işaretli

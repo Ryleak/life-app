@@ -164,7 +164,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
 }
 
 const BARDAKLAR = [200, 250, 330, 500];
-const SU_HEDEFLERI = Array.from({ length: 11 }, (_, i) => 1500 + i * 250);
+const SU_HEDEFLERI = Array.from({ length: 15 }, (_, i) => 1500 + i * 250);
 
 /** Bugün ekranındaki su kutusunun bardak boyu ve günlük hedefi. */
 function SuAyari({ durum, degistir }: EkranOzellik) {

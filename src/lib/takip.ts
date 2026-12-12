@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { Durum } from './depo';
 import { diyetHedefi } from './diyet';
 import { olcuSerisi } from './gelisim';
-import { gunKaydi, gununOgunleri, gunYaz } from './gunluk';
+import { gunKaydi, gununOgunleri, gunYaz, type DisaridaMakro } from './gunluk';
 import { ogunBesini } from './ogunYemek';
 import { haftaninGunu, type Makro } from './program';
 
@@ -42,13 +42,50 @@ export const suYaz = (ml: number): string =>
     ? `${(ml / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} L`
     : `${ml} ml`;
 
-/** O gün yenen öğünlerin toplamı; dışarıda yenen de programdaki değeriyle sayılır. */
-export function yenenToplam(d: Durum, tarih: string): Makro {
-  const yenen = gunKaydi(d, tarih).yenen ?? [];
+/** Dışarıda yenenin programdaki öğüne göre büyüklüğü. */
+export const DISARIDA_ORAN = {
+  hafif: ['Daha hafif', 0.7],
+  benzer: ['Benzer', 1],
+  agir: ['Daha ağır', 1.4],
+} as const;
+export type DisaridaBoy = keyof typeof DISARIDA_ORAN;
+
+/** Programdaki öğünden oranlanmış tahmin. */
+export function disaridaTahmini(program: Makro, boy: DisaridaBoy): DisaridaMakro {
+  const k = DISARIDA_ORAN[boy][1];
+  return {
+    kcal: Math.round(program.kcal * k),
+    protein: Math.round(program.protein * k),
+    karb: Math.round(program.karb * k),
+    yag: Math.round(program.yag * k),
+    tahmin: true,
+  };
+}
+
+/** Elle yazılan kalori ve protein; karbonhidrat ve yağ bilinmez, sayılmaz. */
+export const disaridaElle = (kcal: number, protein: number): DisaridaMakro => ({
+  kcal: Math.round(kcal),
+  protein: Math.round(protein),
+  karb: 0,
+  yag: 0,
+  tahmin: false,
+});
+
+/**
+ * O gün yenen öğünlerin toplamı. Dışarıda yenen, yazılan değeriyle sayılır; yazılmamışsa
+ * programdakiyle. Tahminle sayılan varsa toplam yaklaşıktır.
+ */
+export function yenenToplam(d: Durum, tarih: string): Makro & { yaklasik: boolean } {
+  const kayit = gunKaydi(d, tarih);
+  const yenen = kayit.yenen ?? [];
   const t: Makro = { kcal: 0, protein: 0, karb: 0, yag: 0 };
+  let yaklasik = false;
   for (const o of gununOgunleri(d, haftaninGunu(tarih))) {
     if (!yenen.includes(o.ad)) continue;
-    const m = ogunBesini(o, d, tarih);
+    const disarida = kayit.disarida?.includes(o.ad) ?? false;
+    const yazilan = disarida ? kayit.disaridaMakro?.[o.ad] : undefined;
+    if (disarida && (yazilan?.tahmin ?? true)) yaklasik = true;
+    const m = yazilan ?? ogunBesini(o, d, tarih);
     t.kcal += m.kcal;
     t.protein += m.protein;
     t.karb += m.karb;
@@ -59,6 +96,7 @@ export function yenenToplam(d: Durum, tarih: string): Makro {
     protein: Math.round(t.protein),
     karb: Math.round(t.karb),
     yag: Math.round(t.yag),
+    yaklasik,
   };
 }
 
