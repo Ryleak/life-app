@@ -17,6 +17,7 @@ import { kalanGun } from '../lib/rutin';
 import { takvimOlaylari } from '../lib/takvimGorunum';
 import { gunFarki } from '../lib/tarih';
 import { Ok } from './Kart';
+import { dikkatIsteyenler, tahlilTarihleri } from '../lib/tahlil';
 import type { EkranOzellik } from './ortak';
 import Pencere from './Pencere';
 
@@ -79,6 +80,14 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return sonKilo !== undefined ? `Son kayıt: ${sonKilo} kg` : 'Ölçü ve su geçmişi';
       case 'diyet':
         return durum.diyet ? 'Hedef ve makro hesabı' : 'İsteğe bağlı hedef ayarla';
+      case 'tahliller': {
+        const tarih = tahlilTarihleri(durum)[0];
+        const dikkat = dikkatIsteyenler(durum).length;
+        if (!tarih) return 'Sonuçlarını gir, değişimi izle';
+        return dikkat > 0 ? `${dikkat} sonuç dikkat istiyor` : 'Son sonuçlar aralıkta';
+      }
+      case 'bilgi':
+        return 'Antrenman, beslenme, nefes, tahlil';
     }
   };
 

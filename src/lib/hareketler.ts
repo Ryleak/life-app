@@ -132,7 +132,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['calves'],
     ekipman: 'leg_curl_machine',
     bilim:
-      'Maeo et al. (2021, MSSE): Oturarak yapılan Seated Leg Curl, yatarak yapılan Lying Curl’e göre arka bacakta +%55 daha fazla hipertrofi sağlar ve mide/reflü için güvenlidir.',
+      'Maeo ve ark. (2021, MSSE): Kalça bükülü oturuş arka bacağı daha uzun boyda çalıştırır; 12 haftada yatarak curle göre arka bacakta belirgin şekilde daha fazla büyüme sağladı.',
     form: 'Dik otur, diz pedini kilitle, gövdeyi hafif öne eğ. Bacaklar önde uzun başlar, topukları koltuk altına 1 sn güçlü çek, 1 sn sık, 3 sn frenleyerek öne aç.',
     nefes:
       'Topukları arkaya çekerken "tıssss" ver, dipte 1 sn sık, 3 sn açılırken burundan 360° al.',
@@ -243,7 +243,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['adductors', 'abs'],
     ekipman: 'squat_barbell',
     bilim:
-      'Kubo et al. (2019, EJAP): Tam derinlik squat (~140° diz), yarım squata göre kalçayı 3 kat, iç bacağı 2.3 kat daha fazla büyütür.',
+      'Kubo ve ark. (2019, EJAP): Tam derinlik squat, yarım squata göre kalçayı yaklaşık 3 kat, iç bacağı yaklaşık 2,3 kat daha fazla büyüttü; ön bacakta fark çıkmadı.',
     form: 'Üstte dik duruş, 3 sn kontrollü kalça diz çizgisinin altına inene kadar tam otur, dipte zıplamadan 1 sn bekle, 1 sn güçlü yukarı kalk.',
     nefes: 'Üstte %75 360° al ve karnı kilitle, 3 sn iniş + 1 sn dipte tut, kalkışta "tıssss" ver.',
     hatalar: [
@@ -351,12 +351,12 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['hamstrings', 'quads'],
     ekipman: 'hip_thrust',
     bilim:
-      'Plotkin et al. (2023, Front Physiol): Squat ile birleştiğinde kalçayı tepe pozisyonda yüksek mekanik gerilimle tamamlar.',
+      'Plotkin ve ark. (2023, Front Physiol): Hip thrust ve squat kalçayı benzer oranda büyüttü; squat ayrıca ön ve iç bacağı da büyüttü. İkisi birbirinin yerine değil, birbirini tamamlar.',
     form: 'Kürek kemikleri sehpada, bar kalça kıvrımında (midede değil), çene göğüste. Topuklardan iterek omuz-kalça-diz düz çizgisine çık, 1 sn sık, 2.5 sn yavaş in.',
     nefes:
       'Altta %75 al, yukarı iterken "tıssss" ver, tepede 1 sn sık, 2.5 sn inerken burundan al.',
     hatalar: [
-      'Barı mideye koymak rahatsızlık ve reflü yapar; kalın pedle leğen kıvrımına oturt.',
+      'Barı karnın üstüne koymak rahatsız eder; kalın pedle leğen kemiğinin üstüne oturt.',
       'Tepede beli çukurlaştırmak yerine çeneyi göğüste tut.',
     ],
     kamera: { pos: [2.45, 1.15, 2.05], hedef: [0, 0.45, 0.25] },
@@ -460,7 +460,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['hamstrings', 'adductors'],
     ekipman: 'bulgarian_db',
     bilim:
-      'Tek bacak çalışma sağ-sol kas asimetrisini kapatır; gövdeyi hafif öne eğmek kalça liflerindeki mekanik gerilimi artırır.',
+      'Tek bacak çalışmak iki tarafın ayrı ayrı yüklenmesini sağlar; gövdeyi hafif öne eğmek kalçayı daha çok çalıştırır.',
     form: 'Önce zayıf bacak önde, arka ayak sehpada, gövde ~18° öne eğik. 3 sn arka diz yere yaklaşana kadar in, 1 sn kontrol, ön topuktan güçlü kalk.',
     nefes: 'Üstte %75 al, 3 sn iniş ve 1 sn dipte tut, ön topuktan kalkarken "tıssss" ver.',
     hatalar: [
@@ -568,7 +568,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'leg_ext_machine',
     bilim:
-      'Kubo et al. (2019): Squat Rectus Femoris başını tek başına yeterince büyütmez; tam ön bacak gelişimi için Leg Extension gereklidir.',
+      'Kubo ve ark. (2019): Squat ön bacaktaki rectus femoris başını büyütmedi; bu baş kalçayı da geçtiği için leg extension gibi tek eklemli bir hareketle çalıştırılmalı.',
     form: 'Sırt koltuğa yaslı, yan tutamaçlardan kalçanı kilitle. Bacakları 1 sn yukarı tam düzleştir, tepede 1 sn sık, 3 sn frenleyerek indir.',
     nefes: 'Yukarı kaldırırken "tıssss" ver, tepede 1 sn sık, 3 sn yavaşça indirirken burundan al.',
     hatalar: ['Ağırlığı tekme atar gibi savurmak.', 'Kalçayı koltuktan kaldırmak.'],
@@ -675,7 +675,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'calf_block',
     bilim:
-      'Wolf et al. (2023): Baldırda en alt gerilme noktasında tam 2 sn duraklama Aşil tendonunun yaylanma hilesini keser ve kas büyümesini belirgin artırır.',
+      'Altta 2 sn durmak, Aşil tendonunun yay gibi geri tepmesini azaltıp işi kasa bırakır; kası gerilmiş konumda yüklemenin avantajlı olabileceği bulgusuyla uyumludur (Wolf ve ark. 2023).',
     form: 'Ayak parmak uçları blokta, topuklar boşta. Topukları dibe kadar indirip tam 2 sn bekle, parmak ucuna tam yüksel ve 0.5 sn sık.',
     nefes:
       'Parmak ucuna yükselirken "tısss" ver, 2.5 sn dibe inerken burundan al, 2 sn esnemede sakin kal.',
@@ -781,7 +781,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'cable_crunch',
     bilim:
-      'Sırtüstü mekik yerine dizüstü kablo crunch ağırlık artırarak karın bloklarını kalınlaştırır ve mide/reflü için güvenlidir.',
+      'Ağırlık eklenebildiği için ilerleme kaydetmek kolaydır; karın kası da diğer kaslar gibi artan yükle büyür.',
     form: 'Dizüstü, halat baş yanında sabit, kalça hiç oynamadan kaburgaları leğen kemiğine yuvarla, 1 sn sık, 2.5 sn yukarı açıl.',
     nefes: 'Aşağı kıvrılırken nefesi "sssss" boşalt, 1 sn sık, yukarı açılırken burundan al.',
     hatalar: [
@@ -889,7 +889,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['delts', 'triceps'],
     ekipman: 'incline_bench_db',
     bilim:
-      '30° eğim hem reflüyü önler hem de üst göğüs (klaviküler baş) liflerini uzun boyda etkili biçimde gerer (Wolf 2023).',
+      '30° eğim göğsün üst (köprücük) bölümünü daha çok çalıştırır; altta göğsü gerilmiş konumda yüklemek büyüme için avantajlı görünüyor (Wolf ve ark. 2023).',
     form: '30° eğimli sehpaya yaslan, kürek kemiklerini kilitle. Dirsekler ~45° açıda 3 sn göğüs yanına tam in, 1 sn kontrol, 1 sn patlayıcı yukarı it.',
     nefes: 'Üstte %75 360° al, 3 sn iniş ve 1 sn alt esnemede tut, yukarı iterken "tıssss" ver.',
     hatalar: [
@@ -997,7 +997,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['biceps', 'delts'],
     ekipman: 'cable_row',
     bilim:
-      'Mideye bastıran göğüs pedi olmadığı için reflüye güvenlidir; önde kürek kemiklerini tam uzatmak orta sırt hipertrofisini artırır.',
+      'Göğse dayanan bir ped yoktur, gövde dik kalır; önde kürek kemiklerini tam açmak orta sırtı gerilmiş konumda da yükler.',
     form: 'Önde kürek kemiklerini ileri salıp sırtı 1 sn esnet, göğsü açarak dirsekleri kalçaya çek, 0.5 sn sık, 2.5 sn yavaşça öne bırak.',
     nefes:
       'Dirsekleri geri çekerken "tıssss" ver, kürekleri sık, 2.5 sn öne uzatırken burundan al.',
@@ -1103,7 +1103,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['biceps'],
     ekipman: 'lat_pulldown',
     bilim:
-      'Pelland et al. (2026) & Wolf (2023): Üstte kolları tam açıp kanat kaslarını uzun boyda 1 sn esnetmek V-hattı genişliğini artırır.',
+      'Üstte kolları tam açıp kanat kaslarını gerilmiş konumda 1 sn tutmak, hareketin en verimli bölümünü kaçırmamanı sağlar (Wolf ve ark. 2023).',
     form: 'Üstte kollar tam açık (1 sn esneme), göğsü hafif kaldırıp dirsekleri yanlardan kalçaya çek, bar üst göğse inince 0.5 sn sık, 2.5 sn yukarı bırak.',
     nefes:
       'Barı aşağı çekerken "tıssss" ver, altta 0.5 sn sık, 2.5 sn yukarı esnerken burundan al.',
@@ -1214,7 +1214,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['triceps', 'chest'],
     ekipman: 'shoulder_bench_db',
     bilim:
-      '75–80° dik sehpa reflüye güvenlidir; dirsekleri skapular düzlemde (~30° önde) tutmak omuz eklemini korur.',
+      'Sırt destekli dik sehpa gövdeyi sabitler; dirsekleri biraz önde (kürek kemiği düzleminde) tutmak omuz eklemi için daha rahattır.',
     form: 'Sırt dik sehpaya yaslı, dirsekler ~30° önde. Dambılları 3 sn kulak hizasına indir, 0.5 sn kontrol, 1 sn baş üstüne patlayıcı it.',
     nefes: 'Üstte %75 al, 3 sn iniş ve 0.5 sn altta tut, baş üstüne iterken "tıssss" ver.',
     hatalar: ['Beli sehpadan ayırıp geriye yatmak.', 'Dirsekleri tam 90° geriye açmak.'],
@@ -1424,7 +1424,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'overhead_tri',
     bilim:
-      'Maeo et al. (2023): Baş üstü triceps uzatması, kol gövde yanındaki itişlere göre triceps uzun başında +%40 daha fazla büyüme sağlar.',
+      'Maeo ve ark. (2023): Baş üstü triceps uzatması, kol gövde yanındayken yapılan pushdowna göre triceps uzun başını yaklaşık 1,5 kat daha fazla büyüttü.',
     form: 'Kablodan arkanı dön, gövde hafif öne eğik, dirsekler sabit. Kolları öne-yukarı tam düzleştir, 0.5 sn sık, 3 sn baş arkasına tam esnet.',
     nefes: 'Kolları tam düzleştirirken "tıssss" ver, 3 sn baş arkasına indirirken burundan al.',
     hatalar: ['Dirsekleri yana açıp omuzla itmek.', 'Baş arkasındaki tam esnemeyi yarım kesmek.'],
@@ -1529,7 +1529,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'incline45_db',
     bilim:
-      '45° yaslı oturuş reflüye güvenlidir; kollar gövde gerisinde kaldığı için biceps uzun başı tam uzunlukta gerilir (Wolf 2023).',
+      'Kollar gövdenin gerisinde kaldığı için biceps uzun başı gerilmiş konumda yüklenir (Wolf ve ark. 2023).',
     form: '45° sehpaya yaslan, kollar gövde gerisinde dik sarkar. Dirsekleri öne kaçırmadan yukarı kıvır, 0.5 sn sık, 3 sn tam düzleşene kadar indir.',
     nefes: 'Yukarı kıvırırken "tıssss" ver, tepede 0.5 sn sık, 3 sn aşağı indirirken burundan al.',
     hatalar: [
@@ -1637,7 +1637,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['back'],
     ekipman: 'rdl_barbell',
     bilim:
-      'Kalça menteşesi (hip hinge) ile arka bacak ve kalçayı uzun boyda yüksek mekanik gerilime sokar (Wolf 2023).',
+      'Kalçadan menteşe hareketi arka bacağı ve kalçayı gerilmiş konumda ağır yükle çalıştırır (Wolf ve ark. 2023).',
     form: 'Dizler ~15° hafif bükülü sabit. Kalçayı geriye it, bar bacağa sürtünerek kaval ortasına iner (bel dümdüz), kalçayı öne sürüp kalk.',
     nefes: 'Üstte %75 360° al, 3 sn iniş ve 1 sn dipte bel düz tut, kalkışta "tıssss" ver.',
     hatalar: [
@@ -1737,7 +1737,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     id: 'horiz_leg_press',
     gunler: ['altB'],
     ad: 'Horizontal (Dik) Leg Press',
-    ozet: 'Alt B #2 · 3×8–10 Reflü Güvenli · Tempo 3-1-1-0.5',
+    ozet: 'Alt B #2 · 3×8–10 · Tempo 3-1-1-0.5',
     anahtarlar: ['horizontal leg press', 'dik leg press', 'leg press'],
     tekrar: 10,
     dinlenmeSn: 120,
@@ -1745,7 +1745,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['hamstrings', 'adductors'],
     ekipman: 'horiz_press',
     bilim:
-      '45° yatar press mide asidini yukarı iter; dik oturmalı Horizontal Leg Press reflüye güvenli biçimde yüksek bacak/kalça yükü verir.',
+      'Sırt destekli yatay leg press belde az yükle ön bacağa ve kalçaya yüksek yük verir; gövde dik kaldığı için karın da daha az sıkışır.',
     form: 'Dik otur, ayaklar platformun üst yarısında. 3 sn dizler göğse yaklaşana kadar (kuyruk sokumu kalkmadan) in, 1 sn kontrol, patlayıcı it.',
     nefes: 'Uzun pozisyonda %75 al, 3 sn iniş ve 1 sn dipte tut, iterken "tıssss" ver.',
     hatalar: ['Dipte kuyruk sokumunun koltuktan kalkması.', 'Tepede dizleri sertçe kilitlemek.'],
@@ -1960,7 +1960,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: [],
     ekipman: 'pullup_rack',
     bilim:
-      'Dikey pozisyon mide kapağına/reflüye güvenlidir; kuyruk sokumunu yukarı kıvırmak alt karın liflerini doğrudan çalıştırır.',
+      'Dikey pozisyonda dizleri göğse çekip leğeni yukarı kıvırmak karnın alt bölümünü de çalıştırır.',
     form: 'Bardan asıl veya Captain’s Chair’a geç. Dizleri göğse çekerken kuyruk sokumunu yukarı kıvır, 1 sn sık, sallanmadan 2.5 sn indir.',
     nefes:
       'Dizleri ve pelvisi yukarı kıvırırken nefesi "sssss" boşalt, 1 sn sık, 2.5 sn inerken burundan al.',
@@ -2174,7 +2174,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     yardimci: ['delts'],
     ekipman: 'pec_deck',
     bilim:
-      'Dik oturuş reflüye güvenlidir; göğüs kasını geniş açıda 1 sn esneterek izole hipertrofi sağlar.',
+      'Göğsü geniş açıda, gerilmiş konumda 1 sn tutmak press hareketlerini tek eklemli işle tamamlar.',
     form: 'Sırt dik yaslı, dirsekler hafif kırık sabit. Kolları önde birleştirip 0.5 sn sık, 3 sn göğüs tam açılana kadar geriye git, 1 sn bekle.',
     nefes: 'Önde kapatırken "tıssss" ver, 3 sn geriye açılırken burundan al, 1 sn gerilmede bekle.',
     hatalar: ['Dirsekleri büküp açarak pres yapmak.', 'Geriye tam açılmamak.'],
@@ -2722,8 +2722,9 @@ export const HAZIR_SPOR_SABLONLARI: readonly HazirSporSablonu[] = [
   {
     id: 'alt-ust-faz1',
     ad: '4 Gün Alt/Üst Hipertrofi — Faz 1 (Temel)',
-    ozet: 'Hafta 1–6 · Kalça/Bacak odaklı + Reflü güvenli karın · 60–65 dk',
-    sureNotu: '8 dk ısınma + 40–45 dk ağırlık + 15 dk Zone 2 yürüyüş',
+    ozet: 'Hafta 1–6 · Kalça ve bacak odaklı · 60–65 dk',
+    sureNotu:
+      '8 dk ısınma + 40–45 dk ağırlık + 15 dk Zone 2 yürüyüş · Setleri 1–3 tekrar kala bitir; bütün setlerde aralığın üstüne çıkınca ağırlığı artır.',
     spor: {
       1: `Alt Vücut A (Kalça & Ön Bacak):
 Dinamik ısınma ve kalça mobilite 8 dk
@@ -2777,7 +2778,8 @@ Diyafram ve burun vızıltısı (Humming) 10 dk`,
     id: 'alt-ust-faz2',
     ad: '4 Gün Alt/Üst Hipertrofi — Faz 2 (İleri Hacim)',
     ozet: 'Hafta 7+ · 4 set ana bileşikler + Yüksek hacim · 70–75 dk',
-    sureNotu: '8 dk ısınma + 48–52 dk ağırlık + 15 dk Zone 2 yürüyüş',
+    sureNotu:
+      '8 dk ısınma + 48–52 dk ağırlık + 15 dk Zone 2 yürüyüş · Setleri 0–2 tekrar kala bitir; 5–7 haftada bir hafif hafta yap.',
     spor: {
       1: `Alt Vücut A — Faz 2 (Yüksek Hacim):
 Dinamik ısınma ve kalça mobilite 8 dk
@@ -2840,10 +2842,10 @@ export interface NefesProtokolu {
 export const NEFES_PROTOKOLLERI: readonly NefesProtokolu[] = [
   {
     id: 'diyafram-360',
-    ad: '360° Diyafram & Reflü Güçlendirme',
+    ad: '360° Diyafram Nefesi',
     ozet: 'Günde 2×5 dk · 4 sn burundan al → 6 sn dudaktan yavaşça ver',
     bilim:
-      'Eherer et al. (2012, Am J Gastroenterol): Düzenli diyafram nefesi alt özofagus sfinkterini (LES) güçlendirerek reflü yakınmalarını ve nefes darlığını azaltır.',
+      'Eherer ve ark. (2012, Am J Gastroenterol): Düzenli diyafram nefesi çalışması reflü hastalarında yemek borusuna kaçan asidi azalttı ve yaşam kalitesini artırdı. Diyafram, mide ağzını dışarıdan saran bir kas halkası gibi çalışır.',
     adimlar: [
       {
         etiket: 'BURUNDAN 360° AL',
@@ -2864,7 +2866,7 @@ export const NEFES_PROTOKOLLERI: readonly NefesProtokolu[] = [
     ad: 'Burun Açıcı Vızıltı (Humming)',
     ozet: 'Antrenman öncesi & akşam · 3 dk · Sinüs nitrik oksit artışı',
     bilim:
-      'Weitzberg & Lundberg (2002, AJRCCM): Burundan "hmmmm" vızıltısıyla nefes vermek sinüslerdeki nitrik oksit çıkışını 15 kat artırır ve burun pasajını açar.',
+      'Weitzberg ve Lundberg (2002, AJRCCM): Mırıldanırken (humming) burundaki nitrik oksit, sessiz nefes vermeye göre yaklaşık 15 kat arttı.',
     adimlar: [
       {
         etiket: 'BURUNDAN AL',
@@ -2883,9 +2885,9 @@ export const NEFES_PROTOKOLLERI: readonly NefesProtokolu[] = [
   {
     id: 'kaldiris-bracing',
     ad: 'Ağırlık Kaldırış Nefesi (360° + Tıssss)',
-    ozet: 'Squat, RDL, Press sırasında · Baş dönmesi ve reflü olmadan kor kilidi',
+    ozet: 'Squat, RDL ve press sırasında · Boğazı kilitlemeden gövdeyi sabitleme',
     bilim:
-      'Kısmi kontrollü "tıssss" ekspirasyonu omurgayı koruyan kor basıncını sağlarken boğaz kilitlemesinin (tam Valsalva) yol açtığı baş dönmesini ve mide basıncını önler.',
+      'Hackett ve Chow (2013, JSCR): Nefesi tutmak (Valsalva) karın içi basıncı en çok yükseltir ve gövdeyi en iyi sabitler; ama kan basıncını ve mideye binen basıncı da artırır. Zorlanma noktasında dudak arasından kontrollü nefes vermek sabitliğin çoğunu korurken bu yükü azaltır.',
     adimlar: [
       {
         etiket: '%75 360° AL',

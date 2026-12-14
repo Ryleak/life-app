@@ -384,7 +384,7 @@ export default function Studyo({ ilkId }: { ilkId?: string | undefined }) {
           <p>{hareket.form}</p>
         </div>
         <div class="studyo-bilgi">
-          <b>Nefes Haritası (Reflü Güvenli)</b>
+          <b>Nefes Haritası</b>
           <p>{hareket.nefes}</p>
         </div>
         <div class="studyo-bilgi">

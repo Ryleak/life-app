@@ -26,7 +26,7 @@ const farkYaz = (n: number, birim: string) =>
   Math.abs(n) < 0.05 ? 'Değişmedi' : `${n > 0 ? '+' : '−'}${sayiYaz(Math.abs(n))} ${birim}`;
 
 /** Tek seri; noktaya dokununca o günün değeri yazar. */
-function Cizgi({ seri, birim, ad }: { seri: Nokta[]; birim: string; ad: string }) {
+export function Cizgi({ seri, birim, ad }: { seri: Nokta[]; birim: string; ad: string }) {
   const [secili, setSecili] = useState<number | null>(null);
   const i = Math.min(secili ?? seri.length - 1, seri.length - 1);
   const n = seri[i];

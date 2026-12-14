@@ -56,7 +56,7 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 ## 6. Çalışma kuralları
 
 - İş bir dalda yapılır; ana dala birleştirme canlıya yayın demektir ve onay ister.
-- `onizleme/`, `kisisel/` ve `uygulama-benzet/` yereldir, repoya girmez.
+- `onizleme/`, `kisisel/`, `uygulama-benzet/`, `mak-idman/`, `mak-olcum/` ve `makale/` yereldir, repoya girmez.
 
 ## 7. İlerideki fikirler (henüz karar verilmedi)
 
