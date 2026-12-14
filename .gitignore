@@ -12,4 +12,8 @@ Thumbs.db
 # Kişisel veri ve tasarım denemeleri: herkese açık repoya girmez
 /kisisel/
 /onizleme/
+/uygulama-benzet/
+/mak-idman/
+/mak-olcum/
+/makale/
 /.claude/

@@ -12,5 +12,5 @@
   // Telefonun üst çubuğu sayfa zeminiyle aynı renkte olsun (tema.css --bg).
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', tema === 'koyu' ? '#0a1e24' : '#dfebef');
+    ?.setAttribute('content', tema === 'koyu' ? '#0e0e10' : '#fafafa');
 })();

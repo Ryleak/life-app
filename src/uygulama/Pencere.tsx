@@ -51,6 +51,7 @@ export default function Pencere({
       }}
     >
       <div class="pencere-ust">
+        {!tam && <div class="tutamac" aria-hidden="true" />}
         {soru ? (
           <div role="alert">
             <p>{birakma}</p>
@@ -65,15 +66,19 @@ export default function Pencere({
           </div>
         ) : (
           <div class="pencere-bas">
-            {geri && (
+            <button type="button" class="pencere-kapat" aria-label="Kapat" onClick={dene}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            <h2>{baslik}</h2>
+            {geri ? (
               <button type="button" class="kucuk-dugme" onClick={geri}>
                 Geri
               </button>
+            ) : (
+              <span class="pencere-bos" aria-hidden="true" />
             )}
-            <h2>{baslik}</h2>
-            <button type="button" class="kucuk-dugme" onClick={dene}>
-              Kapat
-            </button>
           </div>
         )}
         {ust}

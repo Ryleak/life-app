@@ -81,6 +81,19 @@ function Cizgi({ seri, birim, ad }: { seri: Nokta[]; birim: string; ad: string }
   );
 }
 
+const yuzdeFark = (seri: Nokta[]): { yazi: string; yon: 'yukari' | 'asagi' | 'sabit' } | null => {
+  if (seri.length < 2) return null;
+  const son = seri.at(-1)?.deger ?? 0;
+  const onc = seri.at(-2)?.deger ?? 0;
+  if (onc <= 0) return null;
+  const y = ((son - onc) / onc) * 100;
+  if (Math.abs(y) < 0.05) return { yazi: '%0,0', yon: 'sabit' };
+  return {
+    yazi: `%${Math.abs(y).toLocaleString('tr', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
+    yon: y > 0 ? 'yukari' : 'asagi',
+  };
+};
+
 export default function Gelisim(p: EkranOzellik) {
   const { durum, bugun, degistir } = p;
   const [kaydir, setKaydir] = useState(0);
@@ -156,51 +169,47 @@ export default function Gelisim(p: EkranOzellik) {
       </section>
 
       <section class="kutu">
-        <h2>Ölçülerim</h2>
+        <h2 class="bolum-baslik">Vücut Analizi</h2>
         {!acik && <p class="soluk">Kilonu ve ölçülerini yaz; değişimi burada gör.</p>}
         {acik && (
           <>
-            <div class="serit" role="group" aria-label="Ölçü">
-              {dolu.map((x) => (
-                <button
-                  key={x.k}
-                  type="button"
-                  aria-pressed={x.k === acik.k}
-                  onClick={() => setOlcu(x.k)}
-                >
-                  {x.ad}
-                </button>
-              ))}
-            </div>
             <Cizgi key={acik.k} seri={acik.seri} birim={acik.birim} ad={acik.ad} />
-            {acik.seri.length === 1 ? (
-              <p class="soluk">İkinci ölçümden sonra değişimi göreceksin.</p>
-            ) : (
-              <dl class="makrolar">
-                <div>
-                  <dt>Baştan beri</dt>
-                  <dd>
-                    {farkYaz(
-                      (acik.seri.at(-1)?.deger ?? 0) - (acik.seri[0]?.deger ?? 0),
-                      acik.birim,
-                    )}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Son ölçümden</dt>
-                  <dd>
-                    {farkYaz(
-                      (acik.seri.at(-1)?.deger ?? 0) - (acik.seri.at(-2)?.deger ?? 0),
-                      acik.birim,
-                    )}
-                  </dd>
-                </div>
-              </dl>
-            )}
+            <ul class="olcu-kartlar">
+              {dolu.map((x) => {
+                const son = x.seri.at(-1)?.deger ?? 0;
+                const yf = yuzdeFark(x.seri);
+                return (
+                  <li key={x.k}>
+                    <button
+                      type="button"
+                      class="olcu-kart"
+                      aria-pressed={x.k === acik.k}
+                      onClick={() => setOlcu(x.k)}
+                    >
+                      <span class="olcu-kart-sol">
+                        <span class="olcu-kart-ad">{x.ad}</span>
+                        <span class="olcu-deger">
+                          <b>{sayiYaz(son)}</b>
+                          <small>{x.birim}</small>
+                        </span>
+                      </span>
+                      {yf && (
+                        <span class="olcu-fark">
+                          {yf.yazi}
+                          <span class="olcu-ok" aria-hidden="true">
+                            {yf.yon === 'yukari' ? '▲' : yf.yon === 'asagi' ? '▼' : '~'}
+                          </span>
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </>
         )}
         <button type="button" class="dugme" onClick={() => setEkle(true)}>
-          Ölçüm ekle
+          Yeni ölçüm
         </button>
         {kayitlar.length > 0 && (
           <details>
@@ -232,7 +241,7 @@ export default function Gelisim(p: EkranOzellik) {
       </section>
 
       <section class="kutu">
-        <h2>Kaldırdığın ağırlık</h2>
+        <h2 class="bolum-baslik">Kaldırdığın Ağırlık</h2>
         {agirlik.length === 0 ? (
           <p class="soluk">Antrenmanda ağırlığını yazdıkça gelişimin burada çıkar.</p>
         ) : (

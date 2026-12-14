@@ -10,8 +10,8 @@ export const GET = () =>
       start_url: yol(),
       scope: yol(),
       display: 'standalone',
-      background_color: '#dfebef',
-      theme_color: '#dfebef',
+      background_color: '#fafafa',
+      theme_color: '#fafafa',
       icons: [192, 512].map((n) => ({
         src: yol(`ikon-${n}.png`),
         sizes: `${n}x${n}`,

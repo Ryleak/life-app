@@ -6,8 +6,10 @@ import { olcumlerSemasi } from './gelisim';
 import { sepetSemasi } from './alisveris';
 import { gunKaydiSemasi } from './gunluk';
 import { hatirlaticiSemasi } from './hatirlatici';
+import { modulAyariSemasi } from './modul';
 import { kendiTarifSemasi } from './oneri';
 import { programSemasi } from './program';
+import { rutinSemasi } from './rutin';
 import { partiSemasi } from './stok';
 import { suAyariSemasi } from './takip';
 import { takviyeBirimSemasi } from './takviye';
@@ -51,6 +53,10 @@ const durumSemasi = z.looseObject({
   hatirlatici: hatirlaticiSemasi.optional(),
   /** Bardak boyu ve günlük su hedefi. */
   su: suAyariSemasi.optional(),
+  /** Ev ve kişisel bakım rutinleri. */
+  rutinler: z.array(rutinSemasi).optional(),
+  /** Alt çubuk kısayolları ve gizlenen modüller. */
+  moduller: modulAyariSemasi.optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;

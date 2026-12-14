@@ -2,7 +2,7 @@ import type { Bolge } from '../lib/program';
 
 /** Çalışan bölgeleri boyalı vücut. */
 export default function Beden({ bolgeler }: { bolgeler: ReadonlySet<Bolge> }) {
-  const f = (b: Bolge) => (bolgeler.has(b) ? '#f2b632' : 'rgba(255,255,255,.22)');
+  const f = (b: Bolge) => (bolgeler.has(b) ? '#ef3b42' : 'rgba(255,255,255,.22)');
   return (
     <svg viewBox="0 0 120 220" aria-hidden="true">
       <circle cx="60" cy="20" r="15" fill="rgba(255,255,255,.22)" />

@@ -2,9 +2,19 @@ import { useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
 import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
+import { modulAcikMi } from '../lib/modul';
 import { ogunBesini } from '../lib/ogunYemek';
 import { bosMu, ornekDurum } from '../lib/ornek';
 import { haftaninGunu, takviyeOku, type Ogun } from '../lib/program';
+import {
+  gecenGunMetni,
+  kalanGun,
+  kalanGunMetni,
+  rutinDurumu,
+  rutinSirala,
+  rutinYaptim,
+  type Rutin,
+} from '../lib/rutin';
 import {
   bardak,
   gunlukMakroHedefi,
@@ -35,11 +45,28 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
   const { durum, bugun, degistir } = p;
   const [disari, setDisari] = useState<Ogun | null>(null);
   const kayit = gunKaydi(durum, bugun);
-  const ogunler = gununOgunleri(durum, haftaninGunu(bugun));
-  const zamanlar = takviyeOku(durum.program?.takviye ?? '');
-  const spor = antrenmanDurumu(durum, bugun);
+  const ogunler = modulAcikMi(durum.moduller, 'ogunler')
+    ? gununOgunleri(durum, haftaninGunu(bugun))
+    : [];
+  const zamanlar = modulAcikMi(durum.moduller, 'takviye')
+    ? takviyeOku(durum.program?.takviye ?? '')
+    : [];
+  const spor = modulAcikMi(durum.moduller, 'spor')
+    ? antrenmanDurumu(durum, bugun)
+    : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0 };
   const isler = bugununIsleri(ogunler, zamanlar, spor.toplam > 0);
+  const rutinler = durum.rutinler ?? [];
+  const vaktiGelenRutinler = modulAcikMi(durum.moduller, 'rutin')
+    ? rutinSirala(
+        rutinler.filter((r) => kalanGun(r, bugun) <= 0),
+        bugun,
+      )
+    : [];
   const tarifler = tarifListesi(durum, p.site);
+
+  const rutinTamamla = (r: Rutin) => {
+    degistir({ ...durum, rutinler: rutinYaptim(rutinler, r.id, bugun) }, `${r.ad}: bugün yapıldı.`);
+  };
 
   const bittiMi = (x: Is): boolean =>
     x.tur === 'ogun'
@@ -92,26 +119,68 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
     };
   };
 
+  const rutinBolumu = vaktiGelenRutinler.length > 0 && (
+    <section class="modul-grup" aria-label="Ev ve bakım rutinleri">
+      <h2 class="modul-grup-baslik">Ev ve bakım ({vaktiGelenRutinler.length})</h2>
+      <ul class="rutin-liste">
+        {vaktiGelenRutinler.map((r) => {
+          const d = rutinDurumu(r, bugun);
+          return (
+            <li key={r.id} class={`rutin-kart ${d}`}>
+              <button
+                type="button"
+                class="rutin-tik"
+                aria-label={`${r.ad}: bugün yaptım`}
+                onClick={() => rutinTamamla(r)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              </button>
+              <a class="rutin-bag" href={adresYap('rutin-detay', r.id)}>
+                <span>
+                  <b>{r.ad}</b>
+                  <small>{gecenGunMetni(r, bugun)}</small>
+                </span>
+                <span class={`rutin-etiket ${d}`}>{kalanGunMetni(r, bugun)}</span>
+                <Ok />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
   if (isler.length === 0)
     return (
-      <section class="kutu">
-        <h2>Bugün için program yok</h2>
-        <p class="soluk">
-          Öğün, antrenman ve takviyeni yaz; her gün burada sırayla tik atacağın bir liste çıksın.
-        </p>
-        <a class="dugme" href="#ayarlar">
-          Programı yapıştır
-        </a>
-        {bosMu(durum) && (
-          <button
-            type="button"
-            class="dugme ikincil"
-            onClick={() => degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
-          >
-            Önce örnekle dene
-          </button>
-        )}
-      </section>
+      <>
+        {rutinBolumu}
+        <section class="kutu">
+          <h2>{vaktiGelenRutinler.length > 0 ? 'Günlük programın' : 'Bugün için iş yok'}</h2>
+          <p class="soluk">
+            Ev rutinlerini ekleyebilir ya da öğün, antrenman ve takviye programını
+            yapıştırabilirsin.
+          </p>
+          <div class="ikili">
+            <a class="dugme" href="#rutin">
+              Ev rutinleri
+            </a>
+            <a class="dugme ikincil" href="#ayarlar">
+              Program ekle
+            </a>
+          </div>
+          {bosMu(durum) && (
+            <button
+              type="button"
+              class="dugme ikincil"
+              onClick={() => degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
+            >
+              Önce örnekle dene
+            </button>
+          )}
+        </section>
+      </>
     );
 
   return (
@@ -214,6 +283,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           );
         })}
       </ol>
+      {rutinBolumu}
       {disari && <DisaridaPencere p={p} o={disari} kapat={() => setDisari(null)} />}
     </>
   );

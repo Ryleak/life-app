@@ -8,5 +8,6 @@
 | [0004](0004-program-metin-olarak.md) | Program metin olarak saklanır |
 | [0005](0005-sifreli-gist.md) | Cihazlar arası yedek şifreli Gist ile (yerini 0006 aldı) |
 | [0006](0006-otomatik-gist.md) | Bulut yedeği otomatik ve parolasız |
+| [0007](0007-uc-boyutlu-hareket-studyo.md) | Üç boyutlu hareket formu ve nefes stüdyosu (Three.js) |
 
 Yeni ADR: yığın, veri yeri ya da CLAUDE.md §3 maddelerinden biri değişeceğinde.

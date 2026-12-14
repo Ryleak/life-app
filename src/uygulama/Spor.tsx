@@ -1,7 +1,9 @@
 import { createPortal } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
+import { adresYap } from '../lib/adres';
 import type { Durum } from '../lib/depo';
 import { gunKaydi, gunYaz, sonKg } from '../lib/gunluk';
+import { HAZIR_SPOR_SABLONLARI, hareketBul } from '../lib/hareketler';
 import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/program';
 import { oncekiKayit } from '../lib/takip';
 import { gunFarki } from '../lib/tarih';
@@ -9,6 +11,7 @@ import Beden from './Beden';
 import { GunSec } from './Ogunler';
 import type { EkranOzellik } from './ortak';
 import Kart from './Kart';
+import Pencere from './Pencere';
 import ProgramDuzenle from './ProgramDuzenle';
 
 const PLAKALAR: [number, string][] = [
@@ -91,18 +94,38 @@ function Sayac({ bitis, kapat, uzat }: { bitis: number; kapat: () => void; uzat:
 const neZaman = (gun: number): string =>
   gun <= 1 ? 'dün' : gun < 14 ? `${gun} gün önce` : `${Math.round(gun / 7)} hafta önce`;
 
+/** "00:00:13" biçiminde geçen süre. */
+const sureYaz = (sn: number): string => {
+  const s = Math.max(0, Math.floor(sn));
+  const sa = Math.floor(s / 3600);
+  const dk = Math.floor((s % 3600) / 60);
+  const k = s % 60;
+  return [sa, dk, k].map((x) => String(x).padStart(2, '0')).join(':');
+};
+
 export default function Spor(p: EkranOzellik) {
   const { durum, bugun, degistir } = p;
   const bugunku = haftaninGunu(bugun);
   const [gun, setGun] = useState(bugunku);
   const [duzenle, setDuzenle] = useState(false);
+  const [sablonAcik, setSablonAcik] = useState(false);
   const [bitis, setBitis] = useState<number | null>(null);
+  const [sure, setSure] = useState(0);
+  const [calisiyor, setCalisiyor] = useState(false);
   const a = sporOku(durum.program?.spor?.[gun] ?? '');
   const buGun = gun === bugunku;
   const kayit = gunKaydi(durum, bugun);
   const yapilan = (h: Hareket) => (buGun ? Math.min(h.set, kayit.setler?.[h.anahtar] ?? 0) : 0);
   const toplam = a.hareketler.reduce((t, h) => t + h.set, 0);
   const biten = a.hareketler.reduce((t, h) => t + yapilan(h), 0);
+  const bitenHareket = a.hareketler.filter((h) => yapilan(h) >= h.set).length;
+  const hepsiBitti = toplam > 0 && biten >= toplam;
+
+  useEffect(() => {
+    if (!calisiyor) return;
+    const z = setInterval(() => setSure((s) => s + 1), 1000);
+    return () => clearInterval(z);
+  }, [calisiyor]);
 
   const setIsaretle = (h: Hareket, i: number) => {
     const onceki = yapilan(h);
@@ -110,11 +133,31 @@ export default function Spor(p: EkranOzellik) {
     const n = i < onceki ? i : i + 1;
     degistir(gunYaz(durum, bugun, { setler: { ...kayit.setler, [h.anahtar]: n } }));
     const sonSet = biten - onceki + n >= toplam;
+    if (n > onceki && !calisiyor && !sonSet) setCalisiyor(true);
+    if (sonSet) setCalisiyor(false);
     setBitis(n > onceki && h.dinlenme > 0 && !sonSet ? Date.now() + h.dinlenme * 1000 : null);
   };
   const kgYaz = (h: Hareket, kg: number) => {
     if (Number.isFinite(kg) && kg >= 0)
       degistir(gunYaz(durum, bugun, { kg: { ...kayit.kg, [h.anahtar]: kg } }));
+  };
+  const hepsiniSec = () => {
+    const setler = Object.fromEntries(a.hareketler.map((h) => [h.anahtar, hepsiBitti ? 0 : h.set]));
+    setCalisiyor(false);
+    setBitis(null);
+    degistir(
+      gunYaz(durum, bugun, { setler: { ...kayit.setler, ...setler } }),
+      hepsiBitti ? 'Antrenman işaretleri kaldırıldı.' : 'Tüm hareketler işaretlendi.',
+    );
+  };
+  const antrenmaniBitir = () => {
+    const setler = Object.fromEntries(a.hareketler.map((h) => [h.anahtar, h.set]));
+    setCalisiyor(false);
+    setBitis(null);
+    degistir(
+      gunYaz(durum, bugun, { setler: { ...kayit.setler, ...setler } }),
+      sure > 0 ? `Antrenman bitti (${sureYaz(sure)}).` : 'Antrenman bitti.',
+    );
   };
 
   return (
@@ -130,12 +173,26 @@ export default function Spor(p: EkranOzellik) {
       />
       <section class="spor-ust">
         <div>
-          <p>{buGun ? 'Bugün' : GUNLER[gun]}</p>
+          <p class="soluk">{buGun ? 'Bugün' : GUNLER[gun]}</p>
           <h2>{a.ad || (a.hareketler.length > 0 ? 'Antrenman' : 'Dinlenme')}</h2>
-          {toplam > 0 && (
-            <p class="buyuk">
-              {biten} <small>/ {toplam} set</small>
-            </p>
+          {buGun && toplam > 0 ? (
+            <>
+              <div class="spor-sure">
+                <b aria-label={`Geçen süre ${sureYaz(sure)}`}>{sureYaz(sure)}</b>
+                <button type="button" onClick={() => setCalisiyor((c) => !c)}>
+                  {calisiyor ? 'Duraklat' : sure > 0 ? 'Devam et' : 'Başlat'}
+                </button>
+              </div>
+              <p class="spor-alt-bilgi">
+                {bitenHareket} / {a.hareketler.length} egzersiz · {biten} / {toplam} set
+              </p>
+            </>
+          ) : (
+            toplam > 0 && (
+              <p class="buyuk">
+                {a.hareketler.length} <small>egzersiz · {toplam} set</small>
+              </p>
+            )
           )}
         </div>
         <Beden bolgeler={bolgeBul(a)} />
@@ -143,20 +200,40 @@ export default function Spor(p: EkranOzellik) {
       </section>
       {a.hareketler.map((h, sira) => {
         const n = yapilan(h);
+        const tamam = n === h.set;
         const kg = kayit.kg?.[h.anahtar] ?? sonKg(durum, h.anahtar, bugun) ?? h.kg ?? 0;
         const agirlikli = h.adlar.length === 1 && /tekrar|kadar/.test(h.adlar[0]?.hedef ?? '');
         const onceki = agirlikli ? oncekiKayit(durum, h.anahtar, bugun) : null;
         return (
-          <section key={h.anahtar} class={`kutu hareket ${n === h.set ? 'bitti' : ''}`}>
-            <p class="soluk">
-              {sira + 1}. hareket{h.adlar.length > 1 && ', süperset'}
-            </p>
-            {h.adlar.map((x) => (
-              <div key={x.ad}>
-                <h2>{x.ad}</h2>
-                {x.hedef && h.adlar.length > 1 && <p class="soluk">{x.hedef}</p>}
+          <section key={h.anahtar} class={`kutu hareket ${tamam ? 'bitti' : ''}`}>
+            <div class="hareket-bas">
+              <div>
+                <p class="soluk">
+                  {sira + 1}. hareket{h.adlar.length > 1 && ', süperset'}
+                </p>
+                {h.adlar.map((x) => {
+                  const eslesen = hareketBul(x.ad);
+                  return (
+                    <div key={x.ad}>
+                      <h2>{x.ad}</h2>
+                      {x.hedef && h.adlar.length > 1 && <p class="soluk">{x.hedef}</p>}
+                      {eslesen && (
+                        <a class="hareket-studyo-link" href={adresYap('studyo', eslesen.id)}>
+                          3D Form &amp; Nefes →
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            ))}
+              {tamam && (
+                <span class="hareket-tik" aria-label="Tamamlandı">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 7.5" />
+                  </svg>
+                </span>
+              )}
+            </div>
             <p class="soluk">
               {[
                 `${h.set} set`,
@@ -221,18 +298,65 @@ export default function Spor(p: EkranOzellik) {
           </section>
         );
       })}
+      {buGun && toplam > 0 && (
+        <div class="spor-bitir">
+          <button type="button" class="anahtar" aria-pressed={hepsiBitti} onClick={hepsiniSec}>
+            <span class="anahtar-iz" aria-hidden="true" />
+            <span>Hepsini seç</span>
+          </button>
+          <button type="button" class="dugme" onClick={antrenmaniBitir}>
+            {hepsiBitti ? 'Antrenman tamam' : 'Antrenmanı bitir'}
+          </button>
+        </div>
+      )}
       {duzenle ? (
         <ProgramDuzenle {...p} tur="spor" gun={gun} kapat={() => setDuzenle(false)} />
       ) : (
-        <button
-          type="button"
-          class={`dugme ${a.hareketler.length > 0 ? 'ikincil' : ''}`}
-          onClick={() => setDuzenle(true)}
-        >
-          {a.hareketler.length > 0 ? 'Bu günü düzenle ya da kopyala' : 'Antrenman yaz'}
-        </button>
+        <div class="ikili">
+          <button
+            type="button"
+            class={`dugme ${a.hareketler.length > 0 ? 'ikincil' : ''}`}
+            onClick={() => setDuzenle(true)}
+          >
+            {a.hareketler.length > 0 ? 'Günü düzenle' : 'Antrenman yaz'}
+          </button>
+          <button type="button" class="dugme ikincil" onClick={() => setSablonAcik(true)}>
+            Hazır program
+          </button>
+        </div>
       )}
+      <Kart href="#studyo" ad="3D Hareket Stüdyosu" ozet="24 hareket · 360° form, tempo ve nefes" />
+      <Kart
+        href="#nefes"
+        ad="Nefes & Diyafram"
+        ozet="360° nefes, burun vızıltısı ve kaldırış tekniği"
+      />
       <Kart href="#gelisim" ad="Gelişim" ozet="Haftan, ölçülerin ve ağırlıkların" />
+      {sablonAcik && (
+        <Pencere baslik="Hazır 4 günlük programlar" kapat={() => setSablonAcik(false)}>
+          <div class="sablon-liste">
+            {HAZIR_SPOR_SABLONLARI.map((s) => (
+              <div key={s.id} class="sablon-kart">
+                <b>{s.ad}</b>
+                <p>{s.ozet}</p>
+                <p class="soluk">{s.sureNotu}</p>
+                <button
+                  type="button"
+                  class="dugme"
+                  onClick={() => {
+                    const program = { ...durum.program, spor: { ...s.spor } };
+                    if (degistir({ ...durum, program }, `${s.ad} uygulandı.`)) {
+                      setSablonAcik(false);
+                    }
+                  }}
+                >
+                  Bu programı uygula
+                </button>
+              </div>
+            ))}
+          </div>
+        </Pencere>
+      )}
       {bitis !== null && (
         <Sayac bitis={bitis} kapat={() => setBitis(null)} uzat={() => setBitis(bitis + 15_000)} />
       )}

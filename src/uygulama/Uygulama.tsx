@@ -10,8 +10,12 @@ import { siteTarifi, type UygulamaTarifi } from '../lib/oneri';
 import type { Tarif } from '../lib/tarif';
 import { surumBul, yeniSurumVar } from '../lib/surum';
 import { bugunIso } from '../lib/tarih';
+import { altCubukModulleri, modulBilgisi, type ModulKimligi } from '../lib/modul';
 import '../stil/mutfak.css';
 import '../stil/program.css';
+import '../stil/modul.css';
+import '../stil/studyo.css';
+import { hareketIdIleBul } from '../lib/hareketler';
 import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
 import Bugun, { TakviyeSayfasi } from './Bugun';
@@ -19,11 +23,16 @@ import Diyet from './Diyet';
 import Ekle from './Ekle';
 import Gelisim from './Gelisim';
 import BunuYap from './BunuYap';
+import Menu from './Menu';
 import Mutfak, { MUTFAK_YERLERI, MutfakYeri } from './Mutfak';
+import Nefes from './Nefes';
 import Ogunler, { OgunSayfasi, tarifListesi } from './Ogunler';
 import Pisir, { Yemek } from './Pisir';
+import Rutinler, { RutinSayfasi } from './Rutinler';
 import Spor from './Spor';
+import Studyo from './Studyo';
 import Takviye from './Takviye';
+import Takvim from './Takvim';
 import Tarifler from './Tarifler';
 import UrunPenceresi from './UrunPenceresi';
 
@@ -43,56 +52,59 @@ function ilkDurum(): Durum {
   }
 }
 
-const EKRANLAR = {
+const SABIT_EKRANLAR = {
   bugun: {
     ad: 'Bugün',
     ozet: 'Yaptıkça tik at',
     ikon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   },
-  ogunler: {
-    ad: 'Öğün',
-    ozet: 'Günün öğünleri',
-    ikon: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7c-3 0-3-11 0-11z',
+  menu: {
+    ad: 'Menü',
+    ozet: 'Tüm modüller ve düzen',
+    ikon: 'M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',
   },
-  spor: {
-    ad: 'Spor',
-    ozet: 'Yaptığın sete dokun, dinlenme saysın',
-    ikon: 'M7 12h10M4 9v6M7 7v10M17 7v10M20 9v6',
-  },
-  takviye: {
-    ad: 'Takviye',
-    ozet: 'Aldığın göze dokun',
-    ikon: 'M4.5 19.5a5 5 0 0 1 0-7l8-8a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7 0zM8.5 8.5l7 7',
-  },
-  mutfak: {
+} as const;
+
+const MODUL_EKRANLARI: Record<ModulKimligi, { ad: string; ozet: string }> = {
+  takvim: { ad: 'Takvim', ozet: 'Aylık ve haftalık akış' },
+  rutin: { ad: 'Rutinler', ozet: 'Ev ve kişisel bakım takibi' },
+  ogunler: { ad: 'Öğün', ozet: 'Günün öğünleri' },
+  spor: { ad: 'Spor', ozet: 'Yaptığın sete dokun, dinlenme saysın' },
+  takviye: { ad: 'Takviye', ozet: 'Aldığın göze dokun' },
+  mutfak: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir' },
+  alisveris: { ad: 'Alışveriş', ozet: 'Programından ve tariflerden çıkan eksikler' },
+  tarifler: { ad: 'Tarifler', ozet: 'Önce evdekilerle yapılanlar' },
+  gelisim: { ad: 'Gelişim', ozet: 'Haftan, ölçülerin ve ağırlıkların' },
+  diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler' },
+};
+
+type Ekran = keyof typeof SABIT_EKRANLAR | ModulKimligi;
+const ALT_EKRANLAR = {
+  ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'menu' as Ekran },
+  /** Bugünün tek işi; detay: "ogun:Öğle" ya da "takviye:Sabah". */
+  is: { ad: 'Bugün', ozet: 'Yaptığını işaretle', menu: 'bugun' as Ekran },
+  /** Bir günün tek öğünü; detay: "5/Öğle". */
+  ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' as Ekran },
+  /** Öğüne yemek seçimi; detay: "Öğle". */
+  pisir: { ad: 'Yemek seç', ozet: '', menu: 'bugun' as Ekran },
+  /** Öğüne seçilecek tek yemek; detay: "tarif-kimliği/Öğle". */
+  yemek: { ad: 'Yemek', ozet: '', menu: 'bugun' as Ekran },
+  yer: {
     ad: 'Mutfak',
     ozet: 'Ürüne dokun: miktarını ve tarihini değiştir',
-    ikon: 'M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.5v-15A2.5 2.5 0 0 1 8.5 2zM6 9.5h12M9 5.5V7M9 13v3',
+    menu: 'mutfak' as Ekran,
   },
-} as const;
-type Ekran = keyof typeof EKRANLAR;
-const ALT_EKRANLAR = {
-  ayarlar: { ad: 'Ayarlar', ozet: 'Program, tema ve yedek', menu: 'bugun' },
-  diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler', menu: 'ogunler' },
-  gelisim: { ad: 'Gelişim', ozet: 'Haftan, ölçülerin ve ağırlıkların', menu: 'spor' },
-  /** Bugünün tek işi; detay: "ogun:Öğle" ya da "takviye:Sabah". */
-  is: { ad: 'Bugün', ozet: 'Yaptığını işaretle', menu: 'bugun' },
-  /** Bir günün tek öğünü; detay: "5/Öğle". */
-  ogun: { ad: 'Öğün', ozet: '', menu: 'ogunler' },
-  /** Öğüne yemek seçimi; detay: "Öğle". */
-  pisir: { ad: 'Yemek seç', ozet: '', menu: 'bugun' },
-  /** Öğüne seçilecek tek yemek; detay: "tarif-kimliği/Öğle". */
-  yemek: { ad: 'Yemek', ozet: '', menu: 'bugun' },
-  yer: { ad: 'Mutfak', ozet: 'Ürüne dokun: miktarını ve tarihini değiştir', menu: 'mutfak' },
-  oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' },
-  tarifler: { ad: 'Tarifler', ozet: 'Önce evdekilerle yapılanlar', menu: 'mutfak' },
-  alisveris: {
-    ad: 'Alışveriş',
-    ozet: 'Programından ve tariflerden çıkan eksikler',
-    menu: 'mutfak',
-  },
+  oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' as Ekran },
+  'rutin-detay': { ad: 'Rutin', ozet: '', menu: 'rutin' as Ekran },
+  studyo: { ad: '3D Hareket Stüdyosu', ozet: 'Form, tempo ve nefes', menu: 'spor' as Ekran },
+  nefes: { ad: 'Nefes & Diyafram', ozet: '360° nefes ve kaldırış tekniği', menu: 'spor' as Ekran },
 } as const;
 type AltEkran = keyof typeof ALT_EKRANLAR;
+
+const TUM_EKRANLAR: Record<Ekran, { ad: string; ozet: string }> = {
+  ...SABIT_EKRANLAR,
+  ...MODUL_EKRANLARI,
+};
 
 const gunAdi = (tarih: string) =>
   new Date(`${tarih}T00:00:00`).toLocaleDateString('tr', {
@@ -105,7 +117,7 @@ function adresten(): { ekran: Ekran | AltEkran; detay: string } {
   const { ekran, detay } = adresCoz(location.hash);
   if (ekran.startsWith('tarif-')) return { ekran: 'tarifler', detay: '' };
   if (Object.hasOwn(ALT_EKRANLAR, ekran)) return { ekran: ekran as AltEkran, detay };
-  return { ekran: Object.hasOwn(EKRANLAR, ekran) ? (ekran as Ekran) : 'bugun', detay };
+  return { ekran: Object.hasOwn(TUM_EKRANLAR, ekran) ? (ekran as Ekran) : 'bugun', detay };
 }
 const acikTarif = () =>
   location.hash.startsWith('#tarif-') ? location.hash.slice('#tarif-'.length) : null;
@@ -225,8 +237,13 @@ export default function Uygulama() {
     void yukleTarif();
   }, []);
 
-  const bilgi: { ad: string; ozet: string; menu?: Ekran } = { ...EKRANLAR, ...ALT_EKRANLAR }[ekran];
-  const menu = (bilgi.menu ?? ekran) as Ekran;
+  const altCubuk: Ekran[] = ['bugun', ...altCubukModulleri(durum.moduller), 'menu'];
+  const bilgi: { ad: string; ozet: string; menu?: Ekran } = { ...TUM_EKRANLAR, ...ALT_EKRANLAR }[
+    ekran
+  ];
+  const ustEkran = (bilgi.menu ?? ekran) as Ekran;
+  const altSayfaMi = !altCubuk.includes(ekran as Ekran);
+  const aktifSekme: Ekran = altCubuk.includes(ustEkran) ? ustEkran : 'menu';
   const [tur = '', ...kalan] = detay.split(ekran === 'is' ? ':' : '/');
   // "is" ve "ogun" sayfasında açılan öğünün ya da takviye zamanının adı.
   const detayAdi = kalan.join(ekran === 'is' ? ':' : '/');
@@ -236,9 +253,13 @@ export default function Uygulama() {
       ? detayAdi
       : ekran === 'yer'
         ? MUTFAK_YERLERI[detay]
-        : ekran === 'yemek'
-          ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
-          : '') || bilgi.ad;
+        : ekran === 'rutin-detay'
+          ? (durum.rutinler ?? []).find((r) => r.id === detay)?.ad
+          : ekran === 'yemek'
+            ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
+            : ekran === 'studyo' && detay
+              ? hareketIdIleBul(detay).ad
+              : '') || bilgi.ad;
   // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
@@ -253,7 +274,9 @@ export default function Uygulama() {
         ? adresYap('is', `ogun:${detay}`)
         : ekran === 'yemek'
           ? adresYap('pisir', detayAdi)
-          : `#${menu}`;
+          : bilgi.menu
+            ? `#${bilgi.menu}`
+            : '#menu';
   useEffect(() => {
     document.title = `${baslik} | Edendia`;
   }, [baslik]);
@@ -261,15 +284,16 @@ export default function Uygulama() {
   return (
     <div class="sayfa">
       <header class="ust">
-        <div class="ust-satir">
-          {menu !== ekran && (
-            <a class="geri" href={geri}>
-              <span class="ok" aria-hidden="true">
-                ‹
-              </span>
-              <span class="geri-ad">
-                {ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Yemek seç' : EKRANLAR[menu].ad}
-              </span>
+        <div class={`ust-satir ${altSayfaMi ? 'alt-sayfa' : ''}`}>
+          {altSayfaMi && (
+            <a
+              class="geri"
+              href={geri}
+              aria-label={`Geri: ${ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Yemek seç' : TUM_EKRANLAR[bilgi.menu ?? 'menu'].ad}`}
+            >
+              <svg class="ok" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
             </a>
           )}
           <h1>{baslik}</h1>
@@ -282,12 +306,18 @@ export default function Uygulama() {
         {ozet && <p class="soluk">{ozet}</p>}
       </header>
       <main class="icerik">
+        {ekran === 'menu' && <Menu {...ortak} />}
+        {ekran === 'takvim' && <Takvim {...ortak} />}
+        {ekran === 'rutin' && <Rutinler {...ortak} />}
+        {ekran === 'rutin-detay' && <RutinSayfasi {...ortak} id={detay} />}
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} detay={detay} />}
         {ekran === 'spor' && <Spor {...ortak} />}
+        {ekran === 'studyo' && <Studyo ilkId={detay || undefined} />}
+        {ekran === 'nefes' && <Nefes />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {((ekran === 'is' && tur === 'ogun') || ekran === 'ogun') && (
           <OgunSayfasi {...ortak} site={oneri} gun={gun} ad={detayAdi} geri={geri} />
@@ -328,16 +358,19 @@ export default function Uygulama() {
         </div>
         <div id="alt-sayac" />
         <nav class="menu" aria-label="Ana menü">
-          {(Object.keys(EKRANLAR) as Ekran[]).map((k) => (
-            <a key={k} href={`#${k}`} aria-current={k === menu ? 'page' : undefined}>
-              <span>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={EKRANLAR[k].ikon} />
-                </svg>
-              </span>
-              {EKRANLAR[k].ad}
-            </a>
-          ))}
+          {altCubuk.map((k) => {
+            const oge = k === 'bugun' || k === 'menu' ? SABIT_EKRANLAR[k] : modulBilgisi(k);
+            return (
+              <a key={k} href={`#${k}`} aria-current={k === aktifSekme ? 'page' : undefined}>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={oge.ikon} />
+                  </svg>
+                </span>
+                {oge.ad}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </div>

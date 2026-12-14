@@ -58,3 +58,6 @@
 - [x] Su: tek dokunuşla bardak, hedef kiloya göre ya da elle; Gelişim'de haftalık ortalama
 - [x] Spor'da her hareketin geçen seferki ağırlığı ve seti
 - [x] Dışarıda yenen: daha hafif / benzer / daha ağır tahmini ya da elle kalori; tahminli toplam "~" ile işaretli
+
+## İleride (kullanıcı istediğinde tartışılacak)
+- [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

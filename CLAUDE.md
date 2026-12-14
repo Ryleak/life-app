@@ -38,7 +38,7 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 - Renkler yalnız `src/stil/tema.css` değişkenlerinden gelir; açık ve koyu tema birlikte sınanır.
 - Hiçbir öğe başka bir öğenin ya da içeriğin üstüne binmez: yüzen düğme, yüzen bildirim ve taşan alan yasaktır. Sabit kalması gereken şey alt çubuğun (`.alt`) ya da pencerenin opak başlık ve alt çubuğunun (`.alt-cubuk`) içine, akışta yer kaplayarak konur. Her ekran 320 ve 375 px genişlikte sınanır; iPhone Safari’nin yerel form alanları dahil.
 - **Ekran standardı (bütün ekranlar, yeni yazılanlar dahil):** sıkı ve telefona göre.
-  - Yazı sistem fontuyladır, yalnız `h1` Bricolage Grotesque. Boy yalnız `tema.css` ölçeğinden gelir (`--y-xs` … `--y-xxl`); CSS'e piksel boy yazılmaz, `stil.test.ts` durdurur. Form alanı en az 16 px (iPhone yakınlaştırmasın).
+  - Başlıklar, büyük rakamlar ve ana düğmeler `Barlow Condensed`, gövde `Inter Variable` (ikisi de yerel paketli). Boy yalnız `tema.css` ölçeğinden gelir (`--y-xs` … `--y-xxl`); CSS'e piksel boy yazılmaz, `stil.test.ts` durdurur. Form alanı en az 16 px (iPhone yakınlaştırmasın).
   - Kenar boşluğu `--kenar`, kutu içi `--ic`, kutular arası `--ara`, köşe `--kose`. İlk ekranda asıl iş ve ana düğme, kaydırmadan görünür.
   - Gün seçimi her yerde `GunSec` hafta şerididir: kartta gün adı ve o gün ne olduğu yazar.
   - Liste öğesi karttır (`Kart`, `.kartlar`, `.is`): dokununca kendi sayfası açılır, yerinde aşağı doğru açılmaz. Geri bağlantısı ve telefonun geri hareketi listeye döner; adres `adresYap` ile kurulur. Sayfada asıl düğme en üsttedir.
@@ -56,4 +56,8 @@ Astro 7 (statik), Preact 11, TypeScript 6, zod 4, Vitest 5, pnpm 12. Yayın: Git
 ## 6. Çalışma kuralları
 
 - İş bir dalda yapılır; ana dala birleştirme canlıya yayın demektir ve onay ister.
-- `onizleme/` ve `kisisel/` yereldir, repoya girmez.
+- `onizleme/`, `kisisel/` ve `uygulama-benzet/` yereldir, repoya girmez.
+
+## 7. İlerideki fikirler (henüz karar verilmedi)
+
+- **Mobil uygulama:** En son aşamada (kullanıcı istediğinde) web/PWA yerine veya yanında yerel/hibrit mobil uygulama yapmanın mantıklı olup olmadığı, insanların işine ne kadar yarayacağı ve nasıl bir mimariyle yapılacağı birlikte tartışılacak; kullanıcı işaret vermeden bu işe girilmez.
