@@ -34,18 +34,24 @@ export const olcuSerisi = (d: Durum, olcu: Olcu): Nokta[] =>
     }),
   );
 
-/** Hareketlerin ağırlık geçmişi; en son çalışılan başta. */
-export function agirlikSerileri(d: Durum): { ad: string; seri: Nokta[] }[] {
+/** Hareket anahtarı → programda yazılan adı. */
+export function hareketAdlari(d: Durum): Map<string, string> {
   const ad = new Map<string, string>();
   for (const metin of Object.values(d.program?.spor ?? {}))
     for (const h of sporOku(metin).hareketler)
       ad.set(h.anahtar, h.adlar.map((x) => x.ad).join(' + '));
+  return ad;
+}
+
+/** Hareketlerin ağırlık geçmişi; en son çalışılan başta. */
+export function agirlikSerileri(d: Durum): { anahtar: string; ad: string; seri: Nokta[] }[] {
+  const ad = hareketAdlari(d);
   const seriler = new Map<string, Nokta[]>();
   for (const [tarih, g] of Object.entries(d.gunluk ?? {}))
     for (const [k, deger] of Object.entries(g.kg ?? {}))
       if (deger > 0) seriler.set(k, [...(seriler.get(k) ?? []), { tarih, deger }]);
   return [...seriler]
-    .map(([k, l]) => ({ ad: ad.get(k) ?? k, seri: sirala(l) }))
+    .map(([k, l]) => ({ anahtar: k, ad: ad.get(k) ?? k, seri: sirala(l) }))
     .sort((a, b) => (b.seri.at(-1)?.tarih ?? '').localeCompare(a.seri.at(-1)?.tarih ?? ''));
 }
 

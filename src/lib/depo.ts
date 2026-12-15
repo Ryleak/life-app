@@ -24,6 +24,8 @@ export const SURUM = 1;
 const durumSemasi = z.looseObject({
   surum: z.literal(SURUM),
   stok: z.array(partiSemasi).optional(),
+  /** Örnek veriyle geziliyor; temizlenince ya da sahiplenilince kalkar. */
+  ornek: z.boolean().optional(),
   /** Ürün kaç kez eklendi; sık alınanları sıralar. */
   sayac: z.record(z.string(), z.number()).optional(),
   program: programSemasi.optional(),
@@ -95,6 +97,6 @@ export const disaAktar = (durum: Durum): string => JSON.stringify(durum, null, 2
 
 export function iceAktar(metin: string): Durum {
   const durum = coz(metin);
-  if (!durum) throw new Error('Bu dosya bir Edendia yedeği değil. Verine dokunulmadı.');
+  if (!durum) throw new Error('Bu dosya bir Mivida yedeği değil. Verine dokunulmadı.');
   return durum;
 }

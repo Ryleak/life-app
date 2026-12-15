@@ -227,7 +227,7 @@
   font-family: var(--font-baslik);
   font-size: var(--y-xxl);
   font-weight: 800;
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-variant-numeric: tabular-nums;
 }
 .hareket-studyo-link {

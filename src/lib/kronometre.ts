@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** Geri sayımda gösterilen süre: 3,5. */
+export const saniyeYaz = (sn: number): string =>
+  sn.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 export const KRONOMETRE_ANAHTARI = 'life-app:antrenman';
 
 /**
@@ -17,6 +21,13 @@ const sema = z.object({
 });
 export type Kronometre = z.infer<typeof sema>;
 
+export const sifirla = (tarih: string): Kronometre => ({
+  tarih,
+  baslangic: null,
+  birikmis: 0,
+  bitis: null,
+});
+
 /** Başka günden kalan ya da bozuk kayıt sıfırdan başlar. */
 export function kronometreOku(yazi: string | null, tarih: string): Kronometre {
   try {
@@ -25,7 +36,7 @@ export function kronometreOku(yazi: string | null, tarih: string): Kronometre {
   } catch {
     // Kayıt yok ya da bozuk.
   }
-  return { tarih, baslangic: null, birikmis: 0, bitis: null };
+  return sifirla(tarih);
 }
 
 export const gecenSaniye = (k: Kronometre, simdi: number): number =>

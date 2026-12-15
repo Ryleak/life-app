@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
-import { hepsiniYaz } from '../lib/antrenman';
+import { antrenmanYaz, hepsiniYaz, idmanGunu } from '../lib/antrenman';
 import { gunKaydi, gununOgunleri, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { modulAcikMi } from '../lib/modul';
 import { ogunBesini } from '../lib/ogunYemek';
-import { bosMu, ornekDurum } from '../lib/ornek';
+import { bosMu } from '../lib/ornek';
 import { haftaninGunu, idmanGunuMu, takviyeOku, type Ogun } from '../lib/program';
 import {
   gecenGunMetni,
@@ -26,10 +26,12 @@ import {
   yenenToplam,
 } from '../lib/takip';
 import type { UygulamaTarifi } from '../lib/oneri';
+import { sonYedek, yedekSorulsun } from '../lib/yedekHatirlat';
+import Karsilama, { OrnekUyarisi } from './Karsilama';
 import Kart, { Ok } from './Kart';
 import { DisaridaPencere, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
-import { antrenmanDurumu } from './Spor';
+import { antrenmanDurumu, useIdmanBaslat } from './Spor';
 import Tabak from './Tabak';
 import { Hap } from './Takviye';
 
@@ -54,13 +56,14 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
     : [];
   const spor = modulAcikMi(durum.moduller, 'spor')
     ? antrenmanDurumu(durum, bugun)
-    : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0 };
+    : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0, bitti: false };
+  const idmanBaslat = useIdmanBaslat(p);
   const isler = bugununIsleri(
     ogunler,
     zamanlar,
     spor.toplam > 0,
     durum.hatirlatici?.saat,
-    idmanGunuMu(durum.program, haftaninGunu(bugun)),
+    idmanGunuMu(durum.program, idmanGunu(durum, bugun)),
   );
   const rutinler = durum.rutinler ?? [];
   const vaktiGelenRutinler = modulAcikMi(durum.moduller, 'rutin')
@@ -80,7 +83,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       ? (kayit.yenen?.includes(x.ogun.ad) ?? false)
       : x.tur === 'takviye'
         ? (kayit.takviye?.includes(x.zaman.ad) ?? false)
-        : spor.biten >= spor.toplam;
+        : spor.bitti;
   const biten = isler.filter(bittiMi).length;
   const yenen = yenenToplam(durum, bugun);
   const hedef = gunlukMakroHedefi(durum);
@@ -99,7 +102,10 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       );
     } else {
       degistir(
-        hepsiniYaz(durum, bugun, spor.a.hareketler, !bitti),
+        // Set set işaretlenen antrenmanda yalnız bitti bilgisi değişir; setler olduğu gibi kalır.
+        spor.biten > 0 && spor.biten < spor.toplam
+          ? antrenmanYaz(durum, bugun, { ad: spor.a.ad, bitti: !bitti })
+          : hepsiniYaz(durum, bugun, spor.a.hareketler, !bitti),
         bitti ? 'Antrenman işareti kalktı.' : 'Antrenman bitti.',
       );
     }
@@ -161,10 +167,26 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
     </section>
   );
 
+  // Dinlenme gününde de istenen idman başlatılabilir.
+  const idmanKarti = spor.toplam === 0 &&
+    modulAcikMi(durum.moduller, 'spor') &&
+    Object.values(durum.program?.spor ?? {}).some(Boolean) && (
+      <Kart href="#spor" ad="İdman başlat" ozet="Programdan istediğin günü seç" />
+    );
+
+  // Veri yalnız cihazda durur; kaydı biriken kişiye haftada bir hatırlatılır.
+  const yedekKarti = !durum.ornek &&
+    yedekSorulsun(Object.keys(durum.gunluk ?? {}), sonYedek(), bugun) && (
+      <Kart href="#ayarlar" ad="Yedeğini al" ozet="Verin yalnız bu cihazda duruyor" />
+    );
+
+  if (bosMu(durum)) return <Karsilama {...p} />;
   if (isler.length === 0)
     return (
       <>
+        <OrnekUyarisi {...p} />
         {rutinBolumu}
+        {idmanKarti}
         <section class="kutu">
           <h2>{vaktiGelenRutinler.length > 0 ? 'Günlük programın' : 'Bugün için iş yok'}</h2>
           <p class="soluk">
@@ -179,21 +201,14 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
               Program ekle
             </a>
           </div>
-          {bosMu(durum) && (
-            <button
-              type="button"
-              class="dugme ikincil"
-              onClick={() => degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
-            >
-              Önce örnekle dene
-            </button>
-          )}
         </section>
+        {yedekKarti}
       </>
     );
 
   return (
     <>
+      <OrnekUyarisi {...p} />
       <section class="ilerleme" aria-label="Bugünün ilerlemesi">
         <p>
           <b>
@@ -276,6 +291,18 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
                   </span>
                   <Ok />
                 </a>
+                {x.tur === 'spor' && !bitti && (
+                  <button
+                    type="button"
+                    class="disarida"
+                    onClick={() => {
+                      idmanBaslat(idmanGunu(durum, bugun));
+                      location.hash = '#spor';
+                    }}
+                  >
+                    {spor.biten > 0 ? 'Devam et' : 'Başlat'}
+                  </button>
+                )}
                 {x.tur === 'ogun' && !bitti && (
                   <button
                     type="button"
@@ -293,7 +320,9 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           );
         })}
       </ol>
+      {idmanKarti}
       {rutinBolumu}
+      {yedekKarti}
       {disari && <DisaridaPencere p={p} o={disari} kapat={() => setDisari(null)} />}
     </>
   );

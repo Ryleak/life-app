@@ -154,7 +154,7 @@ export function MutfakYeri(
           <div class="bosluk">
             <div class="lamba" />
             {raf(yerde('buzdolabi'))}
-            <h3>{YERLER.sebzelik}</h3>
+            <h2>{YERLER.sebzelik}</h2>
             <div class="sebzelik">{raf(yerde('sebzelik'))}</div>
           </div>
         </div>

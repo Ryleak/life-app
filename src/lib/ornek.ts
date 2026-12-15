@@ -15,6 +15,7 @@ Plank 3x30 sn 30 sn dinlenme`;
 /** Uygulamayı boşken denemek isteyen için genel bir örnek. */
 export const ornekDurum = (bugun: string): Durum => ({
   ...bosDurum(),
+  ornek: true,
   stok: stogaEkle([], ayristir(MUTFAK, bugun)),
   program: {
     ogun: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((g) => [g, OGUN])),
@@ -25,5 +26,14 @@ export const ornekDurum = (bugun: string): Durum => ({
 
 export const bosMu = (d: Durum): boolean =>
   (d.stok ?? []).length === 0 &&
+  (d.rutinler ?? []).length === 0 &&
   !d.program?.takviye &&
   ![d.program?.ogun, d.program?.spor].some((x) => Object.values(x ?? {}).some(Boolean));
+
+/** Örnek temizlenince her şey silinir; kendi kaydı olana örnek hiç önerilmez. */
+export const ornekOnerilir = (d: Durum): boolean =>
+  bosMu(d) &&
+  [d.gunluk, d.olcumler, d.tahliller, d.doktorSorulari, d.tarifler, d.favoriler, d.diyet].every(
+    (x) => Object.keys(x ?? {}).length === 0,
+  ) &&
+  Object.values(d.sepet ?? {}).every((x) => Object.keys(Object(x)).length === 0);

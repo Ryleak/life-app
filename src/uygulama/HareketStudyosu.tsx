@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { hareketIdIleBul } from '../lib/hareketler';
-import { iletidekiHareket, studyoAdresi } from '../lib/studyo';
+import {
+  ICE_SIKISTIRMA,
+  iletidekiHareket,
+  sahneKimligi,
+  studyoAdresi,
+  yalnizStudyoda,
+} from '../lib/studyo';
 import YedekStudyo from './Studyo';
 
 const temaOku = (): 'acik' | 'koyu' => {
@@ -17,8 +23,9 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
   const cerceve = useRef<HTMLIFrameElement>(null);
   const [acilan, setAcilan] = useState<string | null>(null);
   const [yedek, setYedek] = useState(() => !navigator.onLine);
-  const [boy, setBoy] = useState(640);
-  const [src] = useState(() => studyoAdresi(hareketIdIleBul(ilkId).id, temaOku()));
+  // İçerik ölçülmeden alttaki kutu çizilmez; yoksa sonradan aşağı sıçrar.
+  const [boy, setBoy] = useState<number | null>(null);
+  const [src] = useState(() => studyoAdresi(sahneKimligi(ilkId), temaOku()));
   const hazir = acilan !== null;
 
   useEffect(() => {
@@ -46,13 +53,21 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
     return () => olc.disconnect();
   }, [hazir]);
 
+  if (yedek && yalnizStudyoda(ilkId))
+    return (
+      <p class="soluk" role="status">
+        Isınma ve soğuma gösterimi için internet gerekiyor. Bağlanınca sayfayı yeniden aç.
+      </p>
+    );
   if (yedek)
     return (
       <>
         <p class="soluk" role="status">
           Kas modelli stüdyoya ulaşılamadı, internet gerekiyor. Uygulamadaki sade gösterim açıldı.
+          {ilkId === ICE_SIKISTIRMA &&
+            ' Burada yalnız dışa açma var; sen dizlerini ters yönde, içe doğru sıkıştır.'}
         </p>
-        <YedekStudyo ilkId={ilkId || undefined} />
+        <YedekStudyo ilkId={ilkId.split('/')[0] || undefined} />
       </>
     );
   return (
@@ -67,9 +82,9 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
         class="studyo-cerceve"
         title="Hareket stüdyosu"
         src={src}
-        style={{ height: `${boy}px` }}
+        style={{ height: `${boy ?? 640}px` }}
       />
-      {acilan !== null && (
+      {boy !== null && acilan !== null && !yalnizStudyoda(acilan) && (
         <section class="kutu">
           <h2>Araştırma ne diyor?</h2>
           <p class="soluk">{hareketIdIleBul(acilan).bilim}</p>

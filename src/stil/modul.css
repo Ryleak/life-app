@@ -23,6 +23,7 @@
   box-shadow: var(--golge);
   overflow: hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .modul-satir {
@@ -118,7 +119,7 @@
   font-size: var(--y-xl);
   font-weight: 800;
   line-height: 1;
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-variant-numeric: tabular-nums;
 }
 
@@ -149,7 +150,7 @@
 
 .modul-onizleme .secili {
   background: var(--yuz);
-  color: var(--ana);
+  color: var(--ana-yazi);
   box-shadow: var(--golge);
 }
 
@@ -203,8 +204,11 @@
 .takvim-ust {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
+}
+
+.takvim-ust > .cip {
+  margin-left: auto;
 }
 
 .takvim-ay-btn {
@@ -231,15 +235,9 @@
   stroke-width: 2.2;
 }
 
-.takvim-hafta-bar {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 36px;
-  align-items: center;
-  gap: 4px;
-}
-
 .takvim-ok {
-  min-width: 36px;
+  flex: none;
+  min-width: 44px;
   min-height: 44px;
   border-radius: 12px;
   display: grid;
@@ -304,7 +302,6 @@
 
 .takvim-gun[aria-pressed='true'] small {
   color: var(--ana-ust);
-  opacity: 0.9;
 }
 
 .takvim-noktalar {
@@ -539,7 +536,7 @@
 }
 
 .rutin-tik.tamam {
-  color: var(--ana);
+  color: var(--ana-yazi);
 }
 
 .rutin-bag {
@@ -572,7 +569,7 @@
   color: var(--soluk);
 }
 
-.rutin-etiket {
+.rutin-bag > .rutin-etiket {
   flex: none;
   font-size: var(--y-xs);
   font-weight: 700;
@@ -591,12 +588,12 @@
 .rutin-etiket.bugun,
 .rutin-etiket.yaklasan {
   background: var(--yuz2);
-  color: var(--ana);
+  color: var(--ana-yazi);
 }
 
 .rutin-yaptim-kucuk {
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--yuz2);
   color: var(--yazi);
@@ -656,6 +653,7 @@
 }
 
 .rutin-sil-btn {
+  min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
@@ -679,4 +677,15 @@
   background: var(--yuz);
   color: var(--yazi);
   font-size: var(--y-l);
+}
+
+/* İlk açılış */
+.karsilama {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.karsilama img {
+  border-radius: 12px;
 }

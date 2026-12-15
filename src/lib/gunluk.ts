@@ -29,9 +29,22 @@ export const gunKaydiSemasi = z.looseObject({
   secim: z.record(z.string(), z.number()).optional(),
   /** Hareket → tamamlanan set sayısı. */
   setler: z.record(z.string(), z.number()).optional(),
+  /** Hareket → o günün en ağır seti; setKg'den önceki kayıtlarda tek ağırlık budur. */
   kg: z.record(z.string(), z.number()).optional(),
+  /** Hareket → her setin ağırlığı. */
+  setKg: z.record(z.string(), z.array(z.number().min(0))).optional(),
   /** Hareket → her setin tekrarı; bilinmeyen 0. */
   tekrar: z.record(z.string(), z.array(z.number().int().min(0))).optional(),
+  /** O günkü antrenmanın adı, süresi (sn) ve eksik setle de olsa bitirilip bitirilmediği. */
+  antrenman: z
+    .looseObject({
+      ad: z.string().optional(),
+      sn: z.number().min(0).optional(),
+      bitti: z.boolean().optional(),
+      /** Programın hangi günü yapıldı (0 pazar); yoksa tarihin kendi günü. */
+      gun: z.number().int().min(0).max(6).optional(),
+    })
+    .optional(),
   takviye: z.array(z.string()).optional(),
   /** Öğün → bugün pişirilecek tarif. */
   yemek: z.record(z.string(), z.string()).optional(),

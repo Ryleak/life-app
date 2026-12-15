@@ -65,19 +65,25 @@ function cal() {
   }
 }
 
+/** Dolan dinlenme bu kadar beklerse unutulmuş sayılır. */
+const UNUTULDU_MS = 15 * 60_000;
+
 /** Set arası dinlenme; alt çubuğun içinde durur, ekran değişse de saymayı sürdürür. */
 export default function DinlenmeSayaci({ bugun }: { bugun: string }) {
   const [{ bitis }, yaz] = useKronometre(bugun);
   const [, ciz] = useState(0);
   useEffect(() => {
     if (bitis === null) return;
+    let caldi = false;
     const say = () => {
       const ms = bitis - Date.now();
       ciz((n) => n + 1);
-      if (ms > 0) return;
+      // Süre dolunca çubuk kapanmaz, fazlasını sayar; sete ne zaman geçileceği kullanıcınındır.
+      if (ms < -UNUTULDU_MS) yaz((k) => (k.bitis === bitis ? { ...k, bitis: null } : k));
+      if (ms > 0 || caldi) return;
+      caldi = true;
       // Süre uygulama kapalıyken dolduysa geç gelen ses çalınmaz.
       if (ms > -3000) cal();
-      yaz((k) => (k.bitis === bitis ? { ...k, bitis: null } : k));
     };
     say();
     const z = setInterval(say, 250);
@@ -111,18 +117,24 @@ export default function DinlenmeSayaci({ bugun }: { bugun: string }) {
   }, [acik]);
 
   if (bitis === null) return null;
-  const sn = Math.max(0, Math.ceil((bitis - Date.now()) / 1000));
+  const kalan = Math.ceil((bitis - Date.now()) / 1000);
+  const doldu = kalan <= 0;
+  const sn = Math.abs(kalan);
   return (
     <div class="sayac" role="timer">
-      <span>Dinlen</span>
+      <span>{doldu ? 'Doldu' : 'Dinlen'}</span>
       <b>
+        {doldu && '+'}
         {Math.floor(sn / 60)}:{String(sn % 60).padStart(2, '0')}
       </b>
-      <button type="button" onClick={() => yaz((k) => ({ ...k, bitis: bitis + 15_000 }))}>
+      <button
+        type="button"
+        onClick={() => yaz((k) => ({ ...k, bitis: Math.max(bitis, Date.now()) + 15_000 }))}
+      >
         +15 sn
       </button>
       <button type="button" onClick={() => yaz((k) => ({ ...k, bitis: null }))}>
-        Geç
+        {doldu ? 'Tamam' : 'Geç'}
       </button>
     </div>
   );

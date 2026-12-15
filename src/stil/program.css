@@ -173,6 +173,145 @@ a.spor-ust {
   border-color: var(--ana);
   color: var(--ana-ust);
 }
+/* Ağırlıklı harekette her setin ağırlığı ve tekrarı düğmesinde yazar. */
+.setler.agirlikli {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+.agirlikli .set {
+  width: auto;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  line-height: 1.15;
+}
+.agirlikli .set small {
+  font-size: var(--y-s);
+  font-weight: 600;
+}
+.set.sirada {
+  border-color: var(--ana);
+}
+.set.secili {
+  outline: 2px solid var(--yazi);
+  outline-offset: 2px;
+}
+.set-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.set-bas button {
+  min-height: 44px;
+  color: var(--soluk);
+  font-size: var(--y-s);
+  text-decoration: underline;
+}
+.spor-ust .soluk {
+  color: var(--sahne-soluk);
+}
+.spor-ust.tek {
+  grid-template-columns: 1fr;
+  padding: 14px 16px;
+}
+.hareket-serit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ikili .tam-en {
+  grid-column: 1 / -1;
+}
+/* Hareket adı çoğunlukla İngilizcedir; Türkçe büyük harf kuralı onu bozar. */
+.dugme.sonraki {
+  text-transform: none;
+}
+.idman-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+.idman-satir:last-child {
+  border-bottom: 0;
+}
+.idman-satir b,
+.idman-satir small {
+  display: block;
+}
+.idman-satir .dugme {
+  flex: none;
+  width: auto;
+}
+.gun-tasi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  background: var(--yuz);
+  text-align: left;
+}
+.spor-basla {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+}
+.spor-basla p {
+  color: var(--sahne-soluk);
+  font-size: var(--y-s);
+  text-align: center;
+}
+.onceki a {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.onceki a span {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gecmis-set {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+.gecmis-set li {
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--yuz2);
+}
+.gecmis-set small {
+  display: block;
+  color: var(--soluk);
+  font-size: var(--y-xs);
+}
+.gecmis-gun {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+.olcum-ac {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: inherit;
+}
 .kg {
   display: flex;
   align-items: center;
@@ -243,6 +382,11 @@ a.spor-ust {
   font-weight: 800;
   appearance: textfield;
 }
+/* Masaüstünde yer tutan artır/azalt okları sayıyı sola kaydırıyordu. */
+.kg input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
 .sayac {
   background: var(--sahne);
   color: #fff;
@@ -252,6 +396,10 @@ a.spor-ust {
   align-items: center;
   padding: 4px 10px 4px 18px;
   font-weight: 600;
+}
+.sayac span,
+.sayac button {
+  white-space: nowrap;
 }
 .sayac b {
   font-family: var(--font-baslik);
@@ -430,7 +578,7 @@ a.spor-ust {
   font-family: var(--font-baslik);
   font-size: var(--y-xl);
   font-weight: 800;
-  color: var(--ana);
+  color: var(--ana-yazi);
   line-height: 1.05;
 }
 details summary {
@@ -478,6 +626,11 @@ details a {
 }
 .bunu-yap .cipler {
   justify-content: center;
+}
+/* Koyu sahnedeki çip, sayfadaki açık zemini almaz; yoksa beyaz üstüne beyaz yazar. */
+.ogun-sahne .cip:not([aria-pressed='true']) {
+  background: #ffffff1f;
+  color: #fff;
 }
 .bunu-yap {
   gap: 8px;
@@ -531,7 +684,7 @@ details a {
   box-shadow: var(--golge);
 }
 .hafta [aria-pressed='true'] small {
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-weight: 600;
 }
 .hareket {
@@ -730,7 +883,7 @@ details a {
   font-family: var(--font-baslik);
   font-size: var(--y-xl);
   font-weight: 800;
-  color: var(--ana);
+  color: var(--ana-yazi);
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -745,7 +898,7 @@ details a {
   border: 1.5px solid var(--ana);
 }
 .takip-kutu.su span {
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-weight: 700;
 }
 .takip-kutu.su.tamam {
@@ -1062,6 +1215,7 @@ details a {
 /* Spor: canlı süre, hareket tik rozeti ve alt bitirme şeridi. */
 .spor-sure {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 6px;
@@ -1075,7 +1229,7 @@ details a {
   line-height: 1;
 }
 .spor-sure button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
@@ -1210,7 +1364,7 @@ details a {
   display: flex;
   align-items: baseline;
   gap: 4px;
-  color: var(--ana);
+  color: var(--ana-yazi);
 }
 .olcu-deger b {
   font-family: var(--font-baslik);

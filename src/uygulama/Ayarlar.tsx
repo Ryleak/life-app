@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks';
-import { disaAktar, iceAktar } from '../lib/depo';
+import { bosDurum, disaAktar, iceAktar } from '../lib/depo';
+import { gistAyariOku } from '../lib/gist';
+import { sifirla } from '../lib/kronometre';
 
 import { bardak, suHedefi, suYaz } from '../lib/takip';
 import { sktTakvimi } from '../lib/takvim';
@@ -11,6 +13,9 @@ import type { EkranOzellik } from './ortak';
 import { ProgramYapistir } from './ProgramDuzenle';
 import Hatirlaticilar from './Hatirlaticilar';
 import { indir } from './indir';
+import { useOnay } from './Onay';
+import { ayarKaydet, bulut } from './otoKayit';
+import { useKronometre } from './Sayac';
 
 type Tema = 'acik' | 'koyu';
 
@@ -37,6 +42,8 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
   const [istemem, setIstemem] = useState(false);
   const { durum, bugun, degistir } = p;
   const takvim = sktTakvimi(durum.stok ?? [], bugun);
+  const [sor, onay] = useOnay();
+  const [, saatYaz] = useKronometre(bugun);
   const [yapistir, setYapistir] = useState(false);
   const [tema, setTema] = useState(document.documentElement.dataset['tema'] as Tema);
   const [mesaj, setMesaj] = useState<{ metin: string; hata: boolean } | null>(null);
@@ -55,7 +62,13 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
     if (!dosya) return;
     try {
       const yeni = iceAktar(await dosya.text());
-      if (confirm('Bu cihazdaki veriler yedektekiyle değiştirilecek. Devam edilsin mi?')) {
+      if (
+        await sor(
+          'Yedekten yüklensin mi?',
+          'Bu cihazdaki veriler yedektekiyle değiştirilecek.',
+          'Yükle',
+        )
+      ) {
         if (degistir(yeni)) setMesaj({ metin: 'Yedek geri yüklendi.', hata: false });
       }
     } catch (e) {
@@ -64,8 +77,29 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
     girdi.value = '';
   }
 
+  async function hepsiniSil() {
+    const bagli = gistAyariOku(localStorage) !== null;
+    const tamam = await sor(
+      'Bütün veriler silinsin mi?',
+      `Programın, mutfağın, kayıtların, ölçülerin ve tahlillerin bu cihazdan silinir. Saklamak istersen önce yedek al.${
+        bagli ? ' Buluttaki kayıt kalır, bağlantısı kesilir.' : ''
+      }`,
+      'Sil',
+    );
+    if (!tamam) return;
+    // Boş veri buluttaki kaydın üzerine yazılmasın; süren kayıt bitmeden bağlantı kesilmez.
+    if (bagli) {
+      await bulut.simdiGonder();
+      ayarKaydet(null);
+      bulut.sifirla();
+    }
+    saatYaz(() => sifirla(bugun));
+    if (degistir(bosDurum(), 'Bütün veriler silindi.')) location.hash = '#bugun';
+  }
+
   return (
     <>
+      {onay}
       <section class="kutu">
         <h2>Program</h2>
         <p class="soluk">Öğün, antrenman ve takviyeni tek seferde yapıştır.</p>
@@ -101,7 +135,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
             type="button"
             class="dugme"
             onClick={() =>
-              void yedekVer(disaAktar(durum), `edendia-yedek-${bugun}.json`).then((t) => {
+              void yedekVer(disaAktar(durum), `mivida-yedek-${bugun}.json`).then((t) => {
                 if (!t) return;
                 yedekAlindi(bugun);
                 setMesaj({ metin: 'Yedek hazırlandı.', hata: false });
@@ -153,12 +187,19 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
           type="button"
           class="dugme ikincil"
           disabled={!takvim}
-          onClick={() => takvim && indir(takvim, 'life-app-skt.ics', 'text/calendar')}
+          onClick={() => takvim && indir(takvim, 'mivida-son-kullanma.ics', 'text/calendar')}
         >
           Takvime ekle
         </button>
       </section>
       <Hatirlaticilar {...p} />
+      <section class="kutu">
+        <h2>Verileri sil</h2>
+        <p class="soluk">Baştan başlamak ya da bu cihazı bırakmak için.</p>
+        <button type="button" class="dugme ikincil" onClick={() => void hepsiniSil()}>
+          Bütün verileri sil
+        </button>
+      </section>
     </>
   );
 }

@@ -13,6 +13,7 @@ import {
   modulDegistir,
   type ModulKimligi,
 } from '../lib/modul';
+import { idmanGunu } from '../lib/antrenman';
 import { haftaninGunu, sporOku, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/rutin';
 import { takvimOlaylari } from '../lib/takvimGorunum';
@@ -65,7 +66,9 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return `${rutinler.length} rutin güncel`;
       case 'mutfak':
         if (stok.length === 0) return 'Dolaplar boş';
-        return sktYakin > 0 ? `${stok.length} ürün · ${sktYakin} SKT yakın` : `${stok.length} ürün`;
+        return sktYakin > 0
+          ? `${stok.length} ürün · ${sktYakin} tarihi yakın`
+          : `${stok.length} ürün`;
       case 'alisveris':
         return sepetSayisi > 0 ? `${sepetSayisi} eksik ürün` : 'Liste boş';
       case 'tarifler':
@@ -74,13 +77,15 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return ogunSayisi > 0 ? `Bugün ${ogunSayisi} öğün` : 'Öğün planı ekle';
       case 'spor': {
         if (Object.keys(durum.program?.spor ?? {}).length === 0) return 'Program ekle';
-        const a = sporOku(durum.program?.spor?.[haftaninGunu(bugun)] ?? '');
+        const a = sporOku(durum.program?.spor?.[idmanGunu(durum, bugun)] ?? '');
         return a.hareketler.length > 0 ? `Bugün: ${a.ad || 'Antrenman'}` : 'Bugün dinlenme';
       }
       case 'takviye':
         return takviyeSayisi > 0 ? `${takviyeSayisi} zaman · kutu stoğu` : 'Takviye ekle';
       case 'gelisim':
-        return sonKilo !== undefined ? `Son kayıt: ${sonKilo} kg` : 'Ölçü ve su geçmişi';
+        return sonKilo !== undefined
+          ? `Son kayıt: ${sonKilo.toLocaleString('tr-TR')} kg`
+          : 'Ölçü ve su geçmişi';
       case 'diyet':
         return durum.diyet ? 'Hedef ve makro hesabı' : 'İsteğe bağlı hedef ayarla';
       case 'tahliller': {
@@ -106,7 +111,7 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
           <strong>{bugunOlay}</strong>
         </a>
         <a class="modul-ozet-kutu" href="#mutfak">
-          <span>SKT yakın</span>
+          <span>Tarihi yakın</span>
           <strong>{sktYakin}</strong>
         </a>
       </section>

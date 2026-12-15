@@ -3,8 +3,8 @@ import { yol } from '../lib/yol';
 export const GET = () =>
   new Response(
     JSON.stringify({
-      name: 'Edendia',
-      short_name: 'Edendia',
+      name: 'Mivida',
+      short_name: 'Mivida',
       description: 'Mutfak, öğün, alışveriş, spor ve takviye takibi',
       lang: 'tr',
       start_url: yol(),
@@ -12,12 +12,17 @@ export const GET = () =>
       display: 'standalone',
       background_color: '#fafafa',
       theme_color: '#fafafa',
-      icons: [192, 512].map((n) => ({
-        src: yol(`ikon-${n}.png`),
-        sizes: `${n}x${n}`,
-        type: 'image/png',
-        purpose: 'any maskable',
-      })),
+      icons: [
+        { src: yol('ikon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: yol('ikon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any' },
+        // Android daire ya da damla biçiminde keser; çizim güvenli alanda kalır.
+        {
+          src: yol('ikon-maske-512.png'),
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
+        },
+      ],
     }),
     { headers: { 'Content-Type': 'application/manifest+json' } },
   );
