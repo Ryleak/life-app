@@ -1,5 +1,6 @@
 import { BILGI_KONULARI, KAYNAKLAR, bilgiKonusu, kaynakBul } from '../lib/bilgi';
 import { adresYap } from '../lib/adres';
+import { REHBER_KIMLIKLERI } from '../lib/besinRehberi';
 import Kart from './Kart';
 
 /** Konu listesi; her konu kendi sayfasında açılır. */
@@ -11,6 +12,11 @@ export default function Bilgi() {
         ve tedavi yerine geçmez.
       </p>
       <div class="kart-liste">
+        <Kart
+          href="#besinler"
+          ad="Besin rehberi"
+          ozet={`${REHBER_KIMLIKLERI.length} besin: kalori, protein, karbonhidrat, yağ ve ne zaman yenir`}
+        />
         {BILGI_KONULARI.map((k) => (
           <Kart key={k.id} href={adresYap('bilgi-konu', k.id)} ad={k.ad} ozet={k.ozet} />
         ))}

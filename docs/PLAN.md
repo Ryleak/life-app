@@ -70,5 +70,10 @@
 - [x] Doktora sorulacaklar: aralık dışı sonuçtan önerilen soru, cevap ve işaretleme
 - [x] Bilgi rehberi: antrenman, hareket seçimi, kardiyo, rekompozisyon, beslenme, uyku, nefes, takviye, tahlil hazırlığı ve kaynaklar
 
+## Faz 11: Besin rehberi
+- [x] Katalogdaki yenebilir her ürün için kalori ve makro, porsiyon değeri, spordaki yeri, zamanı ve hedefe uygunluğu
+- [x] Arama, türe göre süzme, protein yoğunluğu, karbonhidrat, lif ve kaloriye göre sıralama
+- [x] Bilgi konuları: yağ yakmak, kas kazanmak, kilo almak, ne zaman ne yenir ve kaynakları
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

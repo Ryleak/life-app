@@ -164,9 +164,9 @@ const deger = (id: string, ozel: OzelBesin): readonly number[] | undefined =>
 
 /** Paketten yazılmışsa o, değilse tablodaki değer. */
 export function urunBesini(id: string, ozel: OzelBesin = {}) {
-  const [protein = 0, karb = 0, yag = 0] = deger(id, ozel) ?? [];
+  const [protein = 0, karb = 0, yag = 0, lif = 0] = deger(id, ozel) ?? [];
   const yazildi = Object.hasOwn(ozel, id);
-  return { protein, karb, yag, yazildi, yaklasik: !yazildi && BESIN[id]?.[4].startsWith('~') };
+  return { protein, karb, yag, lif, yazildi, yaklasik: !yazildi && BESIN[id]?.[4].startsWith('~') };
 }
 
 /** Çiğ ve kuru tartıya göre değer; enerji AB etiket kuralıyla (lif 2 kcal) bulunur. */
