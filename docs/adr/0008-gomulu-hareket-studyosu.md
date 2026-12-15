@@ -14,6 +14,7 @@ Ayrı repodaki form-studyo, 24 hareketi ayrı ayrı boyanan kaslarla ve tempo fa
 - Stüdyo açtığı hareketin kimliğini `postMessage` ile bildirir. İleti yalnız aynı kaynaktan, o çerçeveden ve bilinen 24 kimlikten biriyse kabul edilir.
 - Kullanıcı verisi stüdyoya gönderilmez.
 - Stüdyo 15 saniyede açılmazsa ya da internet yoksa ADR-0007'deki gösterim açılır; o çevrimdışı çalışır.
+- `hip_abduction/ice` aynı sahnenin içe sıkıştırma yönüdür; adında yalnız adduction geçen hareket bununla açılır. Bildirilen kimlik iki yönde de `hip_abduction`'dır.
 
 ## Sonuçlar
 

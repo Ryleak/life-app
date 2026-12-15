@@ -11,7 +11,7 @@ import {
 import type { Durum } from '../lib/depo';
 import { gunKaydi, gunYaz } from '../lib/gunluk';
 import { HAZIR_SPOR_SABLONLARI } from '../lib/hareketler';
-import { animasyonluHareket } from '../lib/studyo';
+import { animasyonKimligi } from '../lib/studyo';
 import { baslat, duraklat, gecenSaniye } from '../lib/kronometre';
 import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/program';
 import { oncekiKayit } from '../lib/takip';
@@ -237,13 +237,13 @@ export default function Spor(p: EkranOzellik) {
                   {sira + 1}. hareket{h.adlar.length > 1 && ', süperset'}
                 </p>
                 {h.adlar.map((x) => {
-                  const eslesen = animasyonluHareket(x.ad);
+                  const sahne = animasyonKimligi(x.ad);
                   return (
                     <div key={x.ad}>
                       <h2>{x.ad}</h2>
                       {x.hedef && h.adlar.length > 1 && <p class="soluk">{x.hedef}</p>}
-                      {eslesen && (
-                        <a class="hareket-studyo-link" href={adresYap('studyo', eslesen.id)}>
+                      {sahne && (
+                        <a class="hareket-studyo-link" href={adresYap('studyo', sahne)}>
                           Nasıl yapılır? İzle →
                         </a>
                       )}

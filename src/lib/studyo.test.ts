@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { animasyonluHareket, iletidekiHareket, studyoAdresi } from './studyo';
+import { animasyonKimligi, iletidekiHareket, sahneKimligi, studyoAdresi } from './studyo';
 
 describe('hareket stüdyosu', () => {
   it('adres hareketi ve temayı taşır', () => {
@@ -14,9 +14,16 @@ describe('hareket stüdyosu', () => {
     expect(iletidekiHareket(null)).toBeNull();
   });
 
-  it('içe sıkıştırmaya dışa açma animasyonu vermez', () => {
-    expect(animasyonluHareket('Hip Adduction Machine')).toBeNull();
-    expect(animasyonluHareket('Hip Abduction Machine')?.id).toBe('hip_abduction');
-    expect(animasyonluHareket('Romanian Deadlift')?.id).toBe('rdl');
+  it('içe sıkıştırma kendi yönüyle, ikisi birlikteyse dışa açmayla açılır', () => {
+    expect(animasyonKimligi('Hip Adduction Machine')).toBe('hip_abduction/ice');
+    expect(animasyonKimligi('Hip Abduction Machine')).toBe('hip_abduction');
+    expect(animasyonKimligi('Hip Abduction / Adduction')).toBe('hip_abduction');
+    expect(animasyonKimligi('Romanian Deadlift')).toBe('rdl');
+  });
+
+  it('adresteki kimlik bilinen bir sahneye iner', () => {
+    expect(sahneKimligi('hip_abduction/ice')).toBe('hip_abduction/ice');
+    expect(sahneKimligi('rdl')).toBe('rdl');
+    expect(sahneKimligi('rdl/ice')).toBe(sahneKimligi(''));
   });
 });

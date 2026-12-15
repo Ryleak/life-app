@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { hareketIdIleBul } from '../lib/hareketler';
-import { iletidekiHareket, studyoAdresi } from '../lib/studyo';
+import { ICE_SIKISTIRMA, iletidekiHareket, sahneKimligi, studyoAdresi } from '../lib/studyo';
 import YedekStudyo from './Studyo';
 
 const temaOku = (): 'acik' | 'koyu' => {
@@ -18,7 +18,7 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
   const [acilan, setAcilan] = useState<string | null>(null);
   const [yedek, setYedek] = useState(() => !navigator.onLine);
   const [boy, setBoy] = useState(640);
-  const [src] = useState(() => studyoAdresi(hareketIdIleBul(ilkId).id, temaOku()));
+  const [src] = useState(() => studyoAdresi(sahneKimligi(ilkId), temaOku()));
   const hazir = acilan !== null;
 
   useEffect(() => {
@@ -51,8 +51,10 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
       <>
         <p class="soluk" role="status">
           Kas modelli stüdyoya ulaşılamadı, internet gerekiyor. Uygulamadaki sade gösterim açıldı.
+          {ilkId === ICE_SIKISTIRMA &&
+            ' Burada yalnız dışa açma var; sen dizlerini ters yönde, içe doğru sıkıştır.'}
         </p>
-        <YedekStudyo ilkId={ilkId || undefined} />
+        <YedekStudyo ilkId={ilkId.split('/')[0] || undefined} />
       </>
     );
   return (

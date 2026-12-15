@@ -1,4 +1,4 @@
-import { hareketBul, HAREKETLER_3D, type Hareket3D } from './hareketler';
+import { hareketBul, hareketIdIleBul, HAREKETLER_3D } from './hareketler';
 import { duzle } from './katalog';
 
 /** Aynı alan adında yayımlanan ayrı uygulama; sözleşme form-studyo ADR-0006'dadır. */
@@ -13,12 +13,16 @@ export function iletidekiHareket(veri: unknown): string | null {
   return HAREKETLER_3D.find((h) => h.id === id)?.id ?? null;
 }
 
-/**
- * Programdaki hareketin animasyonu. Abduction sahnesi yalnız dışa açmayı gösterir;
- * içe sıkıştırmada (adduction) ters hareketi öğretmesin diye verilmez.
- */
-export function animasyonluHareket(ad: string): Hareket3D | null {
+/** Aynı sahnenin içe sıkıştırma yönü (form-studyo ADR-0007). */
+export const ICE_SIKISTIRMA = 'hip_abduction/ice';
+
+/** Adresten gelen kimliği bilinen bir sahneye indirger; tanınmayan ilk harekete düşer. */
+export const sahneKimligi = (id: string): string =>
+  id === ICE_SIKISTIRMA ? id : hareketIdIleBul(id).id;
+
+/** Programdaki hareketin sahnesi; yalnız adduction yazıyorsa içe sıkıştırma yönü açılır. */
+export function animasyonKimligi(ad: string): string | null {
   const d = duzle(ad);
-  if (/\badduction\b/.test(d) && !/\babduction\b/.test(d)) return null;
-  return hareketBul(ad);
+  if (/\badduction\b/.test(d) && !/\babduction\b/.test(d)) return ICE_SIKISTIRMA;
+  return hareketBul(ad)?.id ?? null;
 }
