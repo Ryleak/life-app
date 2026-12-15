@@ -9,5 +9,6 @@
 | [0005](0005-sifreli-gist.md) | Cihazlar arası yedek şifreli Gist ile (yerini 0006 aldı) |
 | [0006](0006-otomatik-gist.md) | Bulut yedeği otomatik ve parolasız |
 | [0007](0007-uc-boyutlu-hareket-studyo.md) | Üç boyutlu hareket formu ve nefes stüdyosu (Three.js) |
+| [0008](0008-gomulu-hareket-studyosu.md) | Kas modelli hareket stüdyosu çerçevede açılır |
 
 Yeni ADR: yığın, veri yeri ya da CLAUDE.md §3 maddelerinden biri değişeceğinde.

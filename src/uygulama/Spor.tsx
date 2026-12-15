@@ -10,7 +10,8 @@ import {
 } from '../lib/antrenman';
 import type { Durum } from '../lib/depo';
 import { gunKaydi, gunYaz } from '../lib/gunluk';
-import { HAZIR_SPOR_SABLONLARI, hareketBul } from '../lib/hareketler';
+import { HAZIR_SPOR_SABLONLARI } from '../lib/hareketler';
+import { animasyonluHareket } from '../lib/studyo';
 import { baslat, duraklat, gecenSaniye } from '../lib/kronometre';
 import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/program';
 import { oncekiKayit } from '../lib/takip';
@@ -236,14 +237,14 @@ export default function Spor(p: EkranOzellik) {
                   {sira + 1}. hareket{h.adlar.length > 1 && ', süperset'}
                 </p>
                 {h.adlar.map((x) => {
-                  const eslesen = hareketBul(x.ad);
+                  const eslesen = animasyonluHareket(x.ad);
                   return (
                     <div key={x.ad}>
                       <h2>{x.ad}</h2>
                       {x.hedef && h.adlar.length > 1 && <p class="soluk">{x.hedef}</p>}
                       {eslesen && (
                         <a class="hareket-studyo-link" href={adresYap('studyo', eslesen.id)}>
-                          3D Form &amp; Nefes →
+                          Nasıl yapılır? İzle →
                         </a>
                       )}
                     </div>
@@ -347,7 +348,7 @@ export default function Spor(p: EkranOzellik) {
           </button>
         </div>
       )}
-      <Kart href="#studyo" ad="3D Hareket Stüdyosu" ozet="24 hareket · 360° form, tempo ve nefes" />
+      <Kart href="#studyo" ad="Hareket stüdyosu" ozet="24 hareket: kas, form, tempo ve nefes" />
       <Kart
         href="#nefes"
         ad="Nefes & Diyafram"
