@@ -16,6 +16,7 @@ export interface OtoBulutBagimlilik {
   ayarOku: () => GistAyari | null;
   ayarYaz: (a: GistAyari) => void;
   yaz: (a: GistAyari, icerik: string, zorla: boolean) => Promise<GistAyari>;
+  yeniMi: (a: GistAyari) => Promise<boolean>;
   simdi: () => number;
   zamanla: (f: () => void, ms: number) => unknown;
   iptal: (t: unknown) => void;
@@ -75,6 +76,21 @@ export function otoBulut(b: OtoBulutBagimlilik) {
       if (zamanlayici !== null) b.iptal(zamanlayici);
       zamanlayici = b.zamanla(() => void gonder(), BEKLEME_MS);
       if (hal.tur !== 'kaydediyor') ayarla({ tur: 'bekliyor' });
+    },
+    /** Uygulama açılınca bakar: başka cihazın kaydı varsa kullanıcıya sorulur. */
+    async denetle() {
+      const ayar = b.ayarOku();
+      if (!ayar || hal.tur !== 'tamam') return;
+      let yeni: boolean;
+      try {
+        yeni = await b.yeniMi(ayar);
+      } catch {
+        // İnternet yoksa sessiz kalınır; kayıt sırasında yeniden bakılır.
+        return;
+      }
+      // Bakarken bu cihaz kayıt yaptıysa sonuç eskidir.
+      const { tur } = hal as BulutHali;
+      if (yeni && tur === 'tamam' && b.ayarOku()?.surum === ayar.surum) ayarla({ tur: 'cakisma' });
     },
     /** Uygulamadan çıkarken ya da "Şimdi kaydet" ile hemen gönderir. */
     simdiGonder: (icerik?: string, zorla = false) => {

@@ -44,4 +44,33 @@ describe('bugununIsleri', () => {
   it('boş programda boş liste verir', () => {
     expect(bugununIsleri([], [], false)).toEqual([]);
   });
+
+  it('yazılı saatlere göre dizer; idman takviyesi yalnız antrenman günü çıkar', () => {
+    const ogunler = ogunOku('Öğün 1: yumurta\nÖğün 2: tavuk\nÖğün 3: balık\nÖğün 4: muz');
+    const takviye = takviyeOku(
+      'Öğün 1 (08:30): D3\nÖğün 3 (18:00): Kreatin\nÖğün 4 (22:50, idman günü): Whey\nYatmadan önce (23:30): Magnezyum',
+    );
+    const l = bugununIsleri(ogunler, takviye, true);
+    expect(l.map((x) => [x.anahtar, x.saat])).toEqual([
+      ['ogun:Öğün 1', '08:30'],
+      ['takviye:Öğün 1', '08:30'],
+      ['ogun:Öğün 2', undefined],
+      ['ogun:Öğün 3', '18:00'],
+      ['takviye:Öğün 3', '18:00'],
+      ['spor', undefined],
+      ['ogun:Öğün 4', '22:50'],
+      ['takviye:Öğün 4', '22:50'],
+      ['takviye:Yatmadan önce', '23:30'],
+    ]);
+    const dinlenme = bugununIsleri(ogunler, takviye, false).map((x) => x.anahtar);
+    expect(dinlenme).not.toContain('takviye:Öğün 4');
+    expect(dinlenme).not.toContain('spor');
+    const secilen = bugununIsleri(ogunler, takviye, true, { spor: '07:00' });
+    expect(secilen[0]).toMatchObject({ anahtar: 'spor', saat: '07:00' });
+  });
+
+  it('saatsiz "Öğün 2" takviyesi o öğünün hemen ardından gelir', () => {
+    const l = bugununIsleri(ogunOku('Öğün 1: a\nÖğün 2: b'), takviyeOku('Öğün 2: Çinko'), false);
+    expect(l.map((x) => x.anahtar)).toEqual(['ogun:Öğün 1', 'ogun:Öğün 2', 'takviye:Öğün 2']);
+  });
 });

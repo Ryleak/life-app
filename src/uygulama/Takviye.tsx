@@ -3,7 +3,9 @@ import { gunKaydi, takviyeIsaretle } from '../lib/gunluk';
 import { elleDegistir, sepetAnahtari } from '../lib/alisveris';
 import { duzle } from '../lib/katalog';
 import {
+  gununTakviyesi,
   haftaninGunu,
+  idmanGunuMu,
   takviyeAdi,
   takviyeDozu,
   takviyeOku,
@@ -109,6 +111,8 @@ export default function Takviye(p: EkranOzellik) {
   const [duzenle, setDuzenle] = useState(false);
   const [secili, setSecili] = useState<string | null>(null);
   const zamanlar = takviyeOku(durum.program?.takviye ?? '');
+  const idman = idmanGunuMu(durum.program, haftaninGunu(p.bugun));
+  const bugunku = gununTakviyesi(zamanlar, idman);
   const raf = takviyeRafi(durum);
   const acik = secili === null ? undefined : raf.get(secili);
 
@@ -116,9 +120,14 @@ export default function Takviye(p: EkranOzellik) {
     <>
       {zamanlar.length > 0 ? (
         <div class="hapkutu">
-          {zamanlar.map((z) => (
+          {bugunku.map((z) => (
             <HapGozu key={z.ad} z={z} p={p} />
           ))}
+          {bugunku.length < zamanlar.length && (
+            <p class="hapkutu-not">
+              {idman ? 'Dinlenme' : 'İdman'} gününde alınanlar bugün gösterilmiyor.
+            </p>
+          )}
         </div>
       ) : (
         <section class="kutu">

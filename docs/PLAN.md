@@ -75,5 +75,13 @@
 - [x] Arama, türe göre süzme, protein yoğunluğu, karbonhidrat, lif ve kaloriye göre sıralama
 - [x] Bilgi konuları: yağ yakmak, kas kazanmak, kilo almak, ne zaman ne yenir ve kaynakları
 
+## Faz 12: Antrenman kaydı ve günün sırası
+- [x] Her setin tekrarı; görünen ağırlık sete dokununca kaydolur, üst sınır dolunca ağırlık artırma önerisi
+- [x] Antrenman süresi ve dinlenme sayacı ekran değişince sürer; dinlenme bitince ses
+- [x] Programda yazılan saatlere göre sıra; yalnız idman günü alınan takviye, hatırlatıcılarda antrenman saati
+- [x] Hareket adında en uzun eşleşme (Bulgarian split squat, incline dumbbell curl)
+- [x] Buluttaki daha yeni kayıt açılışta denetlenir ve Bugün'ün başında sorulur
+- [ ] Hareket stüdyosu bağlantısı: 24 hareketin animasyonu bitince
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

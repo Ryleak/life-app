@@ -1,4 +1,6 @@
 import { bulut, bulutaBildir } from './otoKayit';
+import { BulutUyarisi } from './Bulut';
+import DinlenmeSayaci from './Sayac';
 import { useEffect, useState } from 'preact/hooks';
 import { yenebilir } from '../lib/istemem';
 import { adresCoz, adresYap } from '../lib/adres';
@@ -170,11 +172,19 @@ export default function Uygulama() {
         // İnternet yoksa açık sürümle devam edilir.
       }
     };
+    let sonBulut = 0;
+    const bulutBak = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - sonBulut < 60_000) return;
+      sonBulut = Date.now();
+      void bulut.denetle();
+    };
+    bulutBak();
     const gunTazele = () => setBugun(bugunIso());
     // Kullanırken yenilenmez; yalnız uygulamaya geri dönülünce.
     const donus = () => {
       gunTazele();
       void surumBak();
+      bulutBak();
     };
     // Uygulamadan çıkarken bekleyen bulut kaydı hemen gönderilir.
     const cikis = () => {
@@ -337,6 +347,7 @@ export default function Uygulama() {
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
+        {ekran === 'bugun' && <BulutUyarisi {...ortak} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} detay={detay} />}
         {ekran === 'spor' && <Spor {...ortak} />}
@@ -387,7 +398,7 @@ export default function Uygulama() {
             </p>
           )}
         </div>
-        <div id="alt-sayac" />
+        <DinlenmeSayaci bugun={bugun} />
         <nav class="menu" aria-label="Ana menü">
           {altCubuk.map((k) => {
             const oge = k === 'bugun' || k === 'menu' ? SABIT_EKRANLAR[k] : modulBilgisi(k);

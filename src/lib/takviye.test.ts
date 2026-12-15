@@ -86,4 +86,16 @@ describe('takviye', () => {
     expect(takviyeRafi(d).get('kreatin')).toMatchObject({ birim: 'g', alim: 5, gun: 60 });
     expect(takviyeIsaretle(d, BUGUN, 'Sabah', ['Kreatin']).takviyeStok).toEqual({ kreatin: 295 });
   });
+
+  it('yalnız idman günü alınan, haftadaki idman sayısına göre biter', () => {
+    const d = {
+      ...bosDurum(),
+      program: {
+        spor: { '1': 'Squat 3x10', '4': 'Squat 3x10' },
+        takviye: 'Gece (idman günü): Whey 40 g',
+      },
+      takviyeStok: { whey: 400 },
+    };
+    expect(takviyeRafi(d).get('whey')?.gun).toBe(35);
+  });
 });

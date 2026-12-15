@@ -1,5 +1,5 @@
 import { disaAktar, type Durum } from '../lib/depo';
-import { bulutaYaz, GIST_ANAHTARI, gistAyariOku, type GistAyari } from '../lib/gist';
+import { bulutaYaz, bulutYeniMi, GIST_ANAHTARI, gistAyariOku, type GistAyari } from '../lib/gist';
 import { otoBulut } from '../lib/otoBulut';
 import { yedekAlindi } from '../lib/yedekHatirlat';
 import { bugunIso } from '../lib/tarih';
@@ -17,6 +17,7 @@ export const bulut = otoBulut({
     yedekAlindi(bugunIso());
   },
   yaz: (a, icerik, zorla) => bulutaYaz(a, icerik, zorla),
+  yeniMi: (a) => bulutYeniMi(a),
   simdi: () => Date.now(),
   zamanla: (f, ms) => setTimeout(f, ms),
   iptal: (t) => clearTimeout(t as ReturnType<typeof setTimeout>),

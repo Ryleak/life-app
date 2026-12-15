@@ -106,12 +106,12 @@ export function gunlukMakroHedefi(d: Durum): Makro | null {
   return h?.makro ?? null;
 }
 
-/** Bu hareketin bugünden önceki son kaydı: ağırlık, yapılan set ve tarih. */
+/** Bu hareketin bugünden önceki son kaydı: ağırlık, yapılan set, tekrarlar ve tarih. */
 export function oncekiKayit(
   d: Durum,
   anahtar: string,
   bugun: string,
-): { tarih: string; kg: number; set: number } | null {
+): { tarih: string; kg: number; set: number; tekrar: number[] } | null {
   const gunler = Object.keys(d.gunluk ?? {})
     .filter((t) => t < bugun)
     .sort()
@@ -119,7 +119,9 @@ export function oncekiKayit(
   for (const tarih of gunler) {
     const g = d.gunluk?.[tarih];
     const kg = g?.kg?.[anahtar];
-    if (kg !== undefined && kg > 0) return { tarih, kg, set: g?.setler?.[anahtar] ?? 0 };
+    const tekrar = g?.tekrar?.[anahtar] ?? [];
+    if ((kg !== undefined && kg > 0) || tekrar.some((n) => n > 0))
+      return { tarih, kg: kg ?? 0, set: g?.setler?.[anahtar] ?? 0, tekrar };
   }
   return null;
 }

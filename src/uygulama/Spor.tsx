@@ -1,9 +1,17 @@
-import { createPortal } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
+import {
+  agirlikliMi,
+  artirabilirMi,
+  gecerliKg,
+  hepsiniYaz,
+  setleriYaz,
+  tekrarYaz,
+} from '../lib/antrenman';
 import type { Durum } from '../lib/depo';
-import { gunKaydi, gunYaz, sonKg } from '../lib/gunluk';
+import { gunKaydi, gunYaz } from '../lib/gunluk';
 import { HAZIR_SPOR_SABLONLARI, hareketBul } from '../lib/hareketler';
+import { baslat, duraklat, gecenSaniye } from '../lib/kronometre';
 import { bolgeBul, GUNLER, haftaninGunu, sporOku, type Hareket } from '../lib/program';
 import { oncekiKayit } from '../lib/takip';
 import { gunFarki } from '../lib/tarih';
@@ -13,6 +21,7 @@ import type { EkranOzellik } from './ortak';
 import Kart from './Kart';
 import Pencere from './Pencere';
 import ProgramDuzenle from './ProgramDuzenle';
+import { sesiHazirla, useKronometre } from './Sayac';
 
 const PLAKALAR: [number, string][] = [
   [70, '#d9482f'],
@@ -54,42 +63,6 @@ export function antrenmanDurumu(durum: Durum, bugun: string) {
   };
 }
 
-function Sayac({ bitis, kapat, uzat }: { bitis: number; kapat: () => void; uzat: () => void }) {
-  const [kalan, setKalan] = useState(() => Math.ceil((bitis - Date.now()) / 1000));
-  useEffect(() => {
-    const say = () => {
-      const n = Math.ceil((bitis - Date.now()) / 1000);
-      setKalan(n);
-      if (n <= 0) {
-        navigator.vibrate?.([200, 100, 200]);
-        kapat();
-      }
-    };
-    say();
-    const z = setInterval(say, 250);
-    return () => clearInterval(z);
-    // kapat her çizimde yenilenir; sayaç yalnız bitiş değişince baştan kurulur.
-  }, [bitis]);
-  // Alt çubuğun içinde durur; içeriğin üstüne binmez.
-  const yer = document.getElementById('alt-sayac');
-  if (!yer) return null;
-  return createPortal(
-    <div class="sayac" role="timer">
-      <span>Dinlen</span>
-      <b>
-        {Math.floor(Math.max(0, kalan) / 60)}:{String(Math.max(0, kalan) % 60).padStart(2, '0')}
-      </b>
-      <button type="button" onClick={uzat}>
-        +15 sn
-      </button>
-      <button type="button" onClick={kapat}>
-        Geç
-      </button>
-    </div>,
-    yer,
-  );
-}
-
 /** "dün", "3 gün önce", "2 hafta önce". */
 const neZaman = (gun: number): string =>
   gun <= 1 ? 'dün' : gun < 14 ? `${gun} gün önce` : `${Math.round(gun / 7)} hafta önce`;
@@ -103,15 +76,61 @@ const sureYaz = (sn: number): string => {
   return [sa, dk, k].map((x) => String(x).padStart(2, '0')).join(':');
 };
 
+/** Eksi, sayı, artı. */
+function SayiAyari({
+  ad,
+  birim,
+  deger,
+  adim,
+  yap,
+}: {
+  ad: string;
+  birim: 'kg' | 'tekrar';
+  deger: number;
+  adim: number;
+  yap: (n: number) => void;
+}) {
+  return (
+    <div class="kg">
+      <button
+        type="button"
+        aria-label={`${ad}: ${birim} azalt`}
+        onClick={() => yap(Math.max(0, deger - adim))}
+      >
+        −
+      </button>
+      <label>
+        <input
+          type="number"
+          inputMode={birim === 'kg' ? 'decimal' : 'numeric'}
+          min="0"
+          step="any"
+          value={deger}
+          aria-label={`${ad}, ${birim}`}
+          onChange={(e) => {
+            const n = e.currentTarget.valueAsNumber;
+            if (Number.isFinite(n) && n >= 0) yap(n);
+          }}
+        />
+        {birim}
+      </label>
+      <button type="button" aria-label={`${ad}: ${birim} artır`} onClick={() => yap(deger + adim)}>
+        +
+      </button>
+    </div>
+  );
+}
+
 export default function Spor(p: EkranOzellik) {
   const { durum, bugun, degistir } = p;
   const bugunku = haftaninGunu(bugun);
   const [gun, setGun] = useState(bugunku);
   const [duzenle, setDuzenle] = useState(false);
   const [sablonAcik, setSablonAcik] = useState(false);
-  const [bitis, setBitis] = useState<number | null>(null);
-  const [sure, setSure] = useState(0);
-  const [calisiyor, setCalisiyor] = useState(false);
+  const [saat, saatYaz] = useKronometre(bugun);
+  const [, ciz] = useState(0);
+  const calisiyor = saat.baslangic !== null;
+  const sure = gecenSaniye(saat, Date.now());
   const a = sporOku(durum.program?.spor?.[gun] ?? '');
   const buGun = gun === bugunku;
   const kayit = gunKaydi(durum, bugun);
@@ -123,7 +142,7 @@ export default function Spor(p: EkranOzellik) {
 
   useEffect(() => {
     if (!calisiyor) return;
-    const z = setInterval(() => setSure((s) => s + 1), 1000);
+    const z = setInterval(() => ciz((n) => n + 1), 1000);
     return () => clearInterval(z);
   }, [calisiyor]);
 
@@ -131,31 +150,29 @@ export default function Spor(p: EkranOzellik) {
     const onceki = yapilan(h);
     // Dolu sete dokunmak onu ve sonrasını geri alır.
     const n = i < onceki ? i : i + 1;
-    degistir(gunYaz(durum, bugun, { setler: { ...kayit.setler, [h.anahtar]: n } }));
+    sesiHazirla();
+    degistir(setleriYaz(durum, bugun, h, n));
     const sonSet = biten - onceki + n >= toplam;
-    if (n > onceki && !calisiyor && !sonSet) setCalisiyor(true);
-    if (sonSet) setCalisiyor(false);
-    setBitis(n > onceki && h.dinlenme > 0 && !sonSet ? Date.now() + h.dinlenme * 1000 : null);
+    const simdi = Date.now();
+    saatYaz((k) => ({
+      ...(sonSet ? duraklat(k, simdi) : n > onceki ? baslat(k, simdi) : k),
+      bitis: n > onceki && h.dinlenme > 0 && !sonSet ? simdi + h.dinlenme * 1000 : null,
+    }));
   };
-  const kgYaz = (h: Hareket, kg: number) => {
-    if (Number.isFinite(kg) && kg >= 0)
-      degistir(gunYaz(durum, bugun, { kg: { ...kayit.kg, [h.anahtar]: kg } }));
-  };
+  const kgYaz = (h: Hareket, kg: number) =>
+    degistir(gunYaz(durum, bugun, { kg: { ...kayit.kg, [h.anahtar]: kg } }));
+  const saatiDurdur = () => saatYaz((k) => ({ ...duraklat(k, Date.now()), bitis: null }));
   const hepsiniSec = () => {
-    const setler = Object.fromEntries(a.hareketler.map((h) => [h.anahtar, hepsiBitti ? 0 : h.set]));
-    setCalisiyor(false);
-    setBitis(null);
+    saatiDurdur();
     degistir(
-      gunYaz(durum, bugun, { setler: { ...kayit.setler, ...setler } }),
+      hepsiniYaz(durum, bugun, a.hareketler, !hepsiBitti),
       hepsiBitti ? 'Antrenman işaretleri kaldırıldı.' : 'Tüm hareketler işaretlendi.',
     );
   };
   const antrenmaniBitir = () => {
-    const setler = Object.fromEntries(a.hareketler.map((h) => [h.anahtar, h.set]));
-    setCalisiyor(false);
-    setBitis(null);
+    saatiDurdur();
     degistir(
-      gunYaz(durum, bugun, { setler: { ...kayit.setler, ...setler } }),
+      hepsiniYaz(durum, bugun, a.hareketler, true),
       sure > 0 ? `Antrenman bitti (${sureYaz(sure)}).` : 'Antrenman bitti.',
     );
   };
@@ -179,7 +196,13 @@ export default function Spor(p: EkranOzellik) {
             <>
               <div class="spor-sure">
                 <b aria-label={`Geçen süre ${sureYaz(sure)}`}>{sureYaz(sure)}</b>
-                <button type="button" onClick={() => setCalisiyor((c) => !c)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sesiHazirla();
+                    saatYaz((k) => (calisiyor ? duraklat : baslat)(k, Date.now()));
+                  }}
+                >
                   {calisiyor ? 'Duraklat' : sure > 0 ? 'Devam et' : 'Başlat'}
                 </button>
               </div>
@@ -201,8 +224,9 @@ export default function Spor(p: EkranOzellik) {
       {a.hareketler.map((h, sira) => {
         const n = yapilan(h);
         const tamam = n === h.set;
-        const kg = kayit.kg?.[h.anahtar] ?? sonKg(durum, h.anahtar, bugun) ?? h.kg ?? 0;
-        const agirlikli = h.adlar.length === 1 && /tekrar|kadar/.test(h.adlar[0]?.hedef ?? '');
+        const kg = gecerliKg(durum, bugun, h);
+        const agirlikli = agirlikliMi(h);
+        const tekrarlar = buGun ? (kayit.tekrar?.[h.anahtar] ?? []) : [];
         const onceki = agirlikli ? oncekiKayit(durum, h.anahtar, bugun) : null;
         return (
           <section key={h.anahtar} class={`kutu hareket ${tamam ? 'bitti' : ''}`}>
@@ -245,9 +269,16 @@ export default function Spor(p: EkranOzellik) {
             </p>
             {onceki && (
               <p class="onceki">
-                Geçen sefer: <b>{onceki.kg.toLocaleString('tr-TR')} kg</b>
-                {onceki.set > 0 && `, ${onceki.set} set`} · {neZaman(gunFarki(onceki.tarih, bugun))}
+                Geçen sefer: {onceki.kg > 0 && <b>{onceki.kg.toLocaleString('tr-TR')} kg</b>}
+                {onceki.kg > 0 && ', '}
+                {onceki.tekrar.some((t) => t > 0)
+                  ? `${onceki.tekrar.map((t) => (t > 0 ? t : '?')).join(', ')} tekrar`
+                  : `${onceki.set} set`}{' '}
+                · {neZaman(gunFarki(onceki.tarih, bugun))}
               </p>
+            )}
+            {artirabilirMi(h, onceki) && (
+              <p class="onceki iyi">Bütün setlerde üst sınıra ulaştın, ağırlığı artırabilirsin.</p>
             )}
             {buGun && (
               <div class="setler">
@@ -257,42 +288,33 @@ export default function Spor(p: EkranOzellik) {
                     type="button"
                     class="set"
                     aria-pressed={i < n}
-                    aria-label={`${i + 1}. set`}
+                    aria-label={`${i + 1}. set${i < n && tekrarlar[i] ? `, ${tekrarlar[i]} tekrar` : ''}`}
                     onClick={() => setIsaretle(h, i)}
                   >
-                    {i + 1}
+                    {i < n && tekrarlar[i] ? `×${tekrarlar[i]}` : i + 1}
                   </button>
                 ))}
               </div>
             )}
             {buGun && agirlikli && (
-              <div class="kg">
-                <button
-                  type="button"
-                  aria-label="Ağırlığı azalt"
-                  onClick={() => kgYaz(h, Math.max(0, kg - 2.5))}
-                >
-                  −
-                </button>
-                <label>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    step="any"
-                    value={kg}
-                    aria-label={`${h.adlar[0]?.ad ?? ''} ağırlığı, kg`}
-                    onChange={(e) => kgYaz(h, e.currentTarget.valueAsNumber)}
+              <div class="set-ayar">
+                <SayiAyari
+                  ad={`${h.adlar[0]?.ad ?? ''} ağırlığı`}
+                  birim="kg"
+                  deger={kg}
+                  adim={2.5}
+                  yap={(x) => kgYaz(h, x)}
+                />
+                {n > 0 && (
+                  <SayiAyari
+                    key={n}
+                    ad={`${h.adlar[0]?.ad ?? ''}, ${n}. set`}
+                    birim="tekrar"
+                    deger={tekrarlar[n - 1] ?? 0}
+                    adim={1}
+                    yap={(x) => degistir(tekrarYaz(durum, bugun, h, n - 1, x))}
                   />
-                  kg
-                </label>
-                <button
-                  type="button"
-                  aria-label="Ağırlığı artır"
-                  onClick={() => kgYaz(h, kg + 2.5)}
-                >
-                  +
-                </button>
+                )}
               </div>
             )}
           </section>
@@ -356,9 +378,6 @@ export default function Spor(p: EkranOzellik) {
             ))}
           </div>
         </Pencere>
-      )}
-      {bitis !== null && (
-        <Sayac bitis={bitis} kapat={() => setBitis(null)} uzat={() => setBitis(bitis + 15_000)} />
       )}
     </>
   );
