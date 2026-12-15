@@ -19,7 +19,7 @@ const SAYFA = 40;
 const say = (n: number) => n.toLocaleString('tr', { maximumFractionDigits: 1 });
 
 // Besin sayfasından dönünce arama ve sıralama yerinde kalsın.
-let sonSuzgec: RehberSuzgeci = { arama: '', tur: '', sirala: 'ad' };
+let sonSuzgec: RehberSuzgeci = { arama: '', tur: '', sirala: 'protein' };
 
 function Satir({ b }: { b: BesinOzeti }) {
   return (

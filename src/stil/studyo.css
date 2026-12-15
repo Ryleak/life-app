@@ -1,3 +1,9 @@
+.studyo-cerceve {
+  display: block;
+  width: 100%;
+  border: 0;
+  color-scheme: light dark;
+}
 .studyo {
   display: grid;
   gap: var(--ara);

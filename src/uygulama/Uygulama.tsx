@@ -19,7 +19,6 @@ import '../stil/program.css';
 import '../stil/modul.css';
 import '../stil/studyo.css';
 import '../stil/bilgi.css';
-import { hareketIdIleBul } from '../lib/hareketler';
 import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
 import Bugun, { TakviyeSayfasi } from './Bugun';
@@ -34,7 +33,7 @@ import Ogunler, { OgunSayfasi, tarifListesi } from './Ogunler';
 import Pisir, { Yemek } from './Pisir';
 import Rutinler, { RutinSayfasi } from './Rutinler';
 import Spor from './Spor';
-import Studyo from './Studyo';
+import HareketStudyosu from './HareketStudyosu';
 import Tahliller, { TahlilGunu, TahlilSeyri, tahlilBasligi } from './Tahliller';
 import Besinler, { BesinSayfasi } from './Besinler';
 import Bilgi, { BilgiKonu, bilgiBasligi } from './Bilgi';
@@ -105,7 +104,7 @@ const ALT_EKRANLAR = {
   },
   oneri: { ad: 'Ne yesem?', ozet: 'Sana uygun tek yemek', menu: 'mutfak' as Ekran },
   'rutin-detay': { ad: 'Rutin', ozet: '', menu: 'rutin' as Ekran },
-  studyo: { ad: '3D Hareket Stüdyosu', ozet: 'Form, tempo ve nefes', menu: 'spor' as Ekran },
+  studyo: { ad: 'Hareket stüdyosu', ozet: 'Form, tempo ve nefes', menu: 'spor' as Ekran },
   nefes: { ad: 'Nefes & Diyafram', ozet: '360° nefes ve kaldırış tekniği', menu: 'spor' as Ekran },
   /** Bir tarihin tahlil sonuçları; detay: "2026-05-13". */
   'tahlil-gun': { ad: 'Tahlil', ozet: '', menu: 'tahliller' as Ekran },
@@ -283,15 +282,13 @@ export default function Uygulama() {
           ? (durum.rutinler ?? []).find((r) => r.id === detay)?.ad
           : ekran === 'yemek'
             ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
-            : ekran === 'studyo' && detay
-              ? hareketIdIleBul(detay).ad
-              : ekran === 'tahlil-gun' || ekran === 'tahlil-seyir'
-                ? tahlilBasligi(ekran, detay)
-                : ekran === 'bilgi-konu'
-                  ? bilgiBasligi(detay)
-                  : ekran === 'besin'
-                    ? urunler[detay]?.ad
-                    : '') || bilgi.ad;
+            : ekran === 'tahlil-gun' || ekran === 'tahlil-seyir'
+              ? tahlilBasligi(ekran, detay)
+              : ekran === 'bilgi-konu'
+                ? bilgiBasligi(detay)
+                : ekran === 'besin'
+                  ? urunler[detay]?.ad
+                  : '') || bilgi.ad;
   // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
@@ -351,7 +348,7 @@ export default function Uygulama() {
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} detay={detay} />}
         {ekran === 'spor' && <Spor {...ortak} />}
-        {ekran === 'studyo' && <Studyo ilkId={detay || undefined} />}
+        {ekran === 'studyo' && <HareketStudyosu key={detay} ilkId={detay} />}
         {ekran === 'nefes' && <Nefes />}
         {ekran === 'tahliller' && <Tahliller {...ortak} />}
         {ekran === 'tahlil-gun' && <TahlilGunu key={detay} {...ortak} tarih={detay} />}

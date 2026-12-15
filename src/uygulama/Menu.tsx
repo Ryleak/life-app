@@ -5,6 +5,7 @@ import {
   ALT_CUBUK_ADET,
   altCubukGuncelle,
   altCubukModulleri,
+  MENU_KISAYOLLARI,
   MODUL_GRUPLARI,
   MODUL_LISTESI,
   modulAcikMi,
@@ -12,7 +13,7 @@ import {
   modulDegistir,
   type ModulKimligi,
 } from '../lib/modul';
-import { haftaninGunu, takviyeOku } from '../lib/program';
+import { haftaninGunu, sporOku, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/rutin';
 import { takvimOlaylari } from '../lib/takvimGorunum';
 import { gunFarki } from '../lib/tarih';
@@ -37,6 +38,7 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
   const [modulAcik, setModulAcik] = useState(false);
   const ayar = durum.moduller;
   const altCubuk = altCubukModulleri(ayar);
+  const kisayollar = MENU_KISAYOLLARI.filter((k) => modulAcikMi(ayar, k.modul));
 
   const rutinler = durum.rutinler ?? [];
   const gecikenRutin = rutinler.filter((r) => kalanGun(r, bugun) < 0).length;
@@ -70,10 +72,11 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return `${(durum.favoriler ?? []).length} favori · evdekilerle öneri`;
       case 'ogunler':
         return ogunSayisi > 0 ? `Bugün ${ogunSayisi} öğün` : 'Öğün planı ekle';
-      case 'spor':
-        return Object.keys(durum.program?.spor ?? {}).length > 0
-          ? 'Antrenman ve dinlenme sayacı'
-          : 'Program ekle';
+      case 'spor': {
+        if (Object.keys(durum.program?.spor ?? {}).length === 0) return 'Program ekle';
+        const a = sporOku(durum.program?.spor?.[haftaninGunu(bugun)] ?? '');
+        return a.hareketler.length > 0 ? `Bugün: ${a.ad || 'Antrenman'}` : 'Bugün dinlenme';
+      }
       case 'takviye':
         return takviyeSayisi > 0 ? `${takviyeSayisi} zaman · kutu stoğu` : 'Takviye ekle';
       case 'gelisim':
@@ -129,6 +132,24 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
           </section>
         );
       })}
+
+      {kisayollar.length > 0 && (
+        <section class="modul-grup" aria-label="Rehberler">
+          <h2 class="modul-grup-baslik">Rehberler</h2>
+          <div class="modul-kartlar">
+            {kisayollar.map((k) => (
+              <a key={k.adres} class="modul-satir" href={k.adres}>
+                <ModulIkon d={k.ikon} />
+                <span>
+                  <b>{k.ad}</b>
+                  <small>{k.ozet}</small>
+                </span>
+                <Ok />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="modul-grup" aria-label="Uygulama düzeni">
         <h2 class="modul-grup-baslik">Düzen ve ayarlar</h2>

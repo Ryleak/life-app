@@ -100,16 +100,47 @@ export const MODUL_LISTESI = [
   },
 ] as const;
 
+/** Bir modülün içindeki sayfalar; menüden de doğrudan açılır. */
+export const MENU_KISAYOLLARI: {
+  adres: string;
+  ad: string;
+  ozet: string;
+  modul: ModulKimligi;
+  ikon: string;
+}[] = [
+  {
+    adres: '#studyo',
+    ad: 'Hareket stüdyosu',
+    ozet: '24 hareketin doğru yapılışı',
+    modul: 'spor',
+    ikon: 'M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 9h16M12 9v6M12 15l-4 7M12 15l4 7',
+  },
+  {
+    adres: '#besinler',
+    ad: 'Besin rehberi',
+    ozet: 'Kalori, makro ve ne zaman yenir',
+    modul: 'bilgi',
+    ikon: 'M12 7c-2-2-7-1-7 5 0 5 3 9 5 9 1 0 1-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9 0-6-5-7-7-5zM12 7c0-2 1-4 3-5',
+  },
+  {
+    adres: '#nefes',
+    ad: 'Nefes',
+    ozet: 'Diyafram ve kaldırış nefesi',
+    modul: 'spor',
+    ikon: 'M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a3 3 0 1 1-3 3',
+  },
+];
+
 export type ModulKimligi = (typeof MODUL_LISTESI)[number]['id'];
 export type ModulGrubu = (typeof MODUL_LISTESI)[number]['grup'];
 
 export const MODUL_GRUPLARI: { id: ModulGrubu; ad: string }[] = [
-  { id: 'yasam', ad: 'Yaşam ve düzen' },
-  { id: 'mutfak', ad: 'Mutfak ve ev' },
   { id: 'saglik', ad: 'Beslenme ve spor' },
+  { id: 'mutfak', ad: 'Mutfak ve ev' },
+  { id: 'yasam', ad: 'Yaşam ve düzen' },
 ];
 
-export const VARSAYILAN_ALT_CUBUK: ModulKimligi[] = ['takvim', 'rutin', 'mutfak'];
+export const VARSAYILAN_ALT_CUBUK: ModulKimligi[] = ['ogunler', 'spor', 'mutfak'];
 export const ALT_CUBUK_ADET = 3;
 
 const modulIdSemasi = z.enum([

@@ -81,7 +81,11 @@
 - [x] Programda yazılan saatlere göre sıra; yalnız idman günü alınan takviye, hatırlatıcılarda antrenman saati
 - [x] Hareket adında en uzun eşleşme (Bulgarian split squat, incline dumbbell curl)
 - [x] Buluttaki daha yeni kayıt açılışta denetlenir ve Bugün'ün başında sorulur
-- [ ] Hareket stüdyosu bağlantısı: 24 hareketin animasyonu bitince
+
+## Faz 13: Kolay erişim
+- [x] Kas modelli hareket stüdyosu uygulamanın içinde açılır (ADR-0008); internet yoksa sade gösterim
+- [x] Alt çubukta Öğün ve Spor; menüde beslenme ve spor başta, rehberler doğrudan açılır
+- [x] Spor'da ağırlık ve tekrar yan yana; besin rehberi proteine göre açılır
 
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.
