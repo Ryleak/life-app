@@ -137,9 +137,9 @@ export function takvimOlaylari(
         tarih,
         tur: 'spor',
         durum: 'yapildi',
-        baslik: a?.ad || 'Antrenman',
+        baslik: kayit.antrenman?.ad || a?.ad || 'Antrenman',
         alt: `${setSayisi} set tamamlandı`,
-        href: '#spor',
+        href: adresYap('antrenman-gun', tarih),
       });
     }
   }

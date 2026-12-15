@@ -1,6 +1,6 @@
 import type { Durum } from './depo';
 import { gunKaydi, gunYaz, sonKg, type GunKaydi } from './gunluk';
-import type { Hareket } from './program';
+import { haftaninGunu, type Hareket } from './program';
 import { oncekiKayit } from './takip';
 
 /** Ağırlığı ve tekrarı yazılan hareket; süre tutulan ve süperset değildir. */
@@ -112,6 +112,22 @@ export const setiSil = (d: Durum, tarih: string, h: Hareket, set: number): Durum
     h.anahtar,
     yapilanSetler(gunKaydi(d, tarih), h.anahtar).filter((_, i) => i !== set),
   );
+
+/** O gün yapılacak idmanın programdaki günü; kullanıcı başka günü başlattıysa o. */
+export const idmanGunu = (d: Durum, tarih: string): number =>
+  gunKaydi(d, tarih).antrenman?.gun ?? haftaninGunu(tarih);
+
+/** İki günün idmanını kalıcı olarak yer değiştirir; bugün sürmekte olan idman kendi metninde kalır. */
+export function gunleriDegistir(d: Durum, a: number, b: number, bugun: string): Durum {
+  const spor = { ...d.program?.spor };
+  const [x, y] = [spor[a] ?? '', spor[b] ?? ''];
+  spor[a] = y;
+  spor[b] = x;
+  const yeni: Durum = { ...d, program: { ...d.program, spor } };
+  const gun = gunKaydi(d, bugun).antrenman?.gun;
+  if (gun !== a && gun !== b) return yeni;
+  return antrenmanYaz(yeni, bugun, { gun: gun === a ? b : a });
+}
 
 export const antrenmanYaz = (
   d: Durum,

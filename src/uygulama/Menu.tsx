@@ -13,6 +13,7 @@ import {
   modulDegistir,
   type ModulKimligi,
 } from '../lib/modul';
+import { idmanGunu } from '../lib/antrenman';
 import { haftaninGunu, sporOku, takviyeOku } from '../lib/program';
 import { kalanGun } from '../lib/rutin';
 import { takvimOlaylari } from '../lib/takvimGorunum';
@@ -74,7 +75,7 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return ogunSayisi > 0 ? `Bugün ${ogunSayisi} öğün` : 'Öğün planı ekle';
       case 'spor': {
         if (Object.keys(durum.program?.spor ?? {}).length === 0) return 'Program ekle';
-        const a = sporOku(durum.program?.spor?.[haftaninGunu(bugun)] ?? '');
+        const a = sporOku(durum.program?.spor?.[idmanGunu(durum, bugun)] ?? '');
         return a.hareketler.length > 0 ? `Bugün: ${a.ad || 'Antrenman'}` : 'Bugün dinlenme';
       }
       case 'takviye':

@@ -1,3 +1,4 @@
+import { idmanGunu } from '../lib/antrenman';
 import { useState } from 'preact/hooks';
 import { gunKaydi, takviyeIsaretle } from '../lib/gunluk';
 import { elleDegistir, sepetAnahtari } from '../lib/alisveris';
@@ -111,7 +112,7 @@ export default function Takviye(p: EkranOzellik) {
   const [duzenle, setDuzenle] = useState(false);
   const [secili, setSecili] = useState<string | null>(null);
   const zamanlar = takviyeOku(durum.program?.takviye ?? '');
-  const idman = idmanGunuMu(durum.program, haftaninGunu(p.bugun));
+  const idman = idmanGunuMu(durum.program, idmanGunu(durum, p.bugun));
   const bugunku = gununTakviyesi(zamanlar, idman);
   const raf = takviyeRafi(durum);
   const acik = secili === null ? undefined : raf.get(secili);

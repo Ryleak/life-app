@@ -41,6 +41,8 @@ export const gunKaydiSemasi = z.looseObject({
       ad: z.string().optional(),
       sn: z.number().min(0).optional(),
       bitti: z.boolean().optional(),
+      /** Programın hangi günü yapıldı (0 pazar); yoksa tarihin kendi günü. */
+      gun: z.number().int().min(0).max(6).optional(),
     })
     .optional(),
   takviye: z.array(z.string()).optional(),

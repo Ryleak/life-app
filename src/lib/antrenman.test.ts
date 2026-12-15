@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  antrenmanYaz,
   artirabilirMi,
+  gunleriDegistir,
   hepsiniYaz,
+  idmanGunu,
   kgPlani,
   setiDuzelt,
   setiSil,
@@ -91,6 +94,26 @@ describe('antrenman kaydı', () => {
     expect(artirabilirMi(press, oncekiKayit(gecmis(), press.anahtar, BUGUN))).toBe(false);
     expect(artirabilirMi(press, { kg: 30, tekrar: [10, 10, 11] })).toBe(true);
     expect(artirabilirMi(press, { kg: 30, tekrar: [10, 10] })).toBe(false);
+  });
+});
+
+describe('serbest gün', () => {
+  const programli = (): Durum => ({
+    ...bosDurum(),
+    program: { spor: { '2': 'Üst A:\nPress 3x8', '4': 'Alt A:\nSquat 3x8' } },
+  });
+
+  it('başlatılan gün yoksa tarihin kendi günüdür', () => {
+    expect(idmanGunu(programli(), BUGUN)).toBe(2);
+    expect(idmanGunu(antrenmanYaz(programli(), BUGUN, { gun: 4 }), BUGUN)).toBe(4);
+  });
+
+  it('yer değiştirince süren idman aynı metinde kalır', () => {
+    const d = gunleriDegistir(antrenmanYaz(programli(), BUGUN, { gun: 4 }), 4, 5, BUGUN);
+    expect(d.program?.spor?.['5']).toContain('Alt A');
+    expect(d.program?.spor?.['4']).toBe('');
+    expect(idmanGunu(d, BUGUN)).toBe(5);
+    expect(idmanGunu(gunleriDegistir(programli(), 2, 4, BUGUN), BUGUN)).toBe(2);
   });
 });
 

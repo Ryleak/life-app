@@ -211,6 +211,56 @@ a.spor-ust {
   font-size: var(--y-s);
   text-decoration: underline;
 }
+.spor-ust .soluk {
+  color: var(--sahne-soluk);
+}
+.spor-ust.tek {
+  grid-template-columns: 1fr;
+  padding: 14px 16px;
+}
+.hareket-serit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ikili .tam-en {
+  grid-column: 1 / -1;
+}
+/* Hareket adı çoğunlukla İngilizcedir; Türkçe büyük harf kuralı onu bozar. */
+.dugme.sonraki {
+  text-transform: none;
+}
+.idman-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+.idman-satir:last-child {
+  border-bottom: 0;
+}
+.idman-satir b,
+.idman-satir small {
+  display: block;
+}
+.idman-satir .dugme {
+  flex: none;
+  width: auto;
+}
+.gun-tasi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  background: var(--yuz);
+  text-align: left;
+}
 .spor-basla {
   grid-column: 1 / -1;
   display: grid;
