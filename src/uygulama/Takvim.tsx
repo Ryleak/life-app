@@ -26,7 +26,7 @@ const FILTRELER: {
   { id: 'hepsi', ad: 'Tümü' },
   { id: 'rutin', ad: 'Rutin', modul: 'rutin' },
   { id: 'spor', ad: 'Spor', modul: 'spor' },
-  { id: 'mutfak', ad: 'SKT', modul: 'mutfak' },
+  { id: 'mutfak', ad: 'Son kullanma', modul: 'mutfak' },
   { id: 'olcum', ad: 'Ölçüm', modul: 'gelisim' },
 ];
 
@@ -97,31 +97,6 @@ export default function Takvim({ durum, bugun, degistir }: EkranOzellik) {
   return (
     <>
       <div class="takvim-ust">
-        <button type="button" class="takvim-ay-btn" aria-expanded={ayAcik} onClick={ayAc}>
-          <span>{ayBasligi(seciliYil, seciliAy)}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
-        <div class="cipler">
-          {secili !== bugun && (
-            <button type="button" class="cip" onClick={() => setSecili(bugun)}>
-              Bugün
-            </button>
-          )}
-          {ics && (
-            <button
-              type="button"
-              class="cip"
-              onClick={() => indir(ics, 'life-app-rutinler.ics', 'text/calendar')}
-            >
-              Takvime aktar
-            </button>
-          )}
-        </div>
-      </div>
-
-      <section class="takvim-hafta-bar" aria-label="Hafta seçimi">
         <button
           type="button"
           class="takvim-ok"
@@ -132,6 +107,30 @@ export default function Takvim({ durum, bugun, degistir }: EkranOzellik) {
             <path d="M15 6l-6 6 6 6" />
           </svg>
         </button>
+        <button type="button" class="takvim-ay-btn" aria-expanded={ayAcik} onClick={ayAc}>
+          <span>{ayBasligi(seciliYil, seciliAy)}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="takvim-ok"
+          aria-label="Sonraki hafta"
+          onClick={() => setSecili(gunEkle(secili, 7))}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+        {secili !== bugun && (
+          <button type="button" class="cip" onClick={() => setSecili(bugun)}>
+            Bugün
+          </button>
+        )}
+      </div>
+
+      <section aria-label="Hafta seçimi">
         <div class="takvim-hafta">
           {hafta.map((tarih) => {
             const g = haftaninGunu(tarih);
@@ -150,16 +149,6 @@ export default function Takvim({ durum, bugun, degistir }: EkranOzellik) {
             );
           })}
         </div>
-        <button
-          type="button"
-          class="takvim-ok"
-          aria-label="Sonraki hafta"
-          onClick={() => setSecili(gunEkle(secili, 7))}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </button>
       </section>
 
       <div class="cipler" role="group" aria-label="Takvim filtresi">
@@ -210,6 +199,16 @@ export default function Takvim({ durum, bugun, degistir }: EkranOzellik) {
             </li>
           ))}
         </ul>
+      )}
+
+      {ics && (
+        <button
+          type="button"
+          class="dugme ikincil"
+          onClick={() => indir(ics, 'edendia-rutinler.ics', 'text/calendar')}
+        >
+          Rutinleri telefon takvimine ekle
+        </button>
       )}
 
       {ayAcik && (

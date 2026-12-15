@@ -646,6 +646,9 @@ export default function Spor(p: EkranOzellik) {
       {sablonAcik && (
         <Pencere baslik="Hazır 4 günlük programlar" kapat={() => setSablonAcik(false)}>
           <div class="sablon-liste">
+            {Object.values(durum.program?.spor ?? {}).some(Boolean) && (
+              <p>Seçtiğin, şimdiki antrenman programının yerine geçer. Geçmiş kayıtların kalır.</p>
+            )}
             {HAZIR_SPOR_SABLONLARI.map((s) => (
               <div key={s.id} class="sablon-kart">
                 <b>{s.ad}</b>

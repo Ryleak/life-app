@@ -5,7 +5,7 @@ export const MODUL_LISTESI = [
   {
     id: 'takvim',
     ad: 'Takvim',
-    aciklama: 'Rutin, spor, SKT ve ölçümler tek takvimde',
+    aciklama: 'Rutin, spor, son kullanma ve ölçümler tek takvimde',
     grup: 'yasam',
     kapatilabilir: false,
     ikon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
@@ -21,7 +21,7 @@ export const MODUL_LISTESI = [
   {
     id: 'mutfak',
     ad: 'Mutfak',
-    aciklama: 'Buzdolabı, kiler, temizlik stoğu ve SKT',
+    aciklama: 'Buzdolabı, kiler, temizlik stoğu ve son kullanma',
     grup: 'mutfak',
     kapatilabilir: true,
     ikon: 'M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.5v-15A2.5 2.5 0 0 1 8.5 2zM6 9.5h12M9 5.5V7M9 13v3',

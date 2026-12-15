@@ -5,7 +5,7 @@ import { antrenmanYaz, hepsiniYaz, idmanGunu } from '../lib/antrenman';
 import { gunKaydi, gununOgunleri, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { modulAcikMi } from '../lib/modul';
 import { ogunBesini } from '../lib/ogunYemek';
-import { bosMu, ornekDurum } from '../lib/ornek';
+import { bosMu } from '../lib/ornek';
 import { haftaninGunu, idmanGunuMu, takviyeOku, type Ogun } from '../lib/program';
 import {
   gecenGunMetni,
@@ -26,6 +26,8 @@ import {
   yenenToplam,
 } from '../lib/takip';
 import type { UygulamaTarifi } from '../lib/oneri';
+import { sonYedek, yedekSorulsun } from '../lib/yedekHatirlat';
+import Karsilama, { OrnekUyarisi } from './Karsilama';
 import Kart, { Ok } from './Kart';
 import { DisaridaPencere, isaretiKaldir, tarifListesi, yedim } from './Ogunler';
 import type { EkranOzellik } from './ortak';
@@ -172,9 +174,17 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       <Kart href="#spor" ad="İdman başlat" ozet="Programdan istediğin günü seç" />
     );
 
+  // Veri yalnız cihazda durur; kaydı biriken kişiye haftada bir hatırlatılır.
+  const yedekKarti = !durum.ornek &&
+    yedekSorulsun(Object.keys(durum.gunluk ?? {}), sonYedek(), bugun) && (
+      <Kart href="#ayarlar" ad="Yedeğini al" ozet="Verin yalnız bu cihazda duruyor" />
+    );
+
+  if (bosMu(durum)) return <Karsilama {...p} />;
   if (isler.length === 0)
     return (
       <>
+        <OrnekUyarisi {...p} />
         {rutinBolumu}
         {idmanKarti}
         <section class="kutu">
@@ -191,21 +201,14 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
               Program ekle
             </a>
           </div>
-          {bosMu(durum) && (
-            <button
-              type="button"
-              class="dugme ikincil"
-              onClick={() => degistir({ ...durum, ...ornekDurum(bugun) }, 'Örnek veri yüklendi.')}
-            >
-              Önce örnekle dene
-            </button>
-          )}
         </section>
+        {yedekKarti}
       </>
     );
 
   return (
     <>
+      <OrnekUyarisi {...p} />
       <section class="ilerleme" aria-label="Bugünün ilerlemesi">
         <p>
           <b>
@@ -319,6 +322,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       </ol>
       {idmanKarti}
       {rutinBolumu}
+      {yedekKarti}
       {disari && <DisaridaPencere p={p} o={disari} kapat={() => setDisari(null)} />}
     </>
   );

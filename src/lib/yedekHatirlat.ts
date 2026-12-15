@@ -23,6 +23,17 @@ export function sonYedek(): string | null {
   }
 }
 
+/** Bir haftalık kaydı olup yedeği eskiyen kişiye sorulur; yeni başlayana sorulmaz. */
+export const yedekSorulsun = (
+  gunler: readonly string[],
+  son: string | null,
+  bugun: string,
+): boolean => gunler.some((g) => gunFarki(g, bugun) >= ARALIK) && yedekGecikti(son, bugun);
+
+/** LinkedIn, Instagram gibi uygulamaların kendi tarayıcısı; verisi asıl tarayıcıya geçmez. */
+export const uygulamaIciTarayici = (ua: string): boolean =>
+  /LinkedInApp|Instagram|FBAN|FBAV|musical_ly|TikTok/i.test(ua);
+
 /** iPhone'da Safari sekmesinde mi: orada veri uzun süre girilmezse silinebilir. */
 export const safariSekmesi = (): boolean =>
   /iPhone|iPad/.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches;

@@ -8,6 +8,7 @@ import {
   type GunKodu,
   type NefesTipi,
 } from '../lib/hareketler';
+import { saniyeYaz } from '../lib/kronometre';
 import Sahne3D, { type KameraAcisi } from './Sahne3D';
 
 const HIZLAR = [0.25, 0.5, 1] as const;
@@ -210,7 +211,7 @@ export default function Studyo({ ilkId }: { ilkId?: string | undefined }) {
             <p class="soluk">{hareket.ozet}</p>
           </div>
           <div class="studyo-sayac-rozet">
-            <b>{Math.max(0, faz.sn - fazGecen).toFixed(1)}s</b>
+            <b>{saniyeYaz(Math.max(0, faz.sn - fazGecen))} sn</b>
             <small>
               Tekrar {tekrarNo}/{hareket.tekrar}
             </small>
@@ -241,14 +242,14 @@ export default function Studyo({ ilkId }: { ilkId?: string | undefined }) {
               class={`studyo-parca ${f.anahtar === 'es' ? 'es' : `nefes-${f.nefes}`}`}
               style={{ width: `${(f.sn / toplamSn) * 100}%` }}
             >
-              {f.anahtar === 'es' ? 'ES' : `${f.sn}s`}
+              {f.anahtar === 'es' ? 'ES' : `${f.sn.toLocaleString('tr-TR')} sn`}
             </span>
           ))}
           <span class="studyo-imlec" style={{ left: `${yuzde}%` }} />
         </div>
 
         <label class="studyo-kaydir">
-          <span class="soluk">Zaman ({(toplamSn - 1.5).toFixed(1)} sn + 1.5 sn es)</span>
+          <span class="soluk">Zaman ({saniyeYaz(toplamSn - 1.5)} sn + 1,5 sn es)</span>
           <input
             type="range"
             min={0}
@@ -271,7 +272,7 @@ export default function Studyo({ ilkId }: { ilkId?: string | undefined }) {
                 setFazGecen(f.bas !== f.bitis ? f.sn * 0.55 : 0);
               }}
             >
-              {i + 1}. {f.etiket} ({f.sn}s)
+              {i + 1}. {f.etiket} ({f.sn.toLocaleString('tr-TR')} sn)
             </button>
           ))}
         </div>

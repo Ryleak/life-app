@@ -153,7 +153,7 @@ export function takvimOlaylari(
         tur: 'mutfak',
         durum: p.skt < bugun ? 'gecikti' : 'planli',
         baslik: p.ad,
-        alt: p.skt < bugun ? 'SKT geçti' : 'Son kullanma tarihi',
+        alt: p.skt < bugun ? 'Son kullanma tarihi geçti' : 'Son kullanma tarihi',
         href: '#mutfak',
       });
     }

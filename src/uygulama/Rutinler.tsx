@@ -164,7 +164,7 @@ export default function Rutinler({ durum, bugun, degistir }: EkranOzellik) {
 
           {rahatlar.length > 0 && (
             <section class="modul-grup" aria-label="Vakti olan rutinler">
-              <h2 class="modul-grup-baslik">Vakti olanlar ({rahatlar.length})</h2>
+              <h2 class="modul-grup-baslik">Daha vakti var ({rahatlar.length})</h2>
               <ul class="rutin-liste">
                 {rahatlar.map((r) => (
                   <RutinSatir key={r.id} r={r} bugun={bugun} yaptim={yaptim} />

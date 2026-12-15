@@ -23,7 +23,8 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
   const cerceve = useRef<HTMLIFrameElement>(null);
   const [acilan, setAcilan] = useState<string | null>(null);
   const [yedek, setYedek] = useState(() => !navigator.onLine);
-  const [boy, setBoy] = useState(640);
+  // İçerik ölçülmeden alttaki kutu çizilmez; yoksa sonradan aşağı sıçrar.
+  const [boy, setBoy] = useState<number | null>(null);
   const [src] = useState(() => studyoAdresi(sahneKimligi(ilkId), temaOku()));
   const hazir = acilan !== null;
 
@@ -81,9 +82,9 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
         class="studyo-cerceve"
         title="Hareket stüdyosu"
         src={src}
-        style={{ height: `${boy}px` }}
+        style={{ height: `${boy ?? 640}px` }}
       />
-      {acilan !== null && !yalnizStudyoda(acilan) && (
+      {boy !== null && acilan !== null && !yalnizStudyoda(acilan) && (
         <section class="kutu">
           <h2>Araştırma ne diyor?</h2>
           <p class="soluk">{hareketIdIleBul(acilan).bilim}</p>

@@ -24,6 +24,8 @@ export const SURUM = 1;
 const durumSemasi = z.looseObject({
   surum: z.literal(SURUM),
   stok: z.array(partiSemasi).optional(),
+  /** Örnek veriyle geziliyor; temizlenince ya da sahiplenilince kalkar. */
+  ornek: z.boolean().optional(),
   /** Ürün kaç kez eklendi; sık alınanları sıralar. */
   sayac: z.record(z.string(), z.number()).optional(),
   program: programSemasi.optional(),

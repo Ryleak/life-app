@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { NEFES_PROTOKOLLERI } from '../lib/hareketler';
+import { saniyeYaz } from '../lib/kronometre';
 
 export default function Nefes() {
   const ilkProtokol = NEFES_PROTOKOLLERI[0];
@@ -79,7 +80,7 @@ export default function Nefes() {
             class={`nefes-daire nefes-${adim.tip}`}
             style={{ transform: `scale(${olcek.toFixed(3)})` }}
           >
-            <b>{Math.max(0, adim.sn - gecen).toFixed(1)}s</b>
+            <b>{saniyeYaz(Math.max(0, adim.sn - gecen))} sn</b>
             <span>{adim.etiket}</span>
           </div>
         </div>

@@ -22,7 +22,9 @@
   --cizgi: #e5e5ea;
   --yazi: #111114;
   --soluk: #63636b;
-  --ana: #d9262e;
+  --ana: #d0222a;
+  /* Vurgu renginde yazı; koyu temada dolgudan açıktır, ikisi de 4,5 kontrastı tutar. */
+  --ana-yazi: #d0222a;
   --ana-ust: #ffffff;
   --sahne: #17171a;
   --sahne-yazi: #ffffff;
@@ -40,7 +42,8 @@
   --cizgi: #2f2f37;
   --yazi: #f4f4f6;
   --soluk: #a1a1ac;
-  --ana: #e5323a;
+  --ana: #db2b33;
+  --ana-yazi: #ff6168;
   --ana-ust: #ffffff;
   --sahne: #1d1d22;
   --sahne-yazi: #ffffff;
@@ -179,8 +182,8 @@ h2 {
 }
 .dugme.ikincil {
   background: var(--yuz);
-  color: var(--ana);
-  border: 1.5px solid var(--ana);
+  color: var(--ana-yazi);
+  border: 1.5px solid var(--ana-yazi);
 }
 .icerik > .dugme.ikincil {
   background: var(--yuz);
@@ -249,7 +252,7 @@ h2 {
 }
 .menu [aria-current] {
   background: var(--yuz2);
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-weight: 700;
 }
 .tarifler {
@@ -284,6 +287,10 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+ul.cipler {
+  list-style: none;
+  padding: 0;
 }
 .cip {
   min-height: 44px;

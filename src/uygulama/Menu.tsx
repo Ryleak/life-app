@@ -66,7 +66,9 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
         return `${rutinler.length} rutin güncel`;
       case 'mutfak':
         if (stok.length === 0) return 'Dolaplar boş';
-        return sktYakin > 0 ? `${stok.length} ürün · ${sktYakin} SKT yakın` : `${stok.length} ürün`;
+        return sktYakin > 0
+          ? `${stok.length} ürün · ${sktYakin} tarihi yakın`
+          : `${stok.length} ürün`;
       case 'alisveris':
         return sepetSayisi > 0 ? `${sepetSayisi} eksik ürün` : 'Liste boş';
       case 'tarifler':
@@ -81,7 +83,9 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
       case 'takviye':
         return takviyeSayisi > 0 ? `${takviyeSayisi} zaman · kutu stoğu` : 'Takviye ekle';
       case 'gelisim':
-        return sonKilo !== undefined ? `Son kayıt: ${sonKilo} kg` : 'Ölçü ve su geçmişi';
+        return sonKilo !== undefined
+          ? `Son kayıt: ${sonKilo.toLocaleString('tr-TR')} kg`
+          : 'Ölçü ve su geçmişi';
       case 'diyet':
         return durum.diyet ? 'Hedef ve makro hesabı' : 'İsteğe bağlı hedef ayarla';
       case 'tahliller': {
@@ -107,7 +111,7 @@ export default function Menu({ durum, bugun, degistir }: EkranOzellik) {
           <strong>{bugunOlay}</strong>
         </a>
         <a class="modul-ozet-kutu" href="#mutfak">
-          <span>SKT yakın</span>
+          <span>Tarihi yakın</span>
           <strong>{sktYakin}</strong>
         </a>
       </section>

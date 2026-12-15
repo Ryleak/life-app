@@ -578,7 +578,7 @@ a.spor-ust {
   font-family: var(--font-baslik);
   font-size: var(--y-xl);
   font-weight: 800;
-  color: var(--ana);
+  color: var(--ana-yazi);
   line-height: 1.05;
 }
 details summary {
@@ -626,6 +626,11 @@ details a {
 }
 .bunu-yap .cipler {
   justify-content: center;
+}
+/* Koyu sahnedeki çip, sayfadaki açık zemini almaz; yoksa beyaz üstüne beyaz yazar. */
+.ogun-sahne .cip:not([aria-pressed='true']) {
+  background: #ffffff1f;
+  color: #fff;
 }
 .bunu-yap {
   gap: 8px;
@@ -679,7 +684,7 @@ details a {
   box-shadow: var(--golge);
 }
 .hafta [aria-pressed='true'] small {
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-weight: 600;
 }
 .hareket {
@@ -878,7 +883,7 @@ details a {
   font-family: var(--font-baslik);
   font-size: var(--y-xl);
   font-weight: 800;
-  color: var(--ana);
+  color: var(--ana-yazi);
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -893,7 +898,7 @@ details a {
   border: 1.5px solid var(--ana);
 }
 .takip-kutu.su span {
-  color: var(--ana);
+  color: var(--ana-yazi);
   font-weight: 700;
 }
 .takip-kutu.su.tamam {
@@ -1359,7 +1364,7 @@ details a {
   display: flex;
   align-items: baseline;
   gap: 4px;
-  color: var(--ana);
+  color: var(--ana-yazi);
 }
 .olcu-deger b {
   font-family: var(--font-baslik);

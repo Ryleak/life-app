@@ -44,7 +44,7 @@
 .mutfak h2:first-child {
   margin-top: 0;
 }
-.mutfak h3 {
+.mutfak h2 {
   font-size: var(--y-m);
   padding: 0 16px 4px;
 }
@@ -636,7 +636,7 @@ html:has(.pencere[open]) {
 .karo small {
   font-size: var(--y-xs);
   font-weight: 700;
-  color: var(--ana);
+  color: var(--ana-yazi);
 }
 .karo[aria-pressed='true'] {
   box-shadow: inset 0 0 0 2.5px var(--ana);

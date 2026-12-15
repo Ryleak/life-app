@@ -12,6 +12,8 @@ interface Props {
 }
 const { baslik, aciklama = 'Mutfağını, öğünlerini, alışverişini ve sporunu tek yerden takip et.' } =
   Astro.props;
+const adres = new URL(Astro.url.pathname, Astro.site).href;
+const gorsel = new URL(yol('paylasim.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,6 +25,16 @@ const { baslik, aciklama = 'Mutfağını, öğünlerini, alışverişini ve spor
     <meta name="description" content={aciklama} />
     <meta property="og:title" content={baslik} />
     <meta property="og:description" content={aciklama} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Edendia" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content={adres} />
+    <meta property="og:image" content={gorsel} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Edendia uygulamasının telefon ekranları" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={adres} />
     <meta name="theme-color" content="#fafafa" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Edendia" />

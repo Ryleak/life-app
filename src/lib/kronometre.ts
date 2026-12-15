@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** Geri sayımda gösterilen süre: 3,5. */
+export const saniyeYaz = (sn: number): string =>
+  sn.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 export const KRONOMETRE_ANAHTARI = 'life-app:antrenman';
 
 /**
