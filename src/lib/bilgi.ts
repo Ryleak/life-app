@@ -154,6 +154,118 @@ export const KAYNAKLAR: readonly Kaynak[] = [
     atif: 'Ramezani Ahmadi ve ark. (2019), Clin Nutr',
     bulgu: 'Glutamin takviyesi kas kütlesine ve kas performansına anlamlı katkı sağlamadı.',
   },
+  {
+    id: 'schoenfeld2013',
+    atif: 'Schoenfeld, Aragon ve Krieger (2013), J Int Soc Sports Nutr',
+    bulgu:
+      'Toplam protein eşitlenince idman çevresinde protein almanın kas ve kuvvete ayrı bir etkisi kalmadı; belirleyici olan günlük toplam.',
+  },
+  {
+    id: 'kerksick2017',
+    atif: 'Kerksick ve ark. (2017), J Int Soc Sports Nutr',
+    bulgu:
+      'Uzman kurul görüşü: 3–4 saatte bir 20–40 g (0,25–0,40 g/kg) kaliteli protein. Bir saati geçen yoğun egzersizde saatte 30–60 g karbonhidrat.',
+  },
+  {
+    id: 'king2022',
+    atif: 'King ve ark. (2022), Sports Medicine',
+    bulgu:
+      'Karbonhidrat almak toplam iş hacmini artırdı; fayda 45 dakikadan uzun idmanda ve uzun açlıktan sonra belirgindi.',
+  },
+  {
+    id: 'helms2023',
+    atif: 'Helms ve ark. (2023), Sports Medicine - Open',
+    bulgu:
+      '8 haftayı tamamlayan 17 kişide hızlı kilo almak en çok yağı artırdı, kas kalınlığında açık bir ek kazanç görülmedi. Küçük bir çalışma.',
+  },
+  {
+    id: 'iraki2019',
+    atif: 'Iraki ve ark. (2019), Sports',
+    bulgu:
+      'Kas kazanma dönemi için derleme: ihtiyacın yaklaşık %10–20 üstünde kalori; deneyimli sporcu alt sınıra yakın kalsın.',
+  },
+  {
+    id: 'leidy2015',
+    atif: 'Leidy ve ark. (2015), Am J Clin Nutr',
+    bulgu:
+      'Günde 1,2–1,6 g/kg protein ve öğün başına yaklaşık 25–30 g, iştah ve kilo denetimine yardım ediyor; etki orta düzeyde.',
+  },
+  {
+    id: 'westerterp2004',
+    atif: 'Westerterp (2004), Nutrition & Metabolism',
+    bulgu:
+      'Sindirim sırasında harcanan enerji: proteinde kalorisinin %20–30’u, karbonhidratta %5–10’u, yağda %0–3’ü.',
+  },
+  {
+    id: 'gardner2018',
+    atif: 'Gardner ve ark. (2018), JAMA',
+    bulgu:
+      '609 kişi, 12 ay: sağlıklı az yağlı ve az karbonhidratlı beslenme arasında kilo kaybı bakımından anlamlı fark çıkmadı.',
+  },
+  {
+    id: 'hall2019',
+    atif: 'Hall ve ark. (2019), Cell Metabolism',
+    bulgu:
+      '20 kişi çok işlenmiş yiyeceklerle günde yaklaşık 500 kcal fazla yedi ve iki haftada 0,9 kg aldı; işlenmemişlerle aynı kadar verdi.',
+  },
+  {
+    id: 'holt1995',
+    atif: 'Holt ve ark. (1995), Eur J Clin Nutr',
+    bulgu:
+      'Aynı kalorideki 38 besinden en tok tutan haşlanmış patates, en az tok tutan kruvasandı. Küçük gruplarla yapıldı.',
+  },
+  {
+    id: 'bertoia2015',
+    atif: 'Bertoia ve ark. (2015), PLoS Medicine',
+    bulgu:
+      '133 bin kişilik uzun süreli takip: meyve ve nişastasız sebzeyi artıranlar daha az kilo aldı; mısır, bezelye ve patateste tersi görüldü. Gözlemdir, neden göstermez.',
+  },
+  {
+    id: 'kim2016',
+    atif: 'Kim ve ark. (2016), Am J Clin Nutr',
+    bulgu:
+      '21 deneyin birleşimi: günde bir porsiyon baklagil 6 haftada ortalama 0,34 kg kayıp sağladı; etki küçük.',
+  },
+  {
+    id: 'nishi2021',
+    atif: 'Nishi ve ark. (2021), Obesity Reviews',
+    bulgu: 'Deneylerde kuruyemiş yemek vücut ağırlığını anlamlı biçimde artırmadı.',
+  },
+  {
+    id: 'reynolds2019',
+    atif: 'Reynolds ve ark. (2019), Lancet',
+    bulgu: 'En düşük hastalık riski günde 25–29 g lif alanlarda görüldü.',
+  },
+  {
+    id: 'nieman2012',
+    atif: 'Nieman ve ark. (2012), PLoS ONE',
+    bulgu:
+      '14 bisikletçide 75 km boyunca muz, spor içeceğiyle aynı performansı verdi. Araştırmayı bir muz şirketi destekledi.',
+  },
+  {
+    id: 'vanvliet2017',
+    atif: 'van Vliet ve ark. (2017), Am J Clin Nutr',
+    bulgu:
+      'İdmandan sonra tam yumurta, aynı proteini veren yumurta beyazından daha çok kas yapımı uyardı. 10 kişi, kısa süreli ölçüm.',
+  },
+  {
+    id: 'hevia2021',
+    atif: 'Hevia-Larraín ve ark. (2021), Sports Medicine',
+    bulgu:
+      'Protein 1,6 g/kg’a eşitlenince 12 haftada vegan ve karışık beslenenler benzer kas ve kuvvet kazandı.',
+  },
+  {
+    id: 'guest2021',
+    atif: 'Guest ve ark. (2021), J Int Soc Sports Nutr',
+    bulgu:
+      'Kafein 3–6 mg/kg performansı artırıyor; en sık kullanılan zaman egzersizden 60 dakika önce.',
+  },
+  {
+    id: 'gardiner2023',
+    atif: 'Gardiner ve ark. (2023), Sleep Medicine Reviews',
+    bulgu:
+      '24 çalışmanın birleşimi: kafein toplam uykuyu yaklaşık 45 dakika kısaltıyor; bir fincan kahveyi yatmadan yaklaşık 9 saat önce kesmek öneriliyor.',
+  },
 ];
 
 export const BILGI_KONULARI: readonly BilgiKonusu[] = [
@@ -297,6 +409,198 @@ export const BILGI_KONULARI: readonly BilgiKonusu[] = [
         maddeler: [
           'Günde kilogram başına yaklaşık 35 ml, idmanda ayrıca 0,5–1 L.',
           'İdrarın açık sarıysa yeterli içiyorsun. Az su içmek bazı tahlil sonuçlarını da yalancı yüksek gösterir.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'yag-yakimi',
+    ad: 'Yağ yakmak için beslenme',
+    ozet: 'Hangi besin, ne kadar, hangi öğünde',
+    kaynaklar: [
+      'gardner2018',
+      'leidy2015',
+      'westerterp2004',
+      'hall2019',
+      'holt1995',
+      'bertoia2015',
+      'kim2016',
+      'nishi2021',
+      'reynolds2019',
+    ],
+    bolumler: [
+      {
+        baslik: 'Asıl kural',
+        maddeler: [
+          'Yağı tek bir besin yakmaz; harcadığından az kalori almak yaktırır. Günde 300–500 kcal açık yeterli.',
+          'Az yağlı ya da az karbonhidratlı beslenmek arasında belirgin fark yok; sürdürebildiğini seç.',
+          'Önemli olan saat değil toplam: akşam yenen yemek kendiliğinden yağa dönüşmez.',
+          'Greyfurt, sirke, yeşil çay ve acı biberin etkisi tartıda fark yaratacak kadar büyük değil.',
+        ],
+      },
+      {
+        baslik: 'Tabağı böyle kur',
+        maddeler: [
+          'Yarısı sebze, dörtte biri yağsız protein, dörtte biri tahıl ya da patates.',
+          'Her ana öğünde 25–40 g protein: 120–150 g çiğ tavuk, hindi ya da balık.',
+          'Proteinin sindirimi karbonhidrat ve yağdan daha çok enerji harcar, üstelik tok tutar.',
+          'Günde en az 25 g lif: sebze, meyve, baklagil ve tam tahıl.',
+        ],
+      },
+      {
+        baslik: 'En işe yarayanlar',
+        maddeler: [
+          'Protein: tavuk ve hindi göğsü, beyaz balık, ton balığı, yumurta beyazı, lor, skyr.',
+          'Karbonhidrat: haşlanmış patates, yulaf, bulgur, baklagil.',
+          'Meyve: çilek ve orman meyveleri, elma, armut, portakal.',
+          'Yağ: günde bir avuç kuruyemiş ve ölçülmüş zeytinyağı.',
+        ],
+      },
+      {
+        baslik: 'Önce bunları azalt',
+        maddeler: [
+          'Şekerli içecek ve meyve suyu: doyurmadan kalori verir.',
+          'Cips, bisküvi, hamur işi ve paketli tatlı: fark etmeden fazla yenir.',
+          'Göz kararı dökülen yağ, sos ve paketten yenen kuruyemiş.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kas-kazanma',
+    ad: 'Kas kazanmak için beslenme',
+    ozet: 'Protein, karbonhidrat ve kalori nasıl ayarlanır',
+    kaynaklar: ['morton2018', 'kerksick2017', 'king2022', 'hevia2021', 'vanvliet2017'],
+    bolumler: [
+      {
+        baslik: 'Üç şart',
+        maddeler: [
+          'İlerleyen ağırlık antrenmanı: besin tek başına kas yapmaz.',
+          'Günde kilogram başına 1,6–2,2 g protein. 75 kg için 120–165 g.',
+          'Yeterli kalori ve 7–9 saat uyku.',
+        ],
+      },
+      {
+        baslik: '30 g protein veren miktarlar',
+        maddeler: [
+          'Tavuk göğsü: 135 g çiğ.',
+          'Somon: 150 g çiğ. Ton balığı: 120 g süzülmüş.',
+          'Yumurta: 5 adet; ya da 2 yumurta ve 165 g yumurta beyazı.',
+          'Süzme yoğurt: 330 g. Lor: 215 g.',
+          'Kuru mercimek: 125 g. Bu çok büyük bir porsiyon; yarısını ye, kalanını yoğurt ya da yumurtayla tamamla.',
+        ],
+      },
+      {
+        baslik: 'Karbonhidrat ve yağ',
+        maddeler: [
+          'Karbonhidrat uzun idmanda daha çok set ve tekrar yapmana yardım eder; özellikle aç geldiysen.',
+          'Pirinç, makarna, patates, yulaf, ekmek ve muz idman öğünlerinin temel kaynaklarıdır.',
+          'Yağı kalorinin %20’sinin altına düşürme.',
+        ],
+      },
+      {
+        baslik: 'Bitkisel besleniyorsan',
+        maddeler: [
+          'Toplam protein yeterliyse kas kazancı benzer olabiliyor.',
+          'Baklagil, soya ve tahılı gün içinde birleştir. Hiç hayvansal yemiyorsan B12 takviyesi gerekir.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kilo-alma',
+    ad: 'Sağlıklı kilo almak',
+    ozet: 'Yağlanmadan, yavaş ve düzenli',
+    kaynaklar: ['helms2023', 'iraki2019', 'morton2018'],
+    bolumler: [
+      {
+        baslik: 'Ne kadar fazla',
+        maddeler: [
+          'İhtiyacının yaklaşık %10 üstünden başla; çoğu kişi için günde 200–300 kcal.',
+          'Haftada vücut ağırlığının %0,25–0,5’i kadar artış hedefle: 70 kg için 175–350 g.',
+          'Daha hızlı almak en çok yağı artırır.',
+          'Ağırlık çalışmadan alınan kilonun çoğu yağ olur.',
+        ],
+      },
+      {
+        baslik: 'İştahın azsa',
+        maddeler: [
+          'Öğün sayısını 4–5’e çıkar; birini içecek yap.',
+          'İçecek örneği: 300 ml süt, 1 muz, 50 g yulaf, 20 g fıstık ezmesi. Yaklaşık 600 kcal ve 22 g protein.',
+          'Yemeğe bir yemek kaşığı zeytinyağı eklemek yaklaşık 90–120 kcal demektir.',
+          'Suyu yemekten hemen önce değil, öğün aralarında iç.',
+        ],
+      },
+      {
+        baslik: 'Kalorisi yoğun iyi seçimler',
+        maddeler: [
+          'Kuruyemiş ve ezmeleri, tahin, zeytinyağı, avokado.',
+          'Pirinç, makarna, kuru meyve, hurma.',
+          'Tam yağlı süt ve yoğurt, peynir, somon, tam yumurta.',
+        ],
+      },
+      {
+        baslik: 'Ne zaman hekime',
+        maddeler: [
+          'İstemeden kilo veriyorsan ya da düzenli yediğin hâlde alamıyorsan hekime görün.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ogun-zamani',
+    ad: 'Ne zaman ne yenir',
+    ozet: 'İdmandan önce, sonra ve gece',
+    kaynaklar: [
+      'schoenfeld2013',
+      'kerksick2017',
+      'king2022',
+      'trommelen2023',
+      'nieman2012',
+      'guest2021',
+      'gardiner2023',
+    ],
+    bolumler: [
+      {
+        baslik: 'Önem sırası',
+        maddeler: [
+          'Önce günlük kalori ve protein, sonra öğünlere dağılım, en son saat.',
+          'İdmandan sonraki ilk yarım saatte protein almak şart değil; öncesinde yediysen acele etme.',
+        ],
+      },
+      {
+        baslik: 'İdmandan 2–4 saat önce',
+        maddeler: [
+          'Protein ve karbonhidrat birlikte: tavuk ve pilav, yumurta ve ekmek, yoğurt ve yulaf.',
+          'Yağı ve lifi az tut: kızartma, baklagil ve çok çiğ sebze mideyi rahatsız edebilir.',
+        ],
+      },
+      {
+        baslik: 'İdmandan 30–60 dakika önce',
+        maddeler: [
+          'Yalnız acıktıysan hafif karbonhidrat: muz, iki üç hurma ya da bir dilim ekmek ve bal.',
+          'Kahve içeceksen bu saatte; akşam idmanında atla.',
+        ],
+      },
+      {
+        baslik: 'İdman sırasında',
+        maddeler: [
+          'Bir saate kadar su yeter. Daha uzun ve yoğunsa saatte 30–60 g karbonhidrat düşün.',
+        ],
+      },
+      {
+        baslik: 'İdmandan sonra',
+        maddeler: [
+          'İki saat içinde normal bir öğün: 25–40 g protein, yanında karbonhidrat ve sebze.',
+          'Aynı gün ikinci idman yoksa karbonhidratı aceleyle yüklemek gerekmez.',
+        ],
+      },
+      {
+        baslik: 'Akşam idmanı ve gece',
+        maddeler: [
+          'Geç bitiyorsa hafif ve az yağlı ye: whey ve muz ya da yoğurt ve meyve.',
+          'Reflün varsa yatmadan önceki 2–3 saatte büyük ve yağlı öğün yeme.',
+          'Dinlenme günü proteini aynı tut; karbonhidratı biraz azaltabilirsin.',
         ],
       },
     ],

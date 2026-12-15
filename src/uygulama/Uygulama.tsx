@@ -10,6 +10,7 @@ import { siteTarifi, type UygulamaTarifi } from '../lib/oneri';
 import type { Tarif } from '../lib/tarif';
 import { surumBul, yeniSurumVar } from '../lib/surum';
 import { bugunIso } from '../lib/tarih';
+import { urunler } from '../lib/katalog';
 import { altCubukModulleri, modulBilgisi, type ModulKimligi } from '../lib/modul';
 import '../stil/mutfak.css';
 import '../stil/program.css';
@@ -33,6 +34,7 @@ import Rutinler, { RutinSayfasi } from './Rutinler';
 import Spor from './Spor';
 import Studyo from './Studyo';
 import Tahliller, { TahlilGunu, TahlilSeyri, tahlilBasligi } from './Tahliller';
+import Besinler, { BesinSayfasi } from './Besinler';
 import Bilgi, { BilgiKonu, bilgiBasligi } from './Bilgi';
 import Takviye from './Takviye';
 import Takvim from './Takvim';
@@ -109,6 +111,9 @@ const ALT_EKRANLAR = {
   'tahlil-seyir': { ad: 'Tahlil', ozet: '', menu: 'tahliller' as Ekran },
   /** Bilgi konusu; detay: konu kimliği. */
   'bilgi-konu': { ad: 'Bilgi', ozet: '', menu: 'bilgi' as Ekran },
+  besinler: { ad: 'Besin rehberi', ozet: '', menu: 'bilgi' as Ekran },
+  /** Tek besin; detay: katalog kimliği. */
+  besin: { ad: 'Besin', ozet: '', menu: 'bilgi' as Ekran },
 } as const;
 type AltEkran = keyof typeof ALT_EKRANLAR;
 
@@ -274,7 +279,9 @@ export default function Uygulama() {
                 ? tahlilBasligi(ekran, detay)
                 : ekran === 'bilgi-konu'
                   ? bilgiBasligi(detay)
-                  : '') || bilgi.ad;
+                  : ekran === 'besin'
+                    ? urunler[detay]?.ad
+                    : '') || bilgi.ad;
   // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
@@ -289,9 +296,11 @@ export default function Uygulama() {
         ? adresYap('is', `ogun:${detay}`)
         : ekran === 'yemek'
           ? adresYap('pisir', detayAdi)
-          : bilgi.menu
-            ? `#${bilgi.menu}`
-            : '#menu';
+          : ekran === 'besin'
+            ? '#besinler'
+            : bilgi.menu
+              ? `#${bilgi.menu}`
+              : '#menu';
   useEffect(() => {
     document.title = `${baslik} | Edendia`;
   }, [baslik]);
@@ -304,7 +313,7 @@ export default function Uygulama() {
             <a
               class="geri"
               href={geri}
-              aria-label={`Geri: ${ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Yemek seç' : TUM_EKRANLAR[bilgi.menu ?? 'menu'].ad}`}
+              aria-label={`Geri: ${ekran === 'pisir' ? detay : ekran === 'yemek' ? 'Yemek seç' : ekran === 'besin' ? 'Besin rehberi' : TUM_EKRANLAR[bilgi.menu ?? 'menu'].ad}`}
             >
               <svg class="ok" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M15 6l-6 6 6 6" />
@@ -337,6 +346,8 @@ export default function Uygulama() {
         {ekran === 'tahlil-gun' && <TahlilGunu key={detay} {...ortak} tarih={detay} />}
         {ekran === 'tahlil-seyir' && <TahlilSeyri key={detay} {...ortak} id={detay} />}
         {ekran === 'bilgi' && <Bilgi />}
+        {ekran === 'besinler' && <Besinler durum={durum} />}
+        {ekran === 'besin' && <BesinSayfasi durum={durum} id={detay} />}
         {ekran === 'bilgi-konu' && <BilgiKonu id={detay} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {((ekran === 'is' && tur === 'ogun') || ekran === 'ogun') && (
