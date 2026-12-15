@@ -87,5 +87,12 @@
 - [x] Alt çubukta Öğün ve Spor; menüde beslenme ve spor başta, rehberler doğrudan açılır
 - [x] Spor'da ağırlık ve tekrar yan yana; besin rehberi proteine göre açılır
 
+## Faz 14: İdman takibi
+- [x] İdmanı başlat; sete dokununca dinlenme sayar, süre dolunca kendiliğinden geçmez, fazlasını sayıp bekler
+- [x] Her setin ağırlığı ve tekrarı ayrı; sonraki setin ağırlığı geçen seferki artışa göre önerilir
+- [x] Geçmiş antrenmanlar, günün dökümü, hareketin geçmişi ve bir ay önceyle karşılaştırma
+- [x] Sıfırla: yalnız süre ya da bugünün setleriyle birlikte
+- [x] Bitirince yapılmayan set yapılmış sayılmaz
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

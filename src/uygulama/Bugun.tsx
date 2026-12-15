@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
-import { hepsiniYaz } from '../lib/antrenman';
+import { antrenmanYaz, hepsiniYaz } from '../lib/antrenman';
 import { gunKaydi, gununOgunleri, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { modulAcikMi } from '../lib/modul';
 import { ogunBesini } from '../lib/ogunYemek';
@@ -54,7 +54,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
     : [];
   const spor = modulAcikMi(durum.moduller, 'spor')
     ? antrenmanDurumu(durum, bugun)
-    : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0 };
+    : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0, bitti: false };
   const isler = bugununIsleri(
     ogunler,
     zamanlar,
@@ -80,7 +80,7 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       ? (kayit.yenen?.includes(x.ogun.ad) ?? false)
       : x.tur === 'takviye'
         ? (kayit.takviye?.includes(x.zaman.ad) ?? false)
-        : spor.biten >= spor.toplam;
+        : spor.bitti;
   const biten = isler.filter(bittiMi).length;
   const yenen = yenenToplam(durum, bugun);
   const hedef = gunlukMakroHedefi(durum);
@@ -99,7 +99,10 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       );
     } else {
       degistir(
-        hepsiniYaz(durum, bugun, spor.a.hareketler, !bitti),
+        // Set set işaretlenen antrenmanda yalnız bitti bilgisi değişir; setler olduğu gibi kalır.
+        spor.biten > 0 && spor.biten < spor.toplam
+          ? antrenmanYaz(durum, bugun, { ad: spor.a.ad, bitti: !bitti })
+          : hepsiniYaz(durum, bugun, spor.a.hareketler, !bitti),
         bitti ? 'Antrenman işareti kalktı.' : 'Antrenman bitti.',
       );
     }

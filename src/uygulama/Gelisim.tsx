@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { adresYap } from '../lib/adres';
 import {
   agirlikSerileri,
   haftaBasi,
@@ -246,12 +247,14 @@ export default function Gelisim(p: EkranOzellik) {
           <p class="soluk">Antrenmanda ağırlığını yazdıkça gelişimin burada çıkar.</p>
         ) : (
           <ul class="liste">
-            {agirlik.map(({ ad, seri }) => {
+            {agirlik.map(({ anahtar, ad, seri }) => {
               const fark = (seri.at(-1)?.deger ?? 0) - (seri[0]?.deger ?? 0);
               return (
-                <li key={ad} class="olcum">
+                <li key={anahtar} class="olcum">
                   <span>
-                    <b>{ad}</b>
+                    <a class="olcum-ac" href={adresYap('hareket-gecmis', anahtar)}>
+                      {ad}
+                    </a>
                     <small class="soluk">
                       {seri.length > 1
                         ? `${tarihYaz(seri[0]?.tarih ?? '')}: ${sayiYaz(seri[0]?.deger ?? 0)} kg`
