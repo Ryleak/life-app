@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { bugununIsleri } from './bugunListe';
-import { ogunOku, takviyeOku, type Program } from './program';
+import { idmanGunuMu, ogunOku, sporOku, takviyeOku, type Program } from './program';
 import { gunEkle } from './tarih';
 import { kacir, katla } from './takvim';
 
@@ -26,7 +26,7 @@ export interface Hatirlatici {
 }
 
 const saatYazisi = (dk: number) => {
-  const d = Math.round(dk / 15) * 15;
+  const d = Math.min(1425, Math.max(0, Math.round(dk / 15) * 15));
   return `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`;
 };
 
@@ -45,12 +45,14 @@ export function hatirlaticilar(
   const takviye = takviyeOku(program?.takviye ?? '');
   const harita = new Map<string, Hatirlatici>();
   for (let g = 0; g < 7; g++) {
-    for (const is of bugununIsleri(ogunOku(program?.ogun?.[g] ?? ''), takviye, false)) {
-      if (is.tur === 'spor') continue;
+    const ogunler = ogunOku(program?.ogun?.[g] ?? '');
+    for (const is of bugununIsleri(ogunler, takviye, idmanGunuMu(program, g), ayar.saat)) {
       const aciklama =
         is.tur === 'ogun'
           ? is.ogun.satirlar.map((s) => s.map((k) => k.ham).join(' / ')).join(', ')
-          : is.zaman.icerik.join(', ');
+          : is.tur === 'takviye'
+            ? is.zaman.icerik.join(', ')
+            : sporOku(program?.spor?.[g] ?? '').ad;
       const eski = harita.get(is.anahtar);
       if (eski) {
         eski.gunler.push(g);
@@ -59,11 +61,14 @@ export function hatirlaticilar(
       }
       harita.set(is.anahtar, {
         anahtar: is.anahtar,
-        baslik: is.tur === 'ogun' ? is.ogun.ad : `Takviye: ${is.zaman.ad}`,
+        baslik:
+          is.tur === 'ogun'
+            ? is.ogun.ad
+            : is.tur === 'takviye'
+              ? `Takviye: ${is.zaman.ad}`
+              : 'Antrenman',
         aciklama,
-        saat:
-          ayar.saat?.[is.anahtar] ??
-          (is.tur === 'ogun' ? ogunSaati(is.sira) : varsayilanSaat(is.sira)),
+        saat: is.saat ?? (is.tur === 'takviye' ? varsayilanSaat(is.sira) : ogunSaati(is.sira)),
         gunler: [g],
         acik: !(ayar.kapali ?? []).includes(is.anahtar),
         sira: is.sira,

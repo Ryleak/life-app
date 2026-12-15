@@ -111,6 +111,12 @@ export async function bulutaYaz(
   return sonAyar(ayar, gistSemasi.parse(g));
 }
 
+/** Bulutta bu cihazın bilmediği bir kayıt var mı; hiçbir şeyi değiştirmez. */
+export async function bulutYeniMi(ayar: GistAyari, getir: Getir = fetch): Promise<boolean> {
+  const g = await bul(ayar, getir);
+  return g !== null && g.updated_at !== ayar.surum;
+}
+
 export async function buluttanOku(
   ayar: GistAyari,
   getir: Getir = fetch,

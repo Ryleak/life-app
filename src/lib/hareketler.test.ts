@@ -66,4 +66,11 @@ describe('hareketler 3D katalogu', () => {
       for (const a of p.adimlar) expect(a.sn).toBeGreaterThan(0);
     }
   });
+
+  it('en uzun eşleşen adı seçer', () => {
+    expect(hareketBul('Bulgarian Split Squat (Önce SOL bacak)')?.id).toBe('bulgarian');
+    expect(hareketBul('Incline Dumbbell Curl')?.ad).toContain('Curl');
+    expect(hareketBul('Deep Hack Squat')?.id).toBe('deep_squat');
+    expect(hareketBul('Incline Dumbbell Press')?.id).toBe('incline_press');
+  });
 });

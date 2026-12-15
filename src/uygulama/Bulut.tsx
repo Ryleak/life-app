@@ -27,6 +27,80 @@ function halYazisi(h: BulutHali): string {
   }
 }
 
+async function buluttanAl(
+  degistir: EkranOzellik['degistir'],
+  setCalisiyor: (b: boolean) => void,
+  setHata: (h: string | null) => void,
+) {
+  const a = gistAyariOku(localStorage);
+  if (!a) return;
+  setCalisiyor(true);
+  setHata(null);
+  try {
+    const s = await buluttanOku(a);
+    const yeni = iceAktar(s.icerik);
+    if (confirm('Bu cihazdaki veriler buluttakiyle değiştirilecek. Devam edilsin mi?')) {
+      ayarKaydet(s.ayar);
+      bulut.sifirla();
+      if (degistir(yeni, 'Buluttaki kayıt yüklendi.')) bulut.sifirla();
+    }
+  } catch (e) {
+    setHata(e instanceof Error ? e.message : 'Buluttan alınamadı.');
+  }
+  setCalisiyor(false);
+}
+
+/** Bulutta seçim bekleyen ya da kaydedilemeyen bir şey varsa Bugün'ün başında sorar. */
+export function BulutUyarisi({ durum, degistir }: EkranOzellik) {
+  const [hal, setHal] = useState(bulut.hal);
+  const [calisiyor, setCalisiyor] = useState(false);
+  const [hata, setHata] = useState<string | null>(null);
+  useEffect(() => bulut.abone(setHal) as () => void, []);
+  if (hal.tur !== 'cakisma' && hal.tur !== 'hata') return null;
+  return (
+    <section class="kutu" role="status">
+      <h2>{hal.tur === 'cakisma' ? 'Bulutta daha yeni kayıt var' : 'Buluta kaydedilemedi'}</h2>
+      <p class="soluk">
+        {hal.tur === 'cakisma'
+          ? 'Başka bir cihazdan kaydedilmiş. Hangisi kalsın? Seçmediğinin üzerine yazılır.'
+          : `${hal.mesaj} Verin bu cihazda duruyor.`}
+      </p>
+      {hata && <p class="kotu">{hata}</p>}
+      {hal.tur === 'cakisma' ? (
+        <div class="ikili">
+          <button
+            type="button"
+            class="dugme"
+            disabled={calisiyor}
+            onClick={() => void buluttanAl(degistir, setCalisiyor, setHata)}
+          >
+            Buluttaki
+          </button>
+          <button
+            type="button"
+            class="dugme ikincil"
+            disabled={calisiyor}
+            onClick={() => {
+              if (confirm('Buluttaki kaydın üzerine bu cihazdaki yazılacak. Devam edilsin mi?'))
+                void bulut.simdiGonder(disaAktar(durum), true);
+            }}
+          >
+            Bu cihazdaki
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          class="dugme"
+          onClick={() => void bulut.simdiGonder(disaAktar(durum))}
+        >
+          Yeniden dene
+        </button>
+      )}
+    </section>
+  );
+}
+
 export default function Bulut({ durum, bugun, degistir }: EkranOzellik) {
   const [bagli, setBagli] = useState(() => gistAyariOku(localStorage) !== null);
   const [hal, setHal] = useState(bulut.hal);
@@ -54,25 +128,6 @@ export default function Bulut({ durum, bugun, degistir }: EkranOzellik) {
         bulut.sifirla();
         await bulut.simdiGonder(disaAktar(durum));
       } else setHata(e instanceof Error ? e.message : 'Bağlanılamadı.');
-    }
-    setCalisiyor(false);
-  }
-
-  async function buluttanAl() {
-    const a = gistAyariOku(localStorage);
-    if (!a) return;
-    setCalisiyor(true);
-    setHata(null);
-    try {
-      const s = await buluttanOku(a);
-      const yeni = iceAktar(s.icerik);
-      if (confirm('Bu cihazdaki veriler buluttakiyle değiştirilecek. Devam edilsin mi?')) {
-        ayarKaydet(s.ayar);
-        bulut.sifirla();
-        if (degistir(yeni, 'Buluttaki kayıt yüklendi.')) bulut.sifirla();
-      }
-    } catch (e) {
-      setHata(e instanceof Error ? e.message : 'Buluttan alınamadı.');
     }
     setCalisiyor(false);
   }
@@ -129,7 +184,7 @@ export default function Bulut({ durum, bugun, degistir }: EkranOzellik) {
                 type="button"
                 class="dugme"
                 disabled={calisiyor}
-                onClick={() => void buluttanAl()}
+                onClick={() => void buluttanAl(degistir, setCalisiyor, setHata)}
               >
                 Buluttaki
               </button>
@@ -156,7 +211,7 @@ export default function Bulut({ durum, bugun, degistir }: EkranOzellik) {
                 type="button"
                 class="dugme ikincil"
                 disabled={calisiyor}
-                onClick={() => void buluttanAl()}
+                onClick={() => void buluttanAl(degistir, setCalisiyor, setHata)}
               >
                 Buluttan al
               </button>

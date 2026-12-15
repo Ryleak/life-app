@@ -247,7 +247,7 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
     form: 'Üstte dik duruş, 3 sn kontrollü kalça diz çizgisinin altına inene kadar tam otur, dipte zıplamadan 1 sn bekle, 1 sn güçlü yukarı kalk.',
     nefes: 'Üstte %75 360° al ve karnı kilitle, 3 sn iniş + 1 sn dipte tut, kalkışta "tıssss" ver.',
     hatalar: [
-      'Yarım inmek (90°) kalça gelişimini 3 kat düşürür.',
+      'Yarım inmek (90°): bir çalışmada yarım inenlerin kalçası yaklaşık 3 kat az büyüdü.',
       'Boğazı kilitlemek karın içi basıncı aşırı artırır; çıkarken "tıssss" bırak.',
     ],
     kamera: { pos: [2.45, 1.32, 2.35], hedef: [0, 0.85, 0] },
@@ -2694,11 +2694,18 @@ export const HAREKETLER_3D: readonly Hareket3D[] = [
 export function hareketBul(ad: string): Hareket3D | null {
   const temiz = duzle(ad);
   if (!temiz) return null;
-  for (const h of HAREKETLER_3D) {
-    if (h.id === temiz || duzle(h.ad) === temiz) return h;
-    if (h.anahtarlar.some((k) => temiz.includes(duzle(k)))) return h;
-  }
-  return null;
+  const ayni = HAREKETLER_3D.find((h) => h.id === temiz || duzle(h.ad) === temiz);
+  if (ayni) return ayni;
+  // "Split squat" hem "squat" hem "split squat" içerir: en uzun eşleşme kazanır.
+  let sonuc: Hareket3D | null = null;
+  let boy = 0;
+  for (const h of HAREKETLER_3D)
+    for (const k of h.anahtarlar.map(duzle))
+      if (k.length > boy && temiz.includes(k)) {
+        sonuc = h;
+        boy = k.length;
+      }
+  return sonuc;
 }
 
 export function hareketIdIleBul(id: string): Hareket3D {

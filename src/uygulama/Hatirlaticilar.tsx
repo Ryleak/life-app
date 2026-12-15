@@ -10,7 +10,7 @@ const gunYazisi = (gunler: number[]) =>
         .map((g) => GUN_KISA[g])
         .join(', ');
 
-/** Öğün ve takviye saatleri; telefonun takvimine haftalık tekrarlayan hatırlatıcı olarak gider. */
+/** Öğün, takviye ve antrenman saatleri; telefonun takvimine haftalık tekrarlayan hatırlatıcı olarak gider. */
 export default function Hatirlaticilar({ durum, degistir, bugun }: EkranOzellik) {
   const ayar = durum.hatirlatici;
   const liste = hatirlaticilar(durum.program, ayar);
@@ -20,8 +20,8 @@ export default function Hatirlaticilar({ durum, degistir, bugun }: EkranOzellik)
     <section class="kutu hatirlatici">
       <h2>Takvim hatırlatıcısı</h2>
       <p class="soluk">
-        Saatleri seç, takvimine ekle. Takvim tam vaktinde kilit ekranına bildirim gönderir ve her
-        hafta kendiliğinden tekrarlar.
+        Saatleri seç; Bugün listesi de bu saatlere göre dizilir. Takvimine eklersen takvim tam
+        vaktinde kilit ekranına bildirim gönderir ve her hafta kendiliğinden tekrarlar.
       </p>
       <ul class="hatirlatici-liste">
         {liste.map((h) => (

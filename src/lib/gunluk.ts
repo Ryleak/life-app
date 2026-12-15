@@ -30,6 +30,8 @@ export const gunKaydiSemasi = z.looseObject({
   /** Hareket → tamamlanan set sayısı. */
   setler: z.record(z.string(), z.number()).optional(),
   kg: z.record(z.string(), z.number()).optional(),
+  /** Hareket → her setin tekrarı; bilinmeyen 0. */
+  tekrar: z.record(z.string(), z.array(z.number().int().min(0))).optional(),
   takviye: z.array(z.string()).optional(),
   /** Öğün → bugün pişirilecek tarif. */
   yemek: z.record(z.string(), z.string()).optional(),

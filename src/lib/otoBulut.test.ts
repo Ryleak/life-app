@@ -2,13 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { BulutYeniHatasi, type GistAyari } from './gist';
 import { BEKLEME_MS, otoBulut, type BulutHali } from './otoBulut';
 
-function kur(yaz: (a: GistAyari, icerik: string, zorla: boolean) => Promise<GistAyari>) {
+function kur(
+  yaz: (a: GistAyari, icerik: string, zorla: boolean) => Promise<GistAyari>,
+  yeni = false,
+) {
   let ayar: GistAyari | null = { anahtar: 'a' };
   const isler: { f: () => void; ms: number }[] = [];
   const o = otoBulut({
     ayarOku: () => ayar,
     ayarYaz: (a) => (ayar = a),
     yaz,
+    yeniMi: () => Promise.resolve(yeni),
     simdi: () => 42,
     zamanla: (f, ms) => isler.push({ f, ms }),
     iptal: (t) => isler.splice(Number(t) - 1, 1, { f: () => undefined, ms: 0 }),
@@ -81,5 +85,19 @@ describe('otomatik bulut kaydı', () => {
     t.o.degisti('v1');
     await t.o.simdiGonder();
     expect(t.o.hal().tur).toBe('kapali');
+  });
+
+  it('açılışta buluttaki yeni kaydı haber verir, hiçbir şey yazmaz', async () => {
+    const yaz = () => Promise.reject(new Error('yazmamalı'));
+    const t = kur(yaz, true);
+    await t.o.denetle();
+    expect(t.o.hal().tur).toBe('cakisma');
+    const ayni = kur(yaz);
+    await ayni.o.denetle();
+    expect(ayni.o.hal().tur).toBe('tamam');
+    const bagsiz = kur(yaz, true);
+    bagsiz.baglantiyiKes();
+    await bagsiz.o.denetle();
+    expect(bagsiz.o.hal().tur).toBe('tamam');
   });
 });

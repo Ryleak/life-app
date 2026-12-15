@@ -56,4 +56,19 @@ describe('hatırlatıcılar', () => {
   it('hiçbiri açık değilse takvim yok', () => {
     expect(hatirlaticiTakvimi([], BUGUN)).toBeNull();
   });
+
+  it('yazılı saati ve idman gününü kullanır', () => {
+    const l = hatirlaticilar({
+      ogun: { '1': ogun, '2': ogun },
+      spor: { '1': 'Squat 3x10' },
+      takviye: 'Öğün 1 (08:30): D3\nGece (22:50, idman günü): Whey',
+    });
+    expect(l.map((h) => [h.baslik, h.saat, h.gunler.length])).toEqual([
+      ['Takviye: Öğün 1', '08:30', 7],
+      ['Öğün 1', '08:30', 2],
+      ['Öğün 2', '20:00', 2],
+      ['Antrenman', '21:30', 1],
+      ['Takviye: Gece', '22:50', 1],
+    ]);
+  });
 });

@@ -75,7 +75,12 @@ describe('önceki kayıt', () => {
         [BUGUN]: { kg: { squat: 50 } },
       },
     };
-    expect(oncekiKayit(d, 'squat', BUGUN)).toEqual({ tarih: '2026-12-05', kg: 45, set: 2 });
+    expect(oncekiKayit(d, 'squat', BUGUN)).toEqual({
+      tarih: '2026-12-05',
+      kg: 45,
+      set: 2,
+      tekrar: [],
+    });
     expect(oncekiKayit(d, 'bench', BUGUN)).toBeNull();
   });
 });

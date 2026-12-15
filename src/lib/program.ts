@@ -37,6 +37,8 @@ export interface Ogun {
   makro: Makro | null;
   /** Her satır bir ya da daha çok seçenektir: "tavuk / hindi". */
   satirlar: Kalem[][];
+  /** Parantezde yazılan saat: "Öğün 1 (08:30)". */
+  saat?: string;
 }
 
 const kucuk = (s: string) => s.toLocaleLowerCase('tr');
@@ -140,19 +142,44 @@ const virgul = (s: string) =>
     .map((x) => x.trim())
     .filter(Boolean);
 
+/** "18:00, idman günü" → "18:00". */
+function saatOku(yazi: string): { saat?: string } {
+  const m = /(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)/.exec(yazi);
+  return m ? { saat: `${(m[1] ?? '').padStart(2, '0')}:${m[2] ?? ''}` } : {};
+}
+
 export const ogunOku = (metin: string): Ogun[] =>
   bolumler(metin, 'Öğün 1', OGUN_ADI).map((b) => ({
     ad: b.ad,
     makro: makroOku(b.not),
     satirlar: b.satirlar.flatMap(virgul).map(secenekler),
+    ...saatOku(b.not),
   }));
 
 export interface TakviyeZamani {
   ad: string;
   icerik: string[];
+  saat?: string;
+  /** Yazılmışsa yalnız antrenman ya da yalnız dinlenme günü alınır. */
+  gun?: 'idman' | 'dinlenme';
+}
+function takviyeGunu(yazi: string): Pick<TakviyeZamani, 'gun'> {
+  const d = duzle(yazi);
+  if (/(idman|antrenman|spor) gun/.test(d)) return { gun: 'idman' };
+  if (/(dinlenme|off) gun/.test(d)) return { gun: 'dinlenme' };
+  return {};
 }
 export const takviyeOku = (metin: string): TakviyeZamani[] =>
-  bolumler(metin, 'Her gün').map((b) => ({ ad: b.ad, icerik: b.satirlar.flatMap(virgul) }));
+  bolumler(metin, 'Her gün').map((b) => ({
+    ad: b.ad,
+    icerik: b.satirlar.flatMap(virgul),
+    ...saatOku(b.not),
+    ...takviyeGunu(`${b.ad} ${b.not}`),
+  }));
+
+/** O gün alınacak takviyeler. */
+export const gununTakviyesi = (l: TakviyeZamani[], idman: boolean): TakviyeZamani[] =>
+  l.filter((z) => z.gun === undefined || (z.gun === 'idman') === idman);
 
 const DOZ_BIRIMI = '(?:mcg|mg|gr?|gram|iu|ml|servis|ölçek|kapsül|tablet|hap|damla|adet|tane)';
 const ADET_SAYISI = /(?:^|\s)(?:[x×]\s*(\d+)|(\d+)\s*[x×])(?![\p{L}\d])/iu;
@@ -283,6 +310,12 @@ export function sporOku(metin: string): Antrenman {
       };
     }),
   };
+}
+
+/** Haftanın o gününde antrenman var mı; "Dinlenme" adlı gün sayılmaz. */
+export function idmanGunuMu(program: Program | undefined, gun: number): boolean {
+  const a = sporOku(program?.spor?.[gun] ?? '');
+  return a.hareketler.length > 0 && !/dinlenme/.test(duzle(a.ad));
 }
 
 const hareketYaz = (h: Hareket): string =>

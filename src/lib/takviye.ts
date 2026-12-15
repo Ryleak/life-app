@@ -1,7 +1,14 @@
 import { z } from 'zod';
 import type { Durum } from './depo';
 import { duzle } from './katalog';
-import { takviyeAdi, takviyeDozu, takviyeOku, type TakviyeBirimi } from './program';
+import {
+  HAFTA,
+  idmanGunuMu,
+  takviyeAdi,
+  takviyeDozu,
+  takviyeOku,
+  type TakviyeBirimi,
+} from './program';
 import type { Ihtiyac } from './stok';
 
 /** Bu kadar günlük ya da daha az kalan takviye alışverişe girer. */
@@ -24,7 +31,7 @@ export interface Takviye {
   kez: number;
   /** Bir alımda alınan miktar. */
   alim: number;
-  /** Bir günde biten miktar. */
+  /** Alındığı günde biten miktar. */
   gunluk: number;
   /** Elde kalan miktar; sayılmamışsa null. */
   doz: number | null;
@@ -50,12 +57,21 @@ export function alimMiktari(d: Durum, yazi: string): number {
 /** Programdaki takviyeler, stok anahtarıyla. */
 export function takviyeRafi(d: Durum): Map<string, Takviye> {
   const raf = new Map<string, Takviye>();
-  for (const yazi of takviyeOku(d.program?.takviye ?? '').flatMap((z) => z.icerik)) {
+  // Yalnız antrenman günü alınan, haftada o kadar gün biter.
+  const idman = HAFTA.filter((g) => idmanGunuMu(d.program, g)).length / 7;
+  const oran = { idman, dinlenme: 1 - idman, her: 1 };
+  const ortalama = new Map<string, number>();
+  const alimlar = takviyeOku(d.program?.takviye ?? '').flatMap((z) =>
+    z.icerik.map((x) => ({ yazi: x, pay: oran[z.gun ?? 'her'] })),
+  );
+  for (const { yazi, pay } of alimlar) {
     const ad = takviyeAdi(yazi);
     const k = duzle(ad);
     const onceki = raf.get(k);
     const ilk = onceki?.yazi ?? yazi;
     const gunluk = (onceki?.gunluk ?? 0) + alimMiktari(d, yazi);
+    const ort = (ortalama.get(k) ?? 0) + alimMiktari(d, yazi) * pay;
+    ortalama.set(k, ort);
     const doz = d.takviyeStok?.[k] ?? null;
     raf.set(k, {
       ad: ad.charAt(0).toLocaleUpperCase('tr') + ad.slice(1),
@@ -65,7 +81,7 @@ export function takviyeRafi(d: Durum): Map<string, Takviye> {
       alim: alimMiktari(d, ilk),
       gunluk,
       doz,
-      gun: doz === null || gunluk <= 0 ? null : Math.floor(doz / gunluk),
+      gun: doz === null || ort <= 0 ? null : Math.floor(doz / ort),
       kutu: d.takviyeKutu?.[k] ?? null,
     });
   }

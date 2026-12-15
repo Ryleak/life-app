@@ -1,11 +1,12 @@
 import { useState } from 'preact/hooks';
 import { adresYap } from '../lib/adres';
 import { bugununIsleri, type Is } from '../lib/bugunListe';
-import { gunKaydi, gununOgunleri, gunYaz, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
+import { hepsiniYaz } from '../lib/antrenman';
+import { gunKaydi, gununOgunleri, seciliKalemler, takviyeIsaretle } from '../lib/gunluk';
 import { modulAcikMi } from '../lib/modul';
 import { ogunBesini } from '../lib/ogunYemek';
 import { bosMu, ornekDurum } from '../lib/ornek';
-import { haftaninGunu, takviyeOku, type Ogun } from '../lib/program';
+import { haftaninGunu, idmanGunuMu, takviyeOku, type Ogun } from '../lib/program';
 import {
   gecenGunMetni,
   kalanGun,
@@ -54,7 +55,13 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
   const spor = modulAcikMi(durum.moduller, 'spor')
     ? antrenmanDurumu(durum, bugun)
     : { a: { ad: '', hareketler: [] }, biten: 0, toplam: 0 };
-  const isler = bugununIsleri(ogunler, zamanlar, spor.toplam > 0);
+  const isler = bugununIsleri(
+    ogunler,
+    zamanlar,
+    spor.toplam > 0,
+    durum.hatirlatici?.saat,
+    idmanGunuMu(durum.program, haftaninGunu(bugun)),
+  );
   const rutinler = durum.rutinler ?? [];
   const vaktiGelenRutinler = modulAcikMi(durum.moduller, 'rutin')
     ? rutinSirala(
@@ -91,11 +98,8 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
         bitti ? `${x.zaman.ad}: işaret kalktı.` : `${x.zaman.ad}: alındı.`,
       );
     } else {
-      const setler = Object.fromEntries(
-        spor.a.hareketler.map((h) => [h.anahtar, bitti ? 0 : h.set]),
-      );
       degistir(
-        gunYaz(durum, bugun, { setler }),
+        hepsiniYaz(durum, bugun, spor.a.hareketler, !bitti),
         bitti ? 'Antrenman işareti kalktı.' : 'Antrenman bitti.',
       );
     }
@@ -112,7 +116,12 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
           : [m.kcal > 0 ? `${m.kcal} kcal` : '', yemek?.ad ?? ''].filter(Boolean).join(' · '),
       };
     }
-    if (x.tur === 'takviye') return { ad: x.zaman.ad, alt: x.zaman.icerik.join(', ') };
+    if (x.tur === 'takviye')
+      return {
+        // Öğünle aynı adı taşıyan takviye zamanı listede karışmasın.
+        ad: ogunler.some((o) => o.ad === x.zaman.ad) ? `${x.zaman.ad} takviyesi` : x.zaman.ad,
+        alt: x.zaman.icerik.join(', '),
+      };
     return {
       ad: spor.a.ad || 'Antrenman',
       alt: `${spor.biten} / ${spor.toplam} set`,
@@ -237,7 +246,8 @@ export default function Bugun(p: EkranOzellik & { site: UygulamaTarifi[] | null 
       <ol class="isler">
         {isler.map((x) => {
           const bitti = bittiMi(x);
-          const { ad, alt } = bilgi(x);
+          const { ad, alt: altYazi } = bilgi(x);
+          const alt = [x.saat, altYazi].filter(Boolean).join(' · ');
           return (
             <li key={x.anahtar} class={`is ${bitti ? 'bitti' : ''} ${x.tur}`}>
               <div class="is-satir">

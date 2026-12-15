@@ -184,12 +184,22 @@ a.spor-ust {
   border-radius: 999px;
   justify-self: start;
 }
+.set-ayar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hapkutu-not {
+  color: var(--sahne-soluk);
+  font-size: var(--y-s);
+  padding: 4px 6px;
+}
 .kutu.bitti .kg {
   background: var(--yuz);
 }
 .kg button {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--ana);
   color: var(--ana-ust);
@@ -697,6 +707,10 @@ details a {
 }
 .takip-kutu dd,
 .takip-kutu b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 3px;
   margin: 0;
   font-family: var(--font-baslik);
   font-size: var(--y-xl);
@@ -706,8 +720,6 @@ details a {
   white-space: nowrap;
 }
 .takip-kutu small {
-  display: inline;
-  margin-left: 3px;
   font-family: var(--font-govde);
   font-size: var(--y-xs);
   font-weight: 500;
@@ -1008,6 +1020,10 @@ details a {
 .onceki {
   font-size: var(--y-m);
   color: var(--soluk);
+}
+.onceki.iyi {
+  color: var(--iyi);
+  font-weight: 600;
 }
 .onceki b {
   color: var(--yazi);
