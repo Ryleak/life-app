@@ -93,6 +93,7 @@
 - [x] Geçmiş antrenmanlar, günün dökümü, hareketin geçmişi ve bir ay önceyle karşılaştırma
 - [x] İdman sırasında hareketler tek tek; sonrakine kullanıcı geçer, numarayla istediğine atlar
 - [x] Programdaki herhangi bir gün bugün başlatılır; günler kalıcı olarak yer değiştirir
+- [x] Isınma ve soğuma satırı stüdyodaki hazır sırayı açar
 - [x] Sıfırla: yalnız süre ya da bugünün setleriyle birlikte
 - [x] Bitirince yapılmayan set yapılmış sayılmaz
 

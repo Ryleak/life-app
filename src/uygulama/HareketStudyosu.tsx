@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { hareketIdIleBul } from '../lib/hareketler';
-import { ICE_SIKISTIRMA, iletidekiHareket, sahneKimligi, studyoAdresi } from '../lib/studyo';
+import {
+  ICE_SIKISTIRMA,
+  iletidekiHareket,
+  sahneKimligi,
+  studyoAdresi,
+  yalnizStudyoda,
+} from '../lib/studyo';
 import YedekStudyo from './Studyo';
 
 const temaOku = (): 'acik' | 'koyu' => {
@@ -46,6 +52,12 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
     return () => olc.disconnect();
   }, [hazir]);
 
+  if (yedek && yalnizStudyoda(ilkId))
+    return (
+      <p class="soluk" role="status">
+        Isınma ve soğuma gösterimi için internet gerekiyor. Bağlanınca sayfayı yeniden aç.
+      </p>
+    );
   if (yedek)
     return (
       <>
@@ -71,7 +83,7 @@ export default function HareketStudyosu({ ilkId }: { ilkId: string }) {
         src={src}
         style={{ height: `${boy}px` }}
       />
-      {acilan !== null && (
+      {acilan !== null && !yalnizStudyoda(acilan) && (
         <section class="kutu">
           <h2>Araştırma ne diyor?</h2>
           <p class="soluk">{hareketIdIleBul(acilan).bilim}</p>

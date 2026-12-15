@@ -18,7 +18,7 @@ import type { Durum } from '../lib/depo';
 import { setlerYaz } from '../lib/gecmis';
 import { gunKaydi } from '../lib/gunluk';
 import { HAZIR_SPOR_SABLONLARI } from '../lib/hareketler';
-import { animasyonKimligi } from '../lib/studyo';
+import { animasyonKimligi, isinmaSirasi } from '../lib/studyo';
 import { baslat, duraklat, gecenSaniye, sifirla } from '../lib/kronometre';
 import { bolgeBul, GUNLER, HAFTA, haftaninGunu, sporOku, type Hareket } from '../lib/program';
 import { oncekiKayit } from '../lib/takip';
@@ -297,6 +297,7 @@ export default function Spor(p: EkranOzellik) {
     const setler = buGun ? yapilanSetler(kayit, h.anahtar) : [];
     const plan = agirlikli && buGun ? kgPlani(durum, bugun, h) : [];
     const hedef = tekrarAraligi(h);
+    const isinma = isinmaSirasi(h, a);
     const duzenlenen = secili?.anahtar === h.anahtar && secili.set < n ? secili.set : n - 1;
     const duzenlenenSet = agirlikli ? setler[duzenlenen] : undefined;
     const hareketAdi = h.adlar[0]?.ad ?? '';
@@ -309,7 +310,7 @@ export default function Spor(p: EkranOzellik) {
               {sira + 1}. hareket{h.adlar.length > 1 && h.set > 1 && ', süperset'}
             </p>
             {h.adlar.map((x) => {
-              const sahne = animasyonKimligi(x.ad);
+              const sahne = isinma ? null : animasyonKimligi(x.ad);
               return (
                 <div key={x.ad}>
                   <h2>{x.ad}</h2>
@@ -322,6 +323,11 @@ export default function Spor(p: EkranOzellik) {
                 </div>
               );
             })}
+            {isinma && (
+              <a class="hareket-studyo-link" href={adresYap('studyo', isinma)}>
+                Adım adım izle →
+              </a>
+            )}
           </div>
           {tamam && (
             <span class="hareket-tik" aria-label="Tamamlandı">
