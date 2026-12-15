@@ -82,6 +82,22 @@ export const MODUL_LISTESI = [
     kapatilabilir: true,
     ikon: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 12l4-2',
   },
+  {
+    id: 'tahliller',
+    ad: 'Tahliller',
+    aciklama: 'Kan tahlili sonuçları ve doktora sorulacaklar',
+    grup: 'saglik',
+    kapatilabilir: true,
+    ikon: 'M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3M7.5 14h9',
+  },
+  {
+    id: 'bilgi',
+    ad: 'Bilgi',
+    aciklama: 'Antrenman, beslenme, nefes ve tahlil rehberi',
+    grup: 'saglik',
+    kapatilabilir: true,
+    ikon: 'M12 7v14M3 18V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2 2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v13h-7a2 2 0 0 0-2 2 2 2 0 0 0-2-2z',
+  },
 ] as const;
 
 export type ModulKimligi = (typeof MODUL_LISTESI)[number]['id'];
@@ -107,6 +123,8 @@ const modulIdSemasi = z.enum([
   'takviye',
   'gelisim',
   'diyet',
+  'tahliller',
+  'bilgi',
 ]);
 
 export const modulAyariSemasi = z.looseObject({

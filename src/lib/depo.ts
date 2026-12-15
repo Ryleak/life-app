@@ -12,6 +12,7 @@ import { programSemasi } from './program';
 import { rutinSemasi } from './rutin';
 import { partiSemasi } from './stok';
 import { suAyariSemasi } from './takip';
+import { doktorSorusuSemasi, tahlillerSemasi } from './tahlil';
 import { takviyeBirimSemasi } from './takviye';
 
 // ryleak.github.io altındaki bütün siteler aynı localStorage'ı paylaşır; önek karışmayı önler.
@@ -57,6 +58,10 @@ const durumSemasi = z.looseObject({
   rutinler: z.array(rutinSemasi).optional(),
   /** Alt çubuk kısayolları ve gizlenen modüller. */
   moduller: modulAyariSemasi.optional(),
+  /** Tarih → tahlil kimliği → sonuç; yalnız cihazda durur. */
+  tahliller: tahlillerSemasi.optional(),
+  /** Doktora sorulacaklar ve cevapları. */
+  doktorSorulari: z.array(doktorSorusuSemasi).optional(),
 });
 export type Durum = z.infer<typeof durumSemasi>;
 type Depolama = Pick<Storage, 'getItem' | 'setItem'>;

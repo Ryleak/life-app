@@ -15,6 +15,7 @@ import '../stil/mutfak.css';
 import '../stil/program.css';
 import '../stil/modul.css';
 import '../stil/studyo.css';
+import '../stil/bilgi.css';
 import { hareketIdIleBul } from '../lib/hareketler';
 import Alisveris from './Alisveris';
 import Ayarlar from './Ayarlar';
@@ -31,6 +32,8 @@ import Pisir, { Yemek } from './Pisir';
 import Rutinler, { RutinSayfasi } from './Rutinler';
 import Spor from './Spor';
 import Studyo from './Studyo';
+import Tahliller, { TahlilGunu, TahlilSeyri, tahlilBasligi } from './Tahliller';
+import Bilgi, { BilgiKonu, bilgiBasligi } from './Bilgi';
 import Takviye from './Takviye';
 import Takvim from './Takvim';
 import Tarifler from './Tarifler';
@@ -76,6 +79,8 @@ const MODUL_EKRANLARI: Record<ModulKimligi, { ad: string; ozet: string }> = {
   tarifler: { ad: 'Tarifler', ozet: 'Önce evdekilerle yapılanlar' },
   gelisim: { ad: 'Gelişim', ozet: 'Haftan, ölçülerin ve ağırlıkların' },
   diyet: { ad: 'Diyet', ozet: 'Hedefin ve yiyeceklerine göre öneriler' },
+  tahliller: { ad: 'Tahliller', ozet: 'Sonuçların ve doktora sorulacaklar' },
+  bilgi: { ad: 'Bilgi', ozet: 'Makalelere dayanan rehber' },
 };
 
 type Ekran = keyof typeof SABIT_EKRANLAR | ModulKimligi;
@@ -98,6 +103,12 @@ const ALT_EKRANLAR = {
   'rutin-detay': { ad: 'Rutin', ozet: '', menu: 'rutin' as Ekran },
   studyo: { ad: '3D Hareket Stüdyosu', ozet: 'Form, tempo ve nefes', menu: 'spor' as Ekran },
   nefes: { ad: 'Nefes & Diyafram', ozet: '360° nefes ve kaldırış tekniği', menu: 'spor' as Ekran },
+  /** Bir tarihin tahlil sonuçları; detay: "2026-05-13". */
+  'tahlil-gun': { ad: 'Tahlil', ozet: '', menu: 'tahliller' as Ekran },
+  /** Tek tahlilin geçmişi; detay: tahlil kimliği. */
+  'tahlil-seyir': { ad: 'Tahlil', ozet: '', menu: 'tahliller' as Ekran },
+  /** Bilgi konusu; detay: konu kimliği. */
+  'bilgi-konu': { ad: 'Bilgi', ozet: '', menu: 'bilgi' as Ekran },
 } as const;
 type AltEkran = keyof typeof ALT_EKRANLAR;
 
@@ -259,7 +270,11 @@ export default function Uygulama() {
             ? tarifListesi(durum, site ?? []).find((t) => t.id === tur)?.ad
             : ekran === 'studyo' && detay
               ? hareketIdIleBul(detay).ad
-              : '') || bilgi.ad;
+              : ekran === 'tahlil-gun' || ekran === 'tahlil-seyir'
+                ? tahlilBasligi(ekran, detay)
+                : ekran === 'bilgi-konu'
+                  ? bilgiBasligi(detay)
+                  : '') || bilgi.ad;
   // Üstte yalnız gerektiğinde küçük bir satır: bugünün tarihi ya da öğünün günü.
   const ozet =
     ekran === 'bugun' || ekran === 'is'
@@ -318,6 +333,11 @@ export default function Uygulama() {
         {ekran === 'spor' && <Spor {...ortak} />}
         {ekran === 'studyo' && <Studyo ilkId={detay || undefined} />}
         {ekran === 'nefes' && <Nefes />}
+        {ekran === 'tahliller' && <Tahliller {...ortak} />}
+        {ekran === 'tahlil-gun' && <TahlilGunu key={detay} {...ortak} tarih={detay} />}
+        {ekran === 'tahlil-seyir' && <TahlilSeyri key={detay} {...ortak} id={detay} />}
+        {ekran === 'bilgi' && <Bilgi />}
+        {ekran === 'bilgi-konu' && <BilgiKonu id={detay} />}
         {ekran === 'takviye' && <Takviye {...ortak} />}
         {((ekran === 'is' && tur === 'ogun') || ekran === 'ogun') && (
           <OgunSayfasi {...ortak} site={oneri} gun={gun} ad={detayAdi} geri={geri} />

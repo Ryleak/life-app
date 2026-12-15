@@ -59,5 +59,16 @@
 - [x] Spor'da her hareketin geçen seferki ağırlığı ve seti
 - [x] Dışarıda yenen: daha hafif / benzer / daha ağır tahmini ya da elle kalori; tahminli toplam "~" ile işaretli
 
+## Faz 9: Arayüz ve spor stüdyosu
+- [x] Arayüz yenileme, Menü ve modüller
+- [x] 24 hareketli 3D stüdyo, nefes rehberi, hazır 4 günlük programlar (ADR-0007)
+- [x] Hareket ve nefes metinlerindeki kaynak atıfları makalelerle uyumlu hale getirildi; şablonlara RIR ve ilerleme notu
+
+## Faz 10: Tahliller ve Bilgi
+- [x] Tahlil kataloğu (genel ve spor), cinsiyete göre aralık, laboratuvar aralığı, hesaplananlar (demir doygunluğu, globulin, HOMA-IR, HDL dışı kolesterol)
+- [x] Tahlil girişi, tarih sayfası, tek tahlilin geçmişi, dikkat isteyenler ve son bir yılda bakılmamışlar
+- [x] Doktora sorulacaklar: aralık dışı sonuçtan önerilen soru, cevap ve işaretleme
+- [x] Bilgi rehberi: antrenman, hareket seçimi, kardiyo, rekompozisyon, beslenme, uyku, nefes, takviye, tahlil hazırlığı ve kaynaklar
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.
