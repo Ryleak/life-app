@@ -87,8 +87,9 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
       'Sil',
     );
     if (!tamam) return;
-    // Boş veri buluttaki kaydın üzerine yazılmasın.
+    // Boş veri buluttaki kaydın üzerine yazılmasın; süren kayıt bitmeden bağlantı kesilmez.
     if (bagli) {
+      await bulut.simdiGonder();
       ayarKaydet(null);
       bulut.sifirla();
     }
@@ -134,7 +135,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
             type="button"
             class="dugme"
             onClick={() =>
-              void yedekVer(disaAktar(durum), `edendia-yedek-${bugun}.json`).then((t) => {
+              void yedekVer(disaAktar(durum), `mivida-yedek-${bugun}.json`).then((t) => {
                 if (!t) return;
                 yedekAlindi(bugun);
                 setMesaj({ metin: 'Yedek hazırlandı.', hata: false });
@@ -186,7 +187,7 @@ export default function Ayarlar(p: EkranOzellik & { site: UygulamaTarifi[] | nul
           type="button"
           class="dugme ikincil"
           disabled={!takvim}
-          onClick={() => takvim && indir(takvim, 'edendia-son-kullanma.ics', 'text/calendar')}
+          onClick={() => takvim && indir(takvim, 'mivida-son-kullanma.ics', 'text/calendar')}
         >
           Takvime ekle
         </button>

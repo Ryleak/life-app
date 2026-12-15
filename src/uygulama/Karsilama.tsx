@@ -3,6 +3,7 @@ import { sifirla } from '../lib/kronometre';
 import { modulAcikMi, type ModulKimligi } from '../lib/modul';
 import { ornekDurum, ornekOnerilir } from '../lib/ornek';
 import { safariSekmesi, uygulamaIciTarayici } from '../lib/yedekHatirlat';
+import { yol } from '../lib/yol';
 import Kart from './Kart';
 import type { EkranOzellik } from './ortak';
 import { useKronometre } from './Sayac';
@@ -19,7 +20,10 @@ export default function Karsilama({ durum, bugun, degistir }: EkranOzellik) {
   return (
     <>
       <section class="kutu">
-        <h2>Hoş geldin</h2>
+        <div class="karsilama">
+          <img src={yol('ikon.svg')} alt="" width="52" height="52" />
+          <h2>Mivida’ya hoş geldin</h2>
+        </div>
         <p class="soluk">
           Ne yiyeceğin, ne alacağın ve ne çalışacağın tek yerde. Üyelik yok; yazdıkların bu cihazda
           kalır.

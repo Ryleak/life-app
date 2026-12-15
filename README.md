@@ -1,6 +1,8 @@
-# life-app
+# Mivida
 
-Mutfak stokunu, son kullanma tarihlerini, öğün planını, alışverişi, sporu ve takviyeleri tek yerden takip eden site. Telefona uygulama gibi kurulur, internetsiz açılır.
+Mutfak stokunu, son kullanma tarihlerini, öğün planını, alışverişi, sporu ve takviyeleri tek yerden takip eden site. Telefona uygulama gibi kurulur, internetsiz açılır. Adı İspanyolca “mi vida”, hayatım demek.
+
+Canlı: https://ryleak.github.io/life-app/
 
 - Hesap ve sunucu yoktur; veriler kullanıcının kendi cihazında durur.
 - Astro, Preact ve TypeScript ile yazılır, GitHub Pages'te yayımlanır.

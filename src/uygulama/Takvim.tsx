@@ -205,7 +205,7 @@ export default function Takvim({ durum, bugun, degistir }: EkranOzellik) {
         <button
           type="button"
           class="dugme ikincil"
-          onClick={() => indir(ics, 'edendia-rutinler.ics', 'text/calendar')}
+          onClick={() => indir(ics, 'mivida-rutinler.ics', 'text/calendar')}
         >
           Rutinleri telefon takvimine ekle
         </button>

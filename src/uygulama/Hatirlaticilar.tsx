@@ -61,7 +61,7 @@ export default function Hatirlaticilar({ durum, degistir, bugun }: EkranOzellik)
         type="button"
         class="dugme"
         disabled={!takvim}
-        onClick={() => takvim && indir(takvim, 'edendia-hatirlatici.ics', 'text/calendar')}
+        onClick={() => takvim && indir(takvim, 'mivida-hatirlatici.ics', 'text/calendar')}
       >
         Takvime ekle
       </button>

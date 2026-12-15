@@ -97,5 +97,12 @@
 - [x] Sıfırla: yalnız süre ya da bugünün setleriyle birlikte
 - [x] Bitirince yapılmayan set yapılmış sayılmaz
 
+## Faz 15: Yayına hazırlık
+- [x] Hoş geldin ekranı; nereden başlanacağı ve iPhone'da ana ekrana ekleme uyarısı
+- [x] Örnek veri işaretli; tek dokunuşla temizlenir. Ayarlar'da bütün verileri silme
+- [x] Bir haftalık kaydı olana yedek hatırlatması; geri dönüşü zor işlerde uygulama içi onay
+- [x] Vurgu renginin kontrastı iki temada AA; hizalama, dokunma alanı ve sıçrama düzeltmeleri
+- [x] Yeni ad ve logo: Mivida (ADR-0009); bağlantı paylaşılınca önizleme görseli
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

@@ -322,7 +322,7 @@ export default function Uygulama() {
                 ? `#${bilgi.menu}`
                 : '#menu';
   useEffect(() => {
-    document.title = `${baslik} | Edendia`;
+    document.title = `${baslik} | Mivida`;
   }, [baslik]);
 
   return (

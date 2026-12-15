@@ -10,5 +10,6 @@
 | [0006](0006-otomatik-gist.md) | Bulut yedeği otomatik ve parolasız |
 | [0007](0007-uc-boyutlu-hareket-studyo.md) | Üç boyutlu hareket formu ve nefes stüdyosu (Three.js) |
 | [0008](0008-gomulu-hareket-studyosu.md) | Kas modelli hareket stüdyosu çerçevede açılır |
+| [0009](0009-mivida-adi.md) | Görünen ad Mivida, adres life-app kalır |
 
 Yeni ADR: yığın, veri yeri ya da CLAUDE.md §3 maddelerinden biri değişeceğinde.
