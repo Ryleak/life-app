@@ -104,5 +104,13 @@
 - [x] Vurgu renginin kontrastı iki temada AA; hizalama, dokunma alanı ve sıçrama düzeltmeleri
 - [x] Yeni ad ve logo: Mivida (ADR-0009); bağlantı paylaşılınca önizleme görseli
 
+## Faz 16: Yedek güvenliği
+- [x] Kayıttaki tek bozuk alan bütün veriyi düşürmez; okunabilen yüklenir, eski hali saklanır ve indirilebilir
+- [x] Boş ya da eksik açılan cihaz buluttaki yedeği habersiz ezmez, sorar
+- [x] Gönderilemeyen değişiklik uygulama kapansa da hatırlanır; açılışta, dönüşte ve internet gelince gönderilir
+- [x] 1 MB'ı geçen bulut yedeği geri okunur
+- [ ] Gist geçmişinden önceki sürüme dönüş
+- [ ] İki cihazdaki değişiklikleri birleştirme
+
 ## İleride (kullanıcı istediğinde tartışılacak)
 - [ ] **Mobil uygulama değerlendirmesi:** En son aşamada mobil uygulama yapmanın mantıklı olup olmadığı, kullanıcılar için gerçek faydası ve web/PWA ile karşılaştırması tartışılıp karara bağlanacak.

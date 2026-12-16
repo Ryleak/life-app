@@ -17,6 +17,9 @@ export interface OtoBulutBagimlilik {
   ayarYaz: (a: GistAyari) => void;
   yaz: (a: GistAyari, icerik: string, zorla: boolean) => Promise<GistAyari>;
   yeniMi: (a: GistAyari) => Promise<boolean>;
+  /** Buluta ulaşmamış değişiklik var mı; uygulama kapansa da hatırlanır. */
+  bekliyorOku: () => boolean;
+  bekliyorYaz: (b: boolean) => void;
   simdi: () => number;
   zamanla: (f: () => void, ms: number) => unknown;
   iptal: (t: unknown) => void;
@@ -47,10 +50,12 @@ export function otoBulut(b: OtoBulutBagimlilik) {
     calisiyor = (async () => {
       try {
         b.ayarYaz(await b.yaz(ayar, icerik, zorla));
+        if (bekleyen === null) b.bekliyorYaz(false);
         ayarla({ tur: 'tamam', zaman: b.simdi() });
       } catch (e) {
         // Gönderilemeyen içerik kaybolmaz; bir sonraki değişiklikte ya da elle yeniden denenir.
         bekleyen ??= icerik;
+        b.bekliyorYaz(true);
         ayarla(
           e instanceof BulutYeniHatasi
             ? { tur: 'cakisma' }
@@ -72,13 +77,22 @@ export function otoBulut(b: OtoBulutBagimlilik) {
     degisti(icerik: string) {
       if (!b.ayarOku()) return;
       bekleyen = icerik;
+      b.bekliyorYaz(true);
       if (hal.tur === 'cakisma') return;
       if (zamanlayici !== null) b.iptal(zamanlayici);
       zamanlayici = b.zamanla(() => void gonder(), BEKLEME_MS);
       if (hal.tur !== 'kaydediyor') ayarla({ tur: 'bekliyor' });
     },
-    /** Uygulama açılınca bakar: başka cihazın kaydı varsa kullanıcıya sorulur. */
+    /** Açılışta: geçen sefer gönderilemeyen değişiklik varsa şimdi gönderilir. */
+    async basla(icerik: string) {
+      if (!b.ayarOku() || !b.bekliyorOku()) return;
+      bekleyen = icerik;
+      await gonder();
+    },
+    /** Uygulamaya dönünce ve internet gelince bakar: başka cihazın kaydı varsa kullanıcıya sorulur. */
     async denetle() {
+      // Gönderilemeyen kayıt önce yeniden denenir; çakışmaya o sırada da bakılır.
+      if (hal.tur === 'hata' && bekleyen !== null) return gonder();
       const ayar = b.ayarOku();
       if (!ayar || hal.tur !== 'tamam') return;
       let yeni: boolean;
@@ -102,6 +116,7 @@ export function otoBulut(b: OtoBulutBagimlilik) {
       if (zamanlayici !== null) b.iptal(zamanlayici);
       zamanlayici = null;
       bekleyen = null;
+      b.bekliyorYaz(false);
       ayarla(b.ayarOku() ? { tur: 'tamam', zaman: b.simdi() } : { tur: 'kapali' });
     },
   };

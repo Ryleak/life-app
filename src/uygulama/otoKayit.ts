@@ -9,6 +9,8 @@ export const ayarKaydet = (a: GistAyari | null) => {
   else localStorage.removeItem(GIST_ANAHTARI);
 };
 
+const BEKLIYOR_ANAHTARI = 'life-app:gist-bekliyor';
+
 /** Uygulamanın tek otomatik bulut kaydedicisi. */
 export const bulut = otoBulut({
   ayarOku: () => gistAyariOku(localStorage),
@@ -18,6 +20,15 @@ export const bulut = otoBulut({
   },
   yaz: (a, icerik, zorla) => bulutaYaz(a, icerik, zorla),
   yeniMi: (a) => bulutYeniMi(a),
+  bekliyorOku: () => localStorage.getItem(BEKLIYOR_ANAHTARI) !== null,
+  bekliyorYaz: (b) => {
+    try {
+      if (b) localStorage.setItem(BEKLIYOR_ANAHTARI, '1');
+      else localStorage.removeItem(BEKLIYOR_ANAHTARI);
+    } catch {
+      // Yer yoksa yalnız bu oturumda hatırlanır.
+    }
+  },
   simdi: () => Date.now(),
   zamanla: (f, ms) => setTimeout(f, ms),
   iptal: (t) => clearTimeout(t as ReturnType<typeof setTimeout>),

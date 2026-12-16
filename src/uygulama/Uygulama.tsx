@@ -1,4 +1,6 @@
-import { bulut, bulutaBildir } from './otoKayit';
+import { ayarKaydet, bulut, bulutaBildir } from './otoKayit';
+import { gistAyariOku, surumuUnut } from '../lib/gist';
+import KurtarmaUyarisi from './KurtarmaUyarisi';
 import { BulutUyarisi } from './Bulut';
 import DinlenmeSayaci from './Sayac';
 import { useEffect, useState } from 'preact/hooks';
@@ -6,7 +8,7 @@ import { yenebilir } from '../lib/istemem';
 import { adresCoz, adresYap } from '../lib/adres';
 import { GUNLER, haftaninGunu } from '../lib/program';
 import { yol } from '../lib/yol';
-import { bosDurum, kaydet, yukle, type Durum } from '../lib/depo';
+import { bosDurum, disaAktar, kaydet, oku, type Durum } from '../lib/depo';
 import type { Parti } from '../lib/stok';
 import { siteTarifi, type UygulamaTarifi } from '../lib/oneri';
 import type { Tarif } from '../lib/tarif';
@@ -54,7 +56,10 @@ const YENILENDI = 'life-app:yenilendi';
 
 function ilkDurum(): Durum {
   try {
-    return yukle(localStorage);
+    const { durum, sorun } = oku(localStorage);
+    const ayar = sorun ? gistAyariOku(localStorage) : null;
+    if (ayar) ayarKaydet(surumuUnut(ayar));
+    return durum;
   } catch {
     return bosDurum();
   }
@@ -184,7 +189,8 @@ export default function Uygulama() {
       sonBulut = Date.now();
       void bulut.denetle();
     };
-    bulutBak();
+    const internetGeldi = () => void bulut.denetle();
+    void bulut.basla(disaAktar(durum)).then(bulutBak);
     const gunTazele = () => setBugun(bugunIso());
     // Kullanırken yenilenmez; yalnız uygulamaya geri dönülünce.
     const donus = () => {
@@ -200,12 +206,14 @@ export default function Uygulama() {
     document.addEventListener('visibilitychange', donus);
     document.addEventListener('visibilitychange', cikis);
     window.addEventListener('pageshow', donus);
+    window.addEventListener('online', internetGeldi);
     // Açık duran ekran da gece yarısı yeni güne geçsin.
     const saat = setInterval(gunTazele, 60_000);
     return () => {
       clearInterval(saat);
       window.removeEventListener('storage', tazele);
       window.removeEventListener('pageshow', donus);
+      window.removeEventListener('online', internetGeldi);
       document.removeEventListener('visibilitychange', donus);
       document.removeEventListener('visibilitychange', cikis);
     };
@@ -360,6 +368,7 @@ export default function Uygulama() {
         {ekran === 'gelisim' && <Gelisim {...ortak} />}
         {ekran === 'diyet' && <Diyet {...ortak} site={oneri} />}
         {ekran === 'ayarlar' && <Ayarlar {...ortak} site={site} />}
+        {ekran === 'bugun' && <KurtarmaUyarisi bugun={bugun} />}
         {ekran === 'bugun' && <BulutUyarisi {...ortak} />}
         {ekran === 'bugun' && <Bugun {...ortak} site={oneri} />}
         {ekran === 'ogunler' && <Ogunler {...ortak} site={oneri} detay={detay} />}

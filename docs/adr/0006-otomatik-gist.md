@@ -13,7 +13,9 @@ Yedek, kullanıcının kendi GitHub hesabında gizli Gist olarak şifresiz durur
 ## Sonuçlar
 - Gist bağlantısını bilen biri içeriği okuyabilir; arayüz bunu söyler ve bağlantıyı paylaşmamasını ister.
 - GitHub anahtarı ele geçerse veri de okunur. Anahtar yalnız `gist` yetkisiyle istenir.
-- İnternet yoksa kayıt bir sonraki değişiklikte ya da "Şimdi kaydet" ile yeniden denenir.
+- İnternet yoksa kayıt; internet gelince, uygulamaya dönünce, yeniden açılınca, bir sonraki değişiklikte ya da "Şimdi kaydet" ile yeniden denenir (2026-12-16).
+- Yerel kayıt eksik ya da bozuk okunursa cihaz bulut sürümünü unutur; buluttaki kayıt ancak kullanıcı seçerse değişir (2026-12-16).
+- 1 MB'ı geçen yedek GitHub'ın ham adresinden okunur; bunun için içerik güvenlik politikası `https://gist.githubusercontent.com` adresine de izin verir. Bu isteğe anahtar eklenmez. 10 MB üstü yazılmaz (2026-12-16).
 
 ## Reddedilen seçenekler
 - Parolanın cihazda bir kez girilip saklanması: veri şifreli kalırdı; sahibi parola istemedi.

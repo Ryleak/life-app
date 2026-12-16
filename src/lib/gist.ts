@@ -3,6 +3,8 @@ import { z } from 'zod';
 const ADRES = 'https://api.github.com/gists';
 // Şifresiz; kullanıcının kendi hesabında gizli Gist olarak durur (ADR-0006).
 const DOSYA = 'life-app.json';
+/** GitHub bundan büyük dosyayı geri vermez; okunamayacak yedek yazılmaz. */
+const SINIR_BAYT = 10 * 1024 * 1024;
 
 /** Yalnız bu cihazda durur; yedeğe ve dışa aktarıma girmez. */
 export const GIST_ANAHTARI = 'life-app:gist';
@@ -13,6 +15,15 @@ const ayarSemasi = z.object({
   surum: z.string().optional(),
 });
 export type GistAyari = z.infer<typeof ayarSemasi>;
+
+/**
+ * Yerel kayıt eksik ya da bozuksa bulut sürümü unutulur: sonraki kayıt
+ * buluttaki dolu yedeği habersiz ezemez, önce hangisinin kalacağı sorulur.
+ */
+export const surumuUnut = ({ anahtar, id }: GistAyari): GistAyari => ({
+  anahtar,
+  ...(id === undefined ? {} : { id }),
+});
 
 export function gistAyariOku(depolama: Pick<Storage, 'getItem'>): GistAyari | null {
   try {
@@ -27,7 +38,11 @@ const gistSemasi = z.object({
   updated_at: z.string(),
   files: z.record(
     z.string(),
-    z.object({ content: z.string().optional(), truncated: z.boolean().optional() }),
+    z.object({
+      content: z.string().optional(),
+      truncated: z.boolean().optional(),
+      raw_url: z.string().optional(),
+    }),
   ),
 });
 type Gist = z.infer<typeof gistSemasi>;
@@ -87,14 +102,36 @@ const sonAyar = (ayar: GistAyari, g: Gist): GistAyari => ({
   surum: g.updated_at,
 });
 
+/** Alan sırası farkına bakmadan iki yedek aynı mı. */
+function ayniIcerik(a: string, b: string): boolean {
+  const sirali = (metin: string) =>
+    JSON.stringify(JSON.parse(metin), (_k, v: unknown) =>
+      typeof v === 'object' && v !== null && !Array.isArray(v)
+        ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : 1)))
+        : v,
+    );
+  try {
+    return a === b || sirali(a) === sirali(b);
+  } catch {
+    return false;
+  }
+}
+
 export async function bulutaYaz(
   ayar: GistAyari,
   icerik: string,
   zorla = false,
   getir: Getir = fetch,
 ): Promise<GistAyari> {
+  if (new TextEncoder().encode(icerik).length > SINIR_BAYT)
+    throw new Error('Verin bulut sınırını (10 MB) aştı. Ayarlar’dan dosya olarak yedek al.');
   const var_ = await bul(ayar, getir);
-  if (var_ && var_.updated_at !== ayar.surum && !zorla) throw new BulutYeniHatasi();
+  if (var_ && var_.updated_at !== ayar.surum && !zorla) {
+    // Uygulama tam kayıt sırasında kapandıysa buluttaki bu cihazın kendi yazdığıdır; sorulmaz.
+    const eldeki = var_.files[DOSYA]?.content;
+    if (eldeki !== undefined && ayniIcerik(eldeki, icerik)) return sonAyar(ayar, var_);
+    throw new BulutYeniHatasi();
+  }
   const g = await iste(
     ayar.anahtar,
     var_ ? `/${encodeURIComponent(var_.id)}` : '',
@@ -124,7 +161,20 @@ export async function buluttanOku(
   const g = await bul(ayar, getir);
   const dosya = g?.files[DOSYA];
   if (!g || !dosya) throw new Error('Bulutta yedek bulunamadı.');
-  if (dosya.truncated || dosya.content === undefined)
-    throw new Error('Buluttaki yedek çok büyük, okunamadı.');
-  return { ayar: sonAyar(ayar, g), icerik: dosya.content };
+  if (!dosya.truncated && dosya.content !== undefined)
+    return { ayar: sonAyar(ayar, g), icerik: dosya.content };
+  // 1 MB'ı geçen dosya kırpık gelir; tamamı ham adresinden, anahtar gönderilmeden okunur.
+  return { ayar: sonAyar(ayar, g), icerik: await tamami(dosya.raw_url, getir) };
+}
+
+async function tamami(adres: string | undefined, getir: Getir): Promise<string> {
+  const hata = 'Buluttaki yedeğin tamamı okunamadı. Verine dokunulmadı, sonra yeniden dene.';
+  if (!adres?.startsWith('https://gist.githubusercontent.com/')) throw new Error(hata);
+  try {
+    const y = await getir(adres, { cache: 'no-store' });
+    if (y.ok) return await y.text();
+  } catch {
+    // Aşağıdaki açıklama ikisi için de geçerli.
+  }
+  throw new Error(hata);
 }
