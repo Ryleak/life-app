@@ -79,15 +79,55 @@ function coz(metin: string): Durum | null {
   }
 }
 
-/** Okunamayan kayıt silinmez; kurtarılabilsin diye ayrı anahtara alınır. */
-export function yukle(depolama: Depolama): Durum {
-  const ham = depolama.getItem(ANAHTAR);
-  if (ham === null) return bosDurum();
-  const durum = coz(ham);
-  if (durum) return durum;
-  depolama.setItem(BOZUK_ANAHTAR, ham);
-  return bosDurum();
+/** Tek bozuk alan bütün kaydı düşürmesin: yalnız geçersiz parçalar çıkarılır, gerisi kalır. */
+function kurtar(metin: string): Durum | null {
+  let veri: unknown;
+  try {
+    veri = JSON.parse(metin);
+  } catch {
+    return null;
+  }
+  for (let i = 0; i < 500; i++) {
+    const sonuc = durumSemasi.safeParse(veri);
+    if (sonuc.success) return sonuc.data;
+    // Hatalı yolun var olan en derin parçası silinir; zorunlu alan eksikse onu taşıyan kayıt çıkar.
+    let kap: unknown = null;
+    let anahtar: PropertyKey = '';
+    let yer = veri;
+    for (const p of sonuc.error.issues[0]?.path ?? []) {
+      if (typeof yer !== 'object' || yer === null || !Object.hasOwn(yer, p)) break;
+      kap = yer;
+      anahtar = p;
+      yer = (yer as Record<PropertyKey, unknown>)[p];
+    }
+    if (kap === null) return null;
+    if (Array.isArray(kap)) kap.splice(Number(anahtar), 1);
+    else Reflect.deleteProperty(kap as object, anahtar);
+  }
+  return null;
 }
+
+/** 'yok': kayıt hiç yok · 'kismi': bozuk parçalar çıkarıldı · 'bozuk': hiçbiri okunamadı. */
+export type OkumaSorunu = 'yok' | 'kismi' | 'bozuk' | null;
+
+/** Okunamayan kayıt silinmez; kurtarılabilsin diye ham hali ayrı anahtara alınır. */
+export function oku(depolama: Depolama): { durum: Durum; sorun: OkumaSorunu } {
+  const ham = depolama.getItem(ANAHTAR);
+  if (ham === null) return { durum: bosDurum(), sorun: 'yok' };
+  const durum = coz(ham);
+  if (durum) return { durum, sorun: null };
+  const kalan = kurtar(ham);
+  try {
+    depolama.setItem(BOZUK_ANAHTAR, ham);
+    // Ham hali saklanmadan üzerine yazılmaz.
+    if (kalan) kaydet(kalan, depolama);
+  } catch {
+    // Yer yoksa asıl kayıt yerinde kalır; sonraki açılışta yeniden denenir.
+  }
+  return { durum: kalan ?? bosDurum(), sorun: kalan ? 'kismi' : 'bozuk' };
+}
+
+export const yukle = (depolama: Depolama): Durum => oku(depolama).durum;
 
 export function kaydet(durum: Durum, depolama: Depolama): void {
   depolama.setItem(ANAHTAR, JSON.stringify(durum));

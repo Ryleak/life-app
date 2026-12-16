@@ -5,6 +5,7 @@ import { BEKLEME_MS, otoBulut, type BulutHali } from './otoBulut';
 function kur(
   yaz: (a: GistAyari, icerik: string, zorla: boolean) => Promise<GistAyari>,
   yeni = false,
+  bekliyor = false,
 ) {
   let ayar: GistAyari | null = { anahtar: 'a' };
   const isler: { f: () => void; ms: number }[] = [];
@@ -13,6 +14,8 @@ function kur(
     ayarYaz: (a) => (ayar = a),
     yaz,
     yeniMi: () => Promise.resolve(yeni),
+    bekliyorOku: () => bekliyor,
+    bekliyorYaz: (b) => (bekliyor = b),
     simdi: () => 42,
     zamanla: (f, ms) => isler.push({ f, ms }),
     iptal: (t) => isler.splice(Number(t) - 1, 1, { f: () => undefined, ms: 0 }),
@@ -22,6 +25,7 @@ function kur(
   return {
     o,
     haller,
+    bekliyor: () => bekliyor,
     zamanGecsin: async () => {
       const son = isler.at(-1);
       expect(son?.ms).toBe(BEKLEME_MS);
@@ -76,6 +80,38 @@ describe('otomatik bulut kaydı', () => {
     expect(t.o.hal()).toEqual({ tur: 'hata', mesaj: 'GitHub’a ulaşılamadı.' });
     await t.o.simdiGonder();
     expect(yazilan).toEqual(['v1']);
+  });
+
+  it('gönderilemeyen değişiklik uygulama kapansa da hatırlanır, açılışta gönderilir', async () => {
+    const t = kur(() => Promise.reject(new Error('ağ')));
+    t.o.degisti('v1');
+    expect(t.bekliyor()).toBe(true);
+    await t.zamanGecsin();
+    expect(t.bekliyor()).toBe(true);
+
+    const yazilan: string[] = [];
+    const yaz = (a: GistAyari, icerik: string) => {
+      yazilan.push(icerik);
+      return Promise.resolve(a);
+    };
+    const acilis = kur(yaz, false, true);
+    await acilis.o.basla('v1');
+    expect(yazilan).toEqual(['v1']);
+    expect(acilis.bekliyor()).toBe(false);
+    // Bekleyen yoksa açılışta hiçbir şey yazılmaz.
+    await kur(yaz).o.basla('v2');
+    expect(yazilan).toEqual(['v1']);
+  });
+
+  it('hatadan sonra uygulamaya dönünce ya da internet gelince yeniden dener', async () => {
+    let kez = 0;
+    const t = kur((a) => (++kez === 1 ? Promise.reject(new Error('ağ')) : Promise.resolve(a)));
+    t.o.degisti('v1');
+    await t.zamanGecsin();
+    expect(t.o.hal().tur).toBe('hata');
+    await t.o.denetle();
+    expect(t.o.hal().tur).toBe('tamam');
+    expect(t.bekliyor()).toBe(false);
   });
 
   it('bağlı değilken hiçbir şey göndermez', async () => {

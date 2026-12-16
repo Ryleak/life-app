@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { disaAktar, iceAktar } from '../lib/depo';
-import { buluttanOku, BulutYeniHatasi, gistAyariOku, bulutaYaz } from '../lib/gist';
+import { buluttanOku, BulutYeniHatasi, gistAyariOku, bulutaYaz, surumuUnut } from '../lib/gist';
 import type { BulutHali } from '../lib/otoBulut';
 import { yedekAlindi } from '../lib/yedekHatirlat';
 import { ayarKaydet, bulut } from './otoKayit';
@@ -31,7 +31,7 @@ function halYazisi(h: BulutHali): string {
     case 'hata':
       return h.mesaj;
     case 'cakisma':
-      return 'Bulutta başka bir cihazdan daha yeni bir kayıt var. Hangisi kalsın?';
+      return 'Bulutta bu cihazdakinden farklı bir kayıt var. Hangisi kalsın?';
   }
 }
 
@@ -52,6 +52,8 @@ async function buluttanAl(
       ayarKaydet(s.ayar);
       bulut.sifirla();
       if (degistir(yeni, 'Buluttaki kayıt yüklendi.')) bulut.sifirla();
+      // Cihaza yazılamadıysa eldeki eski veri buluttakini habersiz ezmesin.
+      else ayarKaydet(surumuUnut(s.ayar));
     }
   } catch (e) {
     setHata(e instanceof Error ? e.message : 'Buluttan alınamadı.');
@@ -73,10 +75,10 @@ export function BulutUyarisi({ durum, degistir }: EkranOzellik) {
   return (
     <section class="kutu" role="status">
       {onay}
-      <h2>{hal.tur === 'cakisma' ? 'Bulutta daha yeni kayıt var' : 'Buluta kaydedilemedi'}</h2>
+      <h2>{hal.tur === 'cakisma' ? 'Bulutta farklı bir kayıt var' : 'Buluta kaydedilemedi'}</h2>
       <p class="soluk">
         {hal.tur === 'cakisma'
-          ? 'Başka bir cihazdan kaydedilmiş. Hangisi kalsın? Seçmediğinin üzerine yazılır.'
+          ? 'Başka bir cihazdan kaydedilmiş ya da bu cihazdaki kayıt eksilmiş olabilir. Hangisi kalsın? Seçmediğinin üzerine yazılır. Uygulama beklenmedik şekilde boşsa “Buluttaki”ni seç.'
           : `${hal.mesaj} Verin bu cihazda duruyor.`}
       </p>
       {hata && <p class="kotu">{hata}</p>}
