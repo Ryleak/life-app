@@ -340,6 +340,9 @@ export default function Uygulama() {
               </svg>
             </a>
           )}
+          {!altSayfaMi && (
+            <img class="ust-logo" src={yol('ikon.svg')} alt="" width="34" height="34" />
+          )}
           <h1>{baslik}</h1>
           {ekran === 'bugun' && (
             <a class="ust-dugme" href="#ayarlar">
